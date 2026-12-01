@@ -13,8 +13,9 @@
   - `od`, **Label-Free Anomaly Discovery**, in **batch**: scores every 2-hour window of a unit's six months
     against the unit's other windows (Omega 1.5 embeddings plus 7 statistics per point, fused into a Local
     Outlier Factor). No labels, no normal reference, nothing trained ahead of time.
-  - `interpretation-agent`, the **Interpretation Agent**, in **serving**: one request per episode,
-    answered in 2–3 seconds with an explanation that quotes measured values.
+  - `interpretation-agent`, the **Interpretation Agent**, in **serving**: one request for each of the top 5
+    episodes per unit (20 of the 269 episodes `od` flagged), answered in 2–3 seconds with an explanation
+    that quotes measured values.
 - **Data:** the [CTU air-handling-unit fault dataset](https://doi.org/10.17632/jkw85sm4v4.1) (Nehasil 2021,
   Czech Technical University in Prague, CC BY 4.0): six real air-handling units, March–August 2019,
   every 5 minutes, with **25 kinds of fault induced on purpose** (closed dampers, fans off, stuck
@@ -56,7 +57,9 @@ flowchart LR
 - **Stage 3 finds what stands out, from the data alone.** For an episode's highest-scoring window, every
   point's level and spread against the unit's usual window, as a robust z. For AHU1's dampers-closed episode
   it reports the exhaust fan running 0.08 of the time against a usual 1.00.
-- **The Interpretation Agent explains that finding.** It is given the window, an ordinary window of the same
+- **Only the top 5 episodes per unit go to the Interpretation Agent,** ranked by their highest window
+  score: a subset of what `od` flagged, sized for review (Stage 4 says how they are chosen).
+- **The Interpretation Agent explains that finding.** It is given the episode's highest-scoring window, an ordinary window of the same
   unit near the same time, what stands out (in the points' own units) and what each point measures and
   drives, and answers with an explanation measured against the ordinary window. That is the agent's
   contract: the detection findings come from an upstream agent, and the Interpretation Agent interprets
@@ -201,7 +204,34 @@ python run/interpret.py                  # the top 5 episodes of each unit: 20 r
 python run/interpret.py --dry-run        # write the requests only
 ```
 
-For each episode, one request to the Interpretation Agent:
+**Which detections are sent: a subset of what `od` flagged.**
+
+1. `od` labels each window `anomaly` or `normal` with its own threshold (Stage 2).
+2. Stage 3 merges flagged windows that overlap or touch into **episodes** and ranks the episodes by their
+   highest window score.
+3. Stage 4 sends the **top 5 episodes per unit**, and for each only its **highest-scoring window**.
+
+| unit | windows flagged by `od` | episodes | sent to the Interpretation Agent |
+|---|---|---|---|
+| AHU1 | 90 | 40 | 5 |
+| AHU18 | 127 | 53 | 5 |
+| AHU23 | 203 | 118 | 5 |
+| AHU24 | 122 | 58 | 5 |
+| total | 542 | 269 | 20 |
+
+- **Why 5:** it isn't learned from the data. It's a review budget: 20 explanations a person can read and
+  check against the labels in Stage 5. Ranking by score puts the likeliest faults first: in Stage 5, a higher
+  score means a fault more often (AUROC 0.80–0.90 per unit).
+- **Why one window per episode:** an episode is one event. Its highest-scoring window is where it differs
+  most from the rest of the unit, and one request per episode keeps the explanations one-to-one with the
+  events.
+- **Only `anomaly` is sent as a detection.** No ordinary window is sent to be explained, so this example
+  does not test whether the agent would call an ordinary window ordinary. Ordinary windows only go in as
+  references (below).
+- **To send more:** `python run/review.py --top 10 && python run/interpret.py --top 10` (40 requests).
+  `interpret.py` can only send what `review.py` wrote, so raise both.
+
+For each episode sent, one request to the Interpretation Agent:
 
 | part of the request | what goes in | from |
 |---|---|---|

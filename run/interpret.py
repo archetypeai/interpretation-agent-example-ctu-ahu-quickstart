@@ -5,6 +5,11 @@
     python run/interpret.py --top 3 --keep  # fewer; leave the serving deployment up
     python run/interpret.py --dry-run       # write the requests only
 
+Which detections are sent: a subset of what od flagged. Stage 3 merges od's flagged windows into episodes
+ranked by their highest score; this stage sends the top --top episodes per unit (default 5, a review budget,
+at most what Stage 3 wrote) and, for each, only its highest-scoring window. Only `anomaly` is sent as a
+detection; ordinary windows go in only as references.
+
 No label is read: the agent gets what Stages 2 and 3 found, and the input data. For each episode:
 1. Window: the episode's highest-scoring window (24 rows, 2 h, the 20 points), as od scored it.
 2. Reference (`normal`): an ordinary window of the same unit near the same time: valid, not flagged, a
