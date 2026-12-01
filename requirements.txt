@@ -1,0 +1,4 @@
+# Stage 0 reads the spreadsheets; the platform calls use only the standard library
+numpy>=1.26
+pandas>=2.1
+openpyxl>=3.1

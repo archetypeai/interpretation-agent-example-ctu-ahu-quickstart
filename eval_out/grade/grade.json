@@ -1,0 +1,705 @@
+{
+ "units": {
+  "AHU1": {
+   "valid_windows": 1156,
+   "flagged": 90,
+   "flagged_touching_a_fault": 47,
+   "auroc": 0.806,
+   "top20_touching_a_fault": 16,
+   "fault_runs": 23,
+   "caught": 18,
+   "runs": [
+    {
+     "fault": "Dampers are closed during heating regime",
+     "start": "2019-03-01 08:05:00",
+     "caught": true
+    },
+    {
+     "fault": "Fans are OFF during heating regime",
+     "start": "2019-03-01 12:30:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating valve is closed during heating regime",
+     "start": "2019-03-08 08:00:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating valve is open to the maximum level during heating regime",
+     "start": "2019-03-08 12:15:00",
+     "caught": false
+    },
+    {
+     "fault": "Heating pump is OFF during heating regime",
+     "start": "2019-03-15 08:30:00",
+     "caught": false
+    },
+    {
+     "fault": "Heating valve is stuck in intermediate position during heating regime",
+     "start": "2019-03-15 12:00:00",
+     "caught": false
+    },
+    {
+     "fault": "Zone inlet temperature sensor indicates -20 \u00b0C",
+     "start": "2019-03-22 08:30:00",
+     "caught": true
+    },
+    {
+     "fault": "Zone outlet temperature sensor indicates 150 \u00b0C",
+     "start": "2019-03-29 08:30:00",
+     "caught": true
+    },
+    {
+     "fault": "Zone outlet temperature sensor indicates -20 \u00b0 C",
+     "start": "2019-03-29 12:15:00",
+     "caught": true
+    },
+    {
+     "fault": "Heat exchanger is closed",
+     "start": "2019-04-05 07:40:00",
+     "caught": false
+    },
+    {
+     "fault": "Cooling pump is ON during heating regime",
+     "start": "2019-04-12 10:35:00",
+     "caught": false
+    },
+    {
+     "fault": "Quick regimes cycling",
+     "start": "2019-04-23 07:00:00",
+     "caught": true
+    },
+    {
+     "fault": "One of fan differential pressure sensor tubes is disconnected",
+     "start": "2019-05-10 07:25:00",
+     "caught": true
+    },
+    {
+     "fault": "Both fan differential pressure sensor tubes are disconnected",
+     "start": "2019-05-10 11:40:00",
+     "caught": true
+    },
+    {
+     "fault": "Dampres are closed during ventilate regime",
+     "start": "2019-05-24 08:05:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating pump is ON during ventilate regime",
+     "start": "2019-05-24 11:00:00",
+     "caught": true
+    },
+    {
+     "fault": "Cooling valve is closed during cooling regime",
+     "start": "2019-06-10 07:30:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating pump is ON and valve is opened during ventilate regime",
+     "start": "2019-06-10 11:30:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating valve is ON during ventilate regime",
+     "start": "2019-06-11 06:30:00",
+     "caught": true
+    },
+    {
+     "fault": "Dampers are closed during cooling regime",
+     "start": "2019-06-11 10:00:00",
+     "caught": true
+    },
+    {
+     "fault": "Zone inlet temperature sensor indicates 150 \u00b0C",
+     "start": "2019-07-17 11:25:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating valve is stuck in intermediate position during cooling regime",
+     "start": "2019-07-24 10:15:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating valve is open to the maximum level during cooling regime",
+     "start": "2019-08-07 08:30:00",
+     "caught": true
+    }
+   ],
+   "episodes": [
+    {
+     "rank": 1,
+     "start": "Tue Jun 11 09:00",
+     "fault": "Dampers are closed during cooling regime",
+     "fault_share": 1.0,
+     "names_the_part": true,
+     "calls_it_normal": false
+    },
+    {
+     "rank": 2,
+     "start": "Wed Jul 17 10:25",
+     "fault": "Zone inlet temperature sensor indicates 150 \u00b0C",
+     "fault_share": 0.79,
+     "names_the_part": true,
+     "calls_it_normal": false
+    },
+    {
+     "rank": 3,
+     "start": "Fri Mar 01 07:00",
+     "fault": "Dampers are closed during heating regime",
+     "fault_share": 0.96,
+     "names_the_part": true,
+     "calls_it_normal": false
+    },
+    {
+     "rank": 4,
+     "start": "Fri May 03 05:20",
+     "fault": "",
+     "fault_share": 0.0,
+     "names_the_part": null,
+     "calls_it_normal": false
+    },
+    {
+     "rank": 5,
+     "start": "Fri Jun 21 06:10",
+     "fault": "",
+     "fault_share": 0.0,
+     "names_the_part": null,
+     "calls_it_normal": false
+    }
+   ]
+  },
+  "AHU18": {
+   "valid_windows": 843,
+   "flagged": 127,
+   "flagged_touching_a_fault": 37,
+   "auroc": 0.832,
+   "top20_touching_a_fault": 12,
+   "fault_runs": 18,
+   "caught": 14,
+   "runs": [
+    {
+     "fault": "Dampers are closed during heating regime",
+     "start": "2019-03-01 08:10:00",
+     "caught": true
+    },
+    {
+     "fault": "Fans are OFF during heating regime",
+     "start": "2019-03-01 12:30:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating valve is closed during heating regime",
+     "start": "2019-03-08 08:00:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating valve is open to the maximum level during heating regime",
+     "start": "2019-03-08 12:15:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating pump is OFF during heating regime",
+     "start": "2019-03-15 08:30:00",
+     "caught": false
+    },
+    {
+     "fault": "Heating valve is stuck in intermediate position during heating regime",
+     "start": "2019-03-15 12:05:00",
+     "caught": true
+    },
+    {
+     "fault": "Zone inlet temperature sensor indicates -20 \u00b0C",
+     "start": "2019-03-22 08:30:00",
+     "caught": false
+    },
+    {
+     "fault": "Quick regimes cycling",
+     "start": "2019-04-23 08:30:00",
+     "caught": true
+    },
+    {
+     "fault": "One of fan differential pressure sensor tubes is disconnected",
+     "start": "2019-05-10 07:25:00",
+     "caught": true
+    },
+    {
+     "fault": "Both fan differential pressure sensor tubes are disconnected",
+     "start": "2019-05-10 11:40:00",
+     "caught": true
+    },
+    {
+     "fault": "Cooling valve is closed during cooling regime",
+     "start": "2019-06-10 07:30:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating pump is ON and valve is opened during ventilate regime",
+     "start": "2019-06-10 11:35:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating valve is ON during ventilate regime",
+     "start": "2019-06-11 06:30:00",
+     "caught": true
+    },
+    {
+     "fault": "Dampers are closed during cooling regime",
+     "start": "2019-06-11 10:00:00",
+     "caught": true
+    },
+    {
+     "fault": "Zone inlet temperature sensor indicates 150 \u00b0C",
+     "start": "2019-07-17 11:25:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating valve is stuck in intermediate position during cooling regime",
+     "start": "2019-07-24 10:20:00",
+     "caught": false
+    },
+    {
+     "fault": "Heating valve is open to the maximum level during cooling regime",
+     "start": "2019-08-07 08:30:00",
+     "caught": false
+    },
+    {
+     "fault": "Zone outlet temperature sensor indicates 150 \u00b0C",
+     "start": "2019-08-21 11:20:00",
+     "caught": true
+    }
+   ],
+   "episodes": [
+    {
+     "rank": 1,
+     "start": "Mon Mar 18 07:30",
+     "fault": "",
+     "fault_share": 0.0,
+     "names_the_part": null,
+     "calls_it_normal": false
+    },
+    {
+     "rank": 2,
+     "start": "Mon Mar 11 09:00",
+     "fault": "",
+     "fault_share": 0.0,
+     "names_the_part": null,
+     "calls_it_normal": false
+    },
+    {
+     "rank": 3,
+     "start": "Fri Mar 01 07:00",
+     "fault": "Dampers are closed during heating regime",
+     "fault_share": 0.92,
+     "names_the_part": true,
+     "calls_it_normal": false
+    },
+    {
+     "rank": 4,
+     "start": "Tue Apr 23 07:05",
+     "fault": "Quick regimes cycling",
+     "fault_share": 0.54,
+     "names_the_part": true,
+     "calls_it_normal": false
+    },
+    {
+     "rank": 5,
+     "start": "Fri May 10 06:50",
+     "fault": "One of fan differential pressure sensor tubes is disconnected",
+     "fault_share": 0.88,
+     "names_the_part": true,
+     "calls_it_normal": false
+    }
+   ]
+  },
+  "AHU23": {
+   "valid_windows": 1527,
+   "flagged": 203,
+   "flagged_touching_a_fault": 42,
+   "auroc": 0.899,
+   "top20_touching_a_fault": 7,
+   "fault_runs": 20,
+   "caught": 18,
+   "runs": [
+    {
+     "fault": "Dampers are closed during heating regime",
+     "start": "2019-03-01 08:30:00",
+     "caught": true
+    },
+    {
+     "fault": "Fans are OFF during heating regime",
+     "start": "2019-03-01 12:40:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating valve is closed during heating regime",
+     "start": "2019-03-08 08:50:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating valve is open to the maximum level during heating regime",
+     "start": "2019-03-08 12:45:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating pump is OFF during heating regime",
+     "start": "2019-03-15 10:30:00",
+     "caught": false
+    },
+    {
+     "fault": "Heating valve is stuck in intermediate position during heating regime",
+     "start": "2019-03-15 12:30:00",
+     "caught": true
+    },
+    {
+     "fault": "Zone inlet temperature sensor indicates -20 \u00b0C",
+     "start": "2019-03-22 09:00:00",
+     "caught": true
+    },
+    {
+     "fault": "Zone outlet temperature sensor indicates -20 \u00b0 C",
+     "start": "2019-03-29 12:25:00",
+     "caught": true
+    },
+    {
+     "fault": "Cooling pump is ON during heating regime",
+     "start": "2019-04-12 10:35:00",
+     "caught": true
+    },
+    {
+     "fault": "Quick regimes cycling",
+     "start": "2019-04-16 08:35:00",
+     "caught": true
+    },
+    {
+     "fault": "One of fan differential pressure sensor tubes is disconnected",
+     "start": "2019-05-10 07:30:00",
+     "caught": true
+    },
+    {
+     "fault": "Both fan differential pressure sensor tubes are disconnected",
+     "start": "2019-05-10 11:50:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating pump is ON during ventilate regime",
+     "start": "2019-05-24 11:10:00",
+     "caught": true
+    },
+    {
+     "fault": "Cooling valve is closed during cooling regime",
+     "start": "2019-06-10 07:35:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating pump is ON and valve is opened during ventilate regime",
+     "start": "2019-06-10 11:40:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating valve is ON during ventilate regime",
+     "start": "2019-06-11 07:15:00",
+     "caught": true
+    },
+    {
+     "fault": "Dampers are closed during cooling regime",
+     "start": "2019-06-11 10:00:00",
+     "caught": true
+    },
+    {
+     "fault": "Zone inlet temperature sensor indicates 150 \u00b0C",
+     "start": "2019-07-17 11:30:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating valve is stuck in intermediate position during cooling regime",
+     "start": "2019-07-24 10:20:00",
+     "caught": false
+    },
+    {
+     "fault": "Zone outlet temperature sensor indicates 150 \u00b0C",
+     "start": "2019-08-21 12:05:00",
+     "caught": true
+    }
+   ],
+   "episodes": [
+    {
+     "rank": 1,
+     "start": "Thu Jul 11 13:25",
+     "fault": "",
+     "fault_share": 0.0,
+     "names_the_part": null,
+     "calls_it_normal": false
+    },
+    {
+     "rank": 2,
+     "start": "Mon Mar 11 10:40",
+     "fault": "",
+     "fault_share": 0.0,
+     "names_the_part": null,
+     "calls_it_normal": false
+    },
+    {
+     "rank": 3,
+     "start": "Tue Apr 16 08:05",
+     "fault": "Quick regimes cycling",
+     "fault_share": 0.29,
+     "names_the_part": true,
+     "calls_it_normal": false
+    },
+    {
+     "rank": 4,
+     "start": "Tue Jun 25 13:05",
+     "fault": "",
+     "fault_share": 0.0,
+     "names_the_part": null,
+     "calls_it_normal": false
+    },
+    {
+     "rank": 5,
+     "start": "Tue Mar 12 09:10",
+     "fault": "",
+     "fault_share": 0.0,
+     "names_the_part": null,
+     "calls_it_normal": false
+    }
+   ]
+  },
+  "AHU24": {
+   "valid_windows": 732,
+   "flagged": 122,
+   "flagged_touching_a_fault": 25,
+   "auroc": 0.803,
+   "top20_touching_a_fault": 13,
+   "fault_runs": 18,
+   "caught": 11,
+   "runs": [
+    {
+     "fault": "Dampers are closed during heating regime",
+     "start": "2019-03-01 08:50:00",
+     "caught": true
+    },
+    {
+     "fault": "Fans are OFF during heating regime",
+     "start": "2019-03-01 12:40:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating valve is closed during heating regime",
+     "start": "2019-03-08 08:35:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating valve is open to the maximum level during heating regime",
+     "start": "2019-03-08 12:45:00",
+     "caught": false
+    },
+    {
+     "fault": "Heating pump is OFF during heating regime",
+     "start": "2019-03-15 09:00:00",
+     "caught": false
+    },
+    {
+     "fault": "Heating valve is stuck in intermediate position during heating regime",
+     "start": "2019-03-15 12:30:00",
+     "caught": false
+    },
+    {
+     "fault": "Zone inlet temperature sensor indicates -20 \u00b0C",
+     "start": "2019-03-22 09:30:00",
+     "caught": true
+    },
+    {
+     "fault": "Zone outlet temperature sensor indicates -20 \u00b0 C",
+     "start": "2019-03-29 12:25:00",
+     "caught": true
+    },
+    {
+     "fault": "Quick regimes cycling",
+     "start": "2019-04-23 07:30:00",
+     "caught": false
+    },
+    {
+     "fault": "Both fan differential pressure sensor tubes are disconnected",
+     "start": "2019-05-10 11:50:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating pump is ON during ventilate regime",
+     "start": "2019-06-07 07:35:00",
+     "caught": true
+    },
+    {
+     "fault": "Cooling valve is closed during cooling regime",
+     "start": "2019-06-10 08:05:00",
+     "caught": false
+    },
+    {
+     "fault": "Heating pump is ON and valve is opened during ventilate regime",
+     "start": "2019-06-10 11:45:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating valve is ON during ventilate regime",
+     "start": "2019-06-11 07:15:00",
+     "caught": false
+    },
+    {
+     "fault": "Dampers are closed during cooling regime",
+     "start": "2019-06-11 10:00:00",
+     "caught": true
+    },
+    {
+     "fault": "Zone inlet temperature sensor indicates 150 \u00b0C",
+     "start": "2019-07-17 11:30:00",
+     "caught": true
+    },
+    {
+     "fault": "Heating valve is stuck in intermediate position during cooling regime",
+     "start": "2019-07-24 10:20:00",
+     "caught": false
+    },
+    {
+     "fault": "Zone outlet temperature sensor indicates 150 \u00b0C",
+     "start": "2019-08-21 12:10:00",
+     "caught": true
+    }
+   ],
+   "episodes": [
+    {
+     "rank": 1,
+     "start": "Mon Jun 10 10:15",
+     "fault": "Heating pump is ON and valve is opened during ventilate regime",
+     "fault_share": 0.29,
+     "names_the_part": false,
+     "calls_it_normal": false
+    },
+    {
+     "rank": 2,
+     "start": "Thu Jul 18 04:05",
+     "fault": "",
+     "fault_share": 0.0,
+     "names_the_part": null,
+     "calls_it_normal": false
+    },
+    {
+     "rank": 3,
+     "start": "Tue Aug 06 04:10",
+     "fault": "",
+     "fault_share": 0.0,
+     "names_the_part": null,
+     "calls_it_normal": false
+    },
+    {
+     "rank": 4,
+     "start": "Fri Mar 29 08:40",
+     "fault": "",
+     "fault_share": 0.0,
+     "names_the_part": null,
+     "calls_it_normal": false
+    },
+    {
+     "rank": 5,
+     "start": "Wed Aug 28 19:30",
+     "fault": "",
+     "fault_share": 0.0,
+     "names_the_part": null,
+     "calls_it_normal": false
+    }
+   ]
+  }
+ },
+ "by_fault": {
+  "Both fan differential pressure sensor tubes are disconnected": {
+   "caught": 4,
+   "runs": 4
+  },
+  "Cooling pump is ON during heating regime": {
+   "caught": 1,
+   "runs": 2
+  },
+  "Cooling valve is closed during cooling regime": {
+   "caught": 3,
+   "runs": 4
+  },
+  "Dampers are closed during cooling regime": {
+   "caught": 4,
+   "runs": 4
+  },
+  "Dampers are closed during heating regime": {
+   "caught": 4,
+   "runs": 4
+  },
+  "Dampres are closed during ventilate regime": {
+   "caught": 1,
+   "runs": 1
+  },
+  "Fans are OFF during heating regime": {
+   "caught": 4,
+   "runs": 4
+  },
+  "Heat exchanger is closed": {
+   "caught": 0,
+   "runs": 1
+  },
+  "Heating pump is OFF during heating regime": {
+   "caught": 0,
+   "runs": 4
+  },
+  "Heating pump is ON and valve is opened during ventilate regime": {
+   "caught": 4,
+   "runs": 4
+  },
+  "Heating pump is ON during ventilate regime": {
+   "caught": 3,
+   "runs": 3
+  },
+  "Heating valve is ON during ventilate regime": {
+   "caught": 3,
+   "runs": 4
+  },
+  "Heating valve is closed during heating regime": {
+   "caught": 4,
+   "runs": 4
+  },
+  "Heating valve is open to the maximum level during cooling regime": {
+   "caught": 1,
+   "runs": 2
+  },
+  "Heating valve is open to the maximum level during heating regime": {
+   "caught": 2,
+   "runs": 4
+  },
+  "Heating valve is stuck in intermediate position during cooling regime": {
+   "caught": 1,
+   "runs": 4
+  },
+  "Heating valve is stuck in intermediate position during heating regime": {
+   "caught": 2,
+   "runs": 4
+  },
+  "One of fan differential pressure sensor tubes is disconnected": {
+   "caught": 3,
+   "runs": 3
+  },
+  "Quick regimes cycling": {
+   "caught": 3,
+   "runs": 4
+  },
+  "Zone inlet temperature sensor indicates -20 \u00b0C": {
+   "caught": 3,
+   "runs": 4
+  },
+  "Zone inlet temperature sensor indicates 150 \u00b0C": {
+   "caught": 4,
+   "runs": 4
+  },
+  "Zone outlet temperature sensor indicates -20 \u00b0 C": {
+   "caught": 3,
+   "runs": 3
+  },
+  "Zone outlet temperature sensor indicates 150 \u00b0C": {
+   "caught": 4,
+   "runs": 4
+  }
+ }
+}

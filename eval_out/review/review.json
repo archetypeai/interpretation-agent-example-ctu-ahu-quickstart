@@ -1,0 +1,490 @@
+{
+ "AHU1": [
+  {
+   "rank": 1,
+   "start": "Tue Jun 11 09:00",
+   "end": "Tue Jun 11 13:55",
+   "windows": 4,
+   "peak": 3.14,
+   "peak_window": 698,
+   "stands_out": [
+    {
+     "feature": "logic__real_value__fan_exahust_air level",
+     "z": -14.4
+    },
+    {
+     "feature": "logic__real_value__fan_exahust_air spread",
+     "z": 5.7
+    },
+    {
+     "feature": "logic__real_value__fan_fresh_air spread",
+     "z": 4.1
+    }
+   ],
+   "start_epoch": 1560243600,
+   "end_epoch": 1560261300
+  },
+  {
+   "rank": 2,
+   "start": "Wed Jul 17 10:25",
+   "end": "Wed Jul 17 14:20",
+   "windows": 3,
+   "peak": 3.134,
+   "peak_window": 1018,
+   "stands_out": [
+    {
+     "feature": "air_temperature__real_value__supply_air_outlet level",
+     "z": 105.7
+    },
+    {
+     "feature": "air_temperature__real_value__supply_air_outlet spread",
+     "z": 32.1
+    },
+    {
+     "feature": "signal__required_value__chiller_valve spread",
+     "z": 10.7
+    }
+   ],
+   "start_epoch": 1563359100,
+   "end_epoch": 1563373200
+  },
+  {
+   "rank": 3,
+   "start": "Fri Mar 01 07:00",
+   "end": "Fri Mar 01 14:55",
+   "windows": 7,
+   "peak": 3.033,
+   "peak_window": 2,
+   "stands_out": [
+    {
+     "feature": "water_temperature__required_value__heater spread",
+     "z": 17.1
+    },
+    {
+     "feature": "logic__real_value__fan_exahust_air level",
+     "z": -14.4
+    },
+    {
+     "feature": "logic__real_value__fan_fresh_air level",
+     "z": -13.4
+    }
+   ],
+   "start_epoch": 1551423600,
+   "end_epoch": 1551452100
+  },
+  {
+   "rank": 4,
+   "start": "Fri May 03 05:20",
+   "end": "Fri May 03 08:15",
+   "windows": 2,
+   "peak": 2.52,
+   "peak_window": 435,
+   "stands_out": [
+    {
+     "feature": "signal__required_value__fan_fresh_air spread",
+     "z": 8.7
+    },
+    {
+     "feature": "signal__required_value__fan_exahust_air spread",
+     "z": 8.7
+    },
+    {
+     "feature": "signal__required_value__heater_valve level",
+     "z": 6.9
+    }
+   ],
+   "start_epoch": 1556860800,
+   "end_epoch": 1556871300
+  },
+  {
+   "rank": 5,
+   "start": "Fri Jun 21 06:10",
+   "end": "Fri Jun 21 12:05",
+   "windows": 4,
+   "peak": 2.482,
+   "peak_window": 785,
+   "stands_out": [
+    {
+     "feature": "air_temperature__required_value__exahust_air_inlet spread",
+     "z": 5.6
+    },
+    {
+     "feature": "signal__required_value__fan_exahust_air spread",
+     "z": 2.6
+    },
+    {
+     "feature": "signal__required_value__fan_fresh_air spread",
+     "z": 2.6
+    }
+   ],
+   "start_epoch": 1561097400,
+   "end_epoch": 1561118700
+  }
+ ],
+ "AHU18": [
+  {
+   "rank": 1,
+   "start": "Mon Mar 18 07:30",
+   "end": "Mon Mar 18 11:25",
+   "windows": 3,
+   "peak": 3.522,
+   "peak_window": 95,
+   "stands_out": [
+    {
+     "feature": "logic__real_value__fan_fresh_air level",
+     "z": -9.5
+    },
+    {
+     "feature": "signal__required_value__fan_exahust_air spread",
+     "z": 6.7
+    },
+    {
+     "feature": "logic__real_value__fan_fresh_air spread",
+     "z": 5.8
+    }
+   ],
+   "start_epoch": 1552894200,
+   "end_epoch": 1552908300
+  },
+  {
+   "rank": 2,
+   "start": "Mon Mar 11 09:00",
+   "end": "Mon Mar 11 11:55",
+   "windows": 2,
+   "peak": 3.304,
+   "peak_window": 56,
+   "stands_out": [
+    {
+     "feature": "signal__required_value__heater_valve spread",
+     "z": 8711.5
+    },
+    {
+     "feature": "signal__required_value__heat_recovery_bypass spread",
+     "z": 10.1
+    },
+    {
+     "feature": "water_temperature__real_value__heater_behind spread",
+     "z": 4.3
+    }
+   ],
+   "start_epoch": 1552294800,
+   "end_epoch": 1552305300
+  },
+  {
+   "rank": 3,
+   "start": "Fri Mar 01 07:00",
+   "end": "Fri Mar 01 14:55",
+   "windows": 7,
+   "peak": 3.255,
+   "peak_window": 1,
+   "stands_out": [
+    {
+     "feature": "signal__required_value__heater_valve spread",
+     "z": 1960.9
+    },
+    {
+     "feature": "water_temperature__required_value__heater spread",
+     "z": 42.6
+    },
+    {
+     "feature": "signal__required_value__heat_recovery_bypass spread",
+     "z": 16.8
+    }
+   ],
+   "start_epoch": 1551423600,
+   "end_epoch": 1551452100
+  },
+  {
+   "rank": 4,
+   "start": "Tue Apr 23 07:05",
+   "end": "Tue Apr 23 14:00",
+   "windows": 5,
+   "peak": 3.153,
+   "peak_window": 284,
+   "stands_out": [
+    {
+     "feature": "signal__required_value__heater_valve spread",
+     "z": 2965.0
+    },
+    {
+     "feature": "air_temperature__required_value__exahust_air_inlet spread",
+     "z": 20.1
+    },
+    {
+     "feature": "air_temperature__required_value__exahust_air_inlet level",
+     "z": -1.2
+    }
+   ],
+   "start_epoch": 1556003100,
+   "end_epoch": 1556028000
+  },
+  {
+   "rank": 5,
+   "start": "Fri May 10 06:50",
+   "end": "Fri May 10 13:45",
+   "windows": 6,
+   "peak": 2.858,
+   "peak_window": 393,
+   "stands_out": [
+    {
+     "feature": "signal__required_value__heater_valve spread",
+     "z": 8188.8
+    },
+    {
+     "feature": "water_temperature__required_value__heater spread",
+     "z": 21.0
+    },
+    {
+     "feature": "logic__real_value__fan_fresh_air level",
+     "z": -9.5
+    }
+   ],
+   "start_epoch": 1557471000,
+   "end_epoch": 1557495900
+  }
+ ],
+ "AHU23": [
+  {
+   "rank": 1,
+   "start": "Thu Jul 11 13:25",
+   "end": "Thu Jul 11 16:20",
+   "windows": 2,
+   "peak": 7.275,
+   "peak_window": 890,
+   "stands_out": [
+    {
+     "feature": "signal__required_value__fan_fresh_air spread",
+     "z": 13.2
+    },
+    {
+     "feature": "signal__required_value__fan_exahust_air spread",
+     "z": 13.2
+    },
+    {
+     "feature": "signal__required_value__heat_recovery_bypass spread",
+     "z": 3.5
+    }
+   ],
+   "start_epoch": 1562851500,
+   "end_epoch": 1562862000
+  },
+  {
+   "rank": 2,
+   "start": "Mon Mar 11 10:40",
+   "end": "Mon Mar 11 12:35",
+   "windows": 1,
+   "peak": 4.99,
+   "peak_window": 37,
+   "stands_out": [
+    {
+     "feature": "water_temperature__required_value__heater spread",
+     "z": 32.3
+    },
+    {
+     "feature": "logic__real_value__fan_exahust_air spread",
+     "z": 14.1
+    },
+    {
+     "feature": "signal__required_value__heater_valve spread",
+     "z": 11.0
+    }
+   ],
+   "start_epoch": 1552300800,
+   "end_epoch": 1552307700
+  },
+  {
+   "rank": 3,
+   "start": "Tue Apr 16 08:05",
+   "end": "Tue Apr 16 11:00",
+   "windows": 2,
+   "peak": 4.947,
+   "peak_window": 231,
+   "stands_out": [
+    {
+     "feature": "air_temperature__required_value__exahust_air_inlet spread",
+     "z": 22.3
+    },
+    {
+     "feature": "signal__required_value__heater_valve spread",
+     "z": 7.5
+    },
+    {
+     "feature": "air_temperature__real_value__supply_air_outlet spread",
+     "z": 6.7
+    }
+   ],
+   "start_epoch": 1555401900,
+   "end_epoch": 1555412400
+  },
+  {
+   "rank": 4,
+   "start": "Tue Jun 25 13:05",
+   "end": "Tue Jun 25 15:00",
+   "windows": 1,
+   "peak": 4.545,
+   "peak_window": 767,
+   "stands_out": [
+    {
+     "feature": "signal__required_value__fan_fresh_air spread",
+     "z": 11.0
+    },
+    {
+     "feature": "signal__required_value__fan_exahust_air spread",
+     "z": 11.0
+    },
+    {
+     "feature": "logic__required_value__chiller level",
+     "z": 1.2
+    }
+   ],
+   "start_epoch": 1561467900,
+   "end_epoch": 1561474800
+  },
+  {
+   "rank": 5,
+   "start": "Tue Mar 12 09:10",
+   "end": "Tue Mar 12 13:05",
+   "windows": 3,
+   "peak": 4.507,
+   "peak_window": 42,
+   "stands_out": [
+    {
+     "feature": "water_temperature__required_value__heater spread",
+     "z": 24.8
+    },
+    {
+     "feature": "logic__real_value__fan_exahust_air spread",
+     "z": 14.1
+    },
+    {
+     "feature": "signal__required_value__heater_valve spread",
+     "z": 8.3
+    }
+   ],
+   "start_epoch": 1552381800,
+   "end_epoch": 1552395900
+  }
+ ],
+ "AHU24": [
+  {
+   "rank": 1,
+   "start": "Mon Jun 10 10:15",
+   "end": "Mon Jun 10 14:10",
+   "windows": 3,
+   "peak": 6.059,
+   "peak_window": 561,
+   "stands_out": [
+    {
+     "feature": "signal__required_value__fan_fresh_air level",
+     "z": -16.2
+    },
+    {
+     "feature": "signal__required_value__fan_exahust_air level",
+     "z": -16.2
+    },
+    {
+     "feature": "signal__required_value__fan_exahust_air spread",
+     "z": 16.2
+    }
+   ],
+   "start_epoch": 1560161700,
+   "end_epoch": 1560175800
+  },
+  {
+   "rank": 2,
+   "start": "Thu Jul 18 04:05",
+   "end": "Thu Jul 18 06:00",
+   "windows": 1,
+   "peak": 3.856,
+   "peak_window": 649,
+   "stands_out": [
+    {
+     "feature": "water_temperature__required_value__heater spread",
+     "z": 57.1
+    },
+    {
+     "feature": "signal__required_value__fan_exahust_air level",
+     "z": -11.5
+    },
+    {
+     "feature": "signal__required_value__fan_fresh_air level",
+     "z": -11.5
+    }
+   ],
+   "start_epoch": 1563422700,
+   "end_epoch": 1563429600
+  },
+  {
+   "rank": 3,
+   "start": "Tue Aug 06 04:10",
+   "end": "Tue Aug 06 06:05",
+   "windows": 1,
+   "peak": 3.605,
+   "peak_window": 712,
+   "stands_out": [
+    {
+     "feature": "water_temperature__required_value__heater spread",
+     "z": 68.0
+    },
+    {
+     "feature": "signal__required_value__fan_fresh_air spread",
+     "z": 15.9
+    },
+    {
+     "feature": "signal__required_value__fan_exahust_air spread",
+     "z": 15.9
+    }
+   ],
+   "start_epoch": 1565064600,
+   "end_epoch": 1565071500
+  },
+  {
+   "rank": 4,
+   "start": "Fri Mar 29 08:40",
+   "end": "Fri Mar 29 14:35",
+   "windows": 5,
+   "peak": 3.477,
+   "peak_window": 69,
+   "stands_out": [
+    {
+     "feature": "air_temperature__real_value__exahust_air_inlet spread",
+     "z": 406.6
+    },
+    {
+     "feature": "air_temperature__real_value__exahust_air_inlet level",
+     "z": 349.6
+    },
+    {
+     "feature": "water_temperature__required_value__heater spread",
+     "z": 57.8
+    }
+   ],
+   "start_epoch": 1553848800,
+   "end_epoch": 1553870100
+  },
+  {
+   "rank": 5,
+   "start": "Wed Aug 28 19:30",
+   "end": "Wed Aug 28 21:25",
+   "windows": 1,
+   "peak": 3.358,
+   "peak_window": 937,
+   "stands_out": [
+    {
+     "feature": "air_temperature__real_value__exahust_air_inlet level",
+     "z": 9.5
+    },
+    {
+     "feature": "signal__required_value__fan_fresh_air spread",
+     "z": 4.2
+    },
+    {
+     "feature": "signal__required_value__fan_exahust_air spread",
+     "z": 4.2
+    }
+   ],
+   "start_epoch": 1567020600,
+   "end_epoch": 1567027500
+  }
+ ]
+}
