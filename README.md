@@ -31,7 +31,7 @@
 | 1 | **Prepare** one file per unit: operating rows, 20 points, no labels | your computer | ~30 s |
 | 2 | **Discover:** `od` scores every 2-hour window of each unit | platform, batch | ~7 min |
 | 3 | **Review:** flagged windows become episodes; what stands out in each, from the data | your computer | ~10 s |
-| 4 | **Interpret:** the Interpretation Agent explains each episode's peak window | platform, serving | ~1 min |
+| 4 | **Interpret:** the Interpretation Agent explains each episode's peak window | platform, serving | a few minutes to deploy, then ~1 min |
 | 5 | **Grade:** open the fault labels; compare the detections and the explanations | your computer | ~10 s |
 
 - **Result:** `od` catches **61 of the 79 induced fault runs** with no labels (every run of 12 of the 23
@@ -105,7 +105,7 @@ cp .env.example .env                     # then fill in ATAI_API_KEY and ATAI_AP
 - **Endpoint:** `https://platform.u1.archetypeai.app/api`, with your Archetype AI API key. It serves both
   `od` and `interpretation-agent`.
 - **`.env` wins over** `ATAI_API_KEY` / `ATAI_API_ENDPOINT` exported in your shell. Every platform script
-  prints the endpoint and the key's last 4 characters it uses.
+  prints the endpoint it uses and the key's last 4 characters.
 - **Skip to Stage 2:** the prepared files are in the repo (`data/prepared/`), so Stages 0–1 are optional.
 - **Before your first run,** move `eval_out/` aside to compare your outputs with ours. Platform ids go to
   `out/`, which is not in the repo.
@@ -149,7 +149,7 @@ AHU23: 20,610 of 52,705 rows (unit on 21,834, less 1,223 start-up rows), 20 poin
 AHU24: 11,377 of 52,705 rows (unit on 12,929, less 1,552 start-up rows), 20 points, 368 fault rows in 18 runs (3.2%)
 ```
 
-Faults are 2–3 % of each unit's rows: rare, as a label-free detector assumes. **Writes:**
+Faults are 2–3.5 % of each unit's rows: rare, as a label-free detector assumes. **Writes:**
 `data/prepared/ctu_<unit>.csv`, `ctu_<unit>_labels.csv` and `prepare_report.json`.
 
 ### Stage 2: Discover
@@ -275,7 +275,7 @@ What it says (all 20 in `eval_out/interpret/interpret.md`):
 | AHU1 #3, Mar 1 | dampers closed during heating | "the exhaust fan … and fresh-air fan … are running at only 0.08 on average instead of the usual 1.00" |
 | AHU18 #5, May 10 | a differential-pressure sensor tube disconnected | "the supply fresh-air fan logic … is averaging 0.12, significantly lower than the usual 1.00", with the heating valve swinging |
 | AHU24 #4, Mar 29 | none | "The exhaust air temperature … averaging 118.3 degC, compared to the usual … 23.0 degC … potential calibration errors or sensor failures". The same 150 °C zone-sensor fault is labelled on AHU1 that day, but not on AHU24: probably an unlabelled induced fault. |
-| AHU23 #1, Jul 11 | none | fan commands swinging (standard deviation 5–10 % against a usual 0) and the heat-recovery bypass at 49.5 %: ordinary control activity, or an unlogged event |
+| AHU23 #1, Jul 11 | none | fan commands swinging (standard deviation 5–10 % against a usual 0) and the heat-recovery bypass command swinging with a standard deviation of 49.5 %: ordinary control activity, or an unlogged event |
 
 **Writes:** `eval_out/interpret/interpret.{md,json}` (per episode: the window, the reference window, what
 stands out, the answer, its tokens and time) and `requests/`.
@@ -298,7 +298,7 @@ What each step's request holds (saved in `eval_out/context/requests/`):
 |---|---|---|---|---|---|
 | `detection.window` | the window | same | same | same | same |
 | `context.references.normal`, `background_state` | none | Stage 4's reference window | same | same | same |
-| `sensor_metadata` | as the dataset names each point: "exhaust fan logic, 0/1, real value" | same | each command with what it drives (as in Stage 4) | same | same |
+| `sensor_metadata` | as the dataset names each point: what it measures, its unit, `required value` or `real value` | same | each command with what it drives (as in Stage 4) | same | same |
 | `detection.contributing_channels` | none | none | none | the exhaust and fresh-air fans | same |
 | `state_definitions` | generic: "a 2-hour stretch unlike most of this unit's operation over six months" | generic | generic | generic | what stands out, in the points' units (as in Stage 4) |
 
@@ -314,12 +314,12 @@ What each answer says (all five in `eval_out/context/context.md`):
 
 1. **Data only:** finds the stopped exhaust fan (0.08), then compares it with "the healthy baseline
    where it averaged 0.9583". There is no baseline in the request; 0.9583 is the fresh-air fan in the
-   same window. **An invented baseline**, as in the MetroPT ladder.
+   same window: **an invented baseline**.
 2. **+ reference:** "The exhaust fan … dropped from 1.0 to 0.0, indicating the fan stopped", and reads the
    heat-recovery bypass cycling as "a control loop attempting to compensate".
 3. **+ command/response:** **loses the fan.** It compares the extract and supply air temperatures with the
    reference (26.18 °C against 24.86 °C) and suggests checking "the cooling coils and air filters". With
-   20 points described as commands and responses, it picks a pair that moved a little.
+   20 points described and none singled out, it picks two that moved a little.
 4. **+ contributing channels:** back on the fan: "the exhaust fan … dropped from a continuous 1.0 status to
    0.0 … whereas in the healthy baseline it remains consistently at 1.0 … inspect the exhaust fan's power
    supply and mechanical components".
@@ -327,9 +327,9 @@ What each answer says (all five in `eval_out/context/context.md`):
    deviation 0.28 against 0.00), for both fans: Stage 4's answer.
 
 None of the five names the dampers, the labelled cause: a closed damper shows up here only as the fans it
-stops. On this unit the signature is large enough that the agent finds it with no context at all, unlike
-MetroPT's, where it took the command/response pair. **What keeps it on the signature is
-`contributing_channels`:** without them, more description (step 3) sent it to the wrong points. The two
+stops. On this unit the signature is large enough that the agent finds it with no context at all; in the MetroPT
+ladder, the leak was read as a fault only from step 4. In both, **what keeps the answer on the finding is
+`contributing_channels`:** here, without them, more description (step 3) sent it to the wrong points. The two
 checks are mechanical (a reference window's average quoted to 2 decimals; a standing-out point named), so
 read the answers too.
 
@@ -400,8 +400,8 @@ Our run on production on 2026-12-01:
   any label; the Interpretation Agent explains them with the pair that diverged (a fan commanded but not
   running) and the values against an ordinary window of the same unit.
 - **It explains the signature, not always the cause.** For a supply-air sensor stuck at 150 °C it reports the
-  temperature correctly but blames the cooling loop; for the same fault on the extract-air sensor it suggests
-  a sensor failure.
+  temperature correctly but blames the cooling loop; for what is probably the same fault on AHU24's extract-air
+  sensor (unlabelled there) it suggests a sensor failure.
 - **The contributing channels keep the explanation on the finding.** With 20 points described and no
   `contributing_channels`, the agent explained a stopped exhaust fan as warm air and fouled coils (Stage 4b).
 - **A label-free detector finds more than the labels.** Most flagged windows touch no labelled fault. Some
