@@ -1,4 +1,4 @@
-# Label-Free Anomaly Discovery and the Interpretation Agent on air-handling units: quickstart
+# The Label-Free Anomaly Discovery Agent and the Interpretation Agent on air-handling units: quickstart
 
 > Six months of building-management logs from four air-handling units, every 5 minutes. Nobody
 > has labelled them. The **Label-Free Anomaly Discovery Agent** finds the stretches that are
@@ -10,11 +10,11 @@
 
 - **What:** two Archetype AI platform agents in a row, through **Agent Lifecycle 2.0**
   (project → blueprint → package → deployment → session):
-  - `od`, **Label-Free Anomaly Discovery**, in **batch**: scores every 2-hour window of a unit's six months
+  - the **Label-Free Anomaly Discovery Agent** (blueprint `od`), in **batch**: scores every 2-hour window of a unit's six months
     against the unit's other windows (Omega 1.5 embeddings plus 7 statistics per point, fused into a Local
     Outlier Factor). No labels, no normal reference, nothing trained ahead of time.
-  - `interpretation-agent`, the **Interpretation Agent**, in **serving**: one request for each of the top 5
-    episodes per unit (20 of the 269 episodes `od` flagged), answered in 2–4 seconds with an explanation
+  - the **Interpretation Agent** (blueprint `interpretation-agent`), in **serving**: one request for each of the top 5
+    episodes per unit (20 of the 269 episodes the Label-Free Anomaly Discovery Agent flagged), answered in 2–4 seconds with an explanation
     that quotes measured values.
 - **Data:** the [CTU air-handling-unit fault dataset](https://doi.org/10.17632/jkw85sm4v4.1) (Nehasil 2021,
   Czech Technical University in Prague, CC BY 4.0): six real air-handling units, March–August 2019,
@@ -29,12 +29,12 @@
 |---|---|---|---|
 | 0 | **Download** the dataset from Mendeley Data (29 MB) | your computer | ~10 s |
 | 1 | **Prepare** one file per unit: operating rows, 20 points, no labels | your computer | ~30 s |
-| 2 | **Discover:** `od` scores every 2-hour window of each unit | platform, batch | ~7 min |
+| 2 | **Discover:** the Label-Free Anomaly Discovery Agent scores every 2-hour window of each unit | platform, batch | ~7 min |
 | 3 | **Review:** flagged windows become episodes; what stands out in each, from the data | your computer | ~10 s |
 | 4 | **Interpret:** the Interpretation Agent explains each episode's peak window | platform, serving | a few minutes to deploy, then ~1 min |
 | 5 | **Grade:** open the fault labels; compare the detections and the explanations | your computer | ~10 s |
 
-- **Result:** `od` catches **61 of the 79 induced fault runs** with no labels (every run of 12 of the 23
+- **Result:** the Label-Free Anomaly Discovery Agent catches **61 of the 79 induced fault runs** with no labels (every run of 12 of the 23
   fault types in these units). On AHU1, the three top episodes are all induced faults, and each explanation
   names the right part of the unit: the dampers closed (the fans stop running though commanded), and the
   supply-air sensor reading 117 °C on average against a usual 21 °C. None of the 20 explanations calls an
@@ -46,19 +46,19 @@
 ```mermaid
 flowchart LR
     D["Mendeley Data<br/>6 unit spreadsheets"] --> S01["Stages 0–1<br/>download, prepare<br/>(your computer)"]
-    S01 --> S2["Stage 2: Discover<br/><b>od</b> (batch)<br/>a score per 2-hour window"]
+    S01 --> S2["Stage 2: Discover<br/><b>Label-Free Anomaly<br/>Discovery Agent</b> (batch)<br/>a score per 2-hour window"]
     S2 --> S3["Stage 3: Review<br/>episodes, and what stands out<br/>(your computer)"]
-    S3 --> S4["Stage 4: Interpret<br/><b>interpretation-agent</b> (serving)<br/>an explanation per episode"]
+    S3 --> S4["Stage 4: Interpret<br/><b>Interpretation Agent</b> (serving)<br/>an explanation per episode"]
     S4 --> S5["Stage 5: Grade<br/>against the fault labels<br/>(your computer)"]
     L[("fault labels<br/>ctu_&lt;unit&gt;_labels.csv")] -.->|read only here| S5
 ```
 
-- **`od` says *that* a window is unusual, not *why*.** It returns a score and a label per window.
+- **The Label-Free Anomaly Discovery Agent says *that* a window is unusual, not *why*.** It returns a score and a label per window.
 - **Stage 3 finds what stands out, from the data alone.** For an episode's highest-scoring window, every
   point's level and spread against the unit's usual window, as a robust z. For AHU1's dampers-closed episode
   it reports the exhaust fan running 0.08 of the time against a usual 1.00.
 - **Only the top 5 episodes per unit go to the Interpretation Agent,** ranked by their highest window
-  score: a subset of what `od` flagged, sized for review (Stage 4 says how they are chosen).
+  score: a subset of what the Label-Free Anomaly Discovery Agent flagged, sized for review (Stage 4 says how they are chosen).
 - **The Interpretation Agent explains that finding.** It is given the episode's highest-scoring window, an ordinary window of the same
   unit near the same time, what stands out (in the points' own units) and what each point measures and
   drives, and answers with an explanation measured against the ordinary window. That is the agent's
@@ -131,7 +131,7 @@ python prep/prepare.py
 
 One file per unit, from its spreadsheet:
 - **the rows where the unit is on** (`logic__real_value__air_handling_unit` = 1) and every point is present:
-  when the unit is off its points don't describe operation, and nights become gaps `od` won't window across;
+  when the unit is off its points don't describe operation, and nights become gaps the Label-Free Anomaly Discovery Agent won't window across;
 - **without the first hour of each on-period:** fans ramp up and the heating overshoots at every start, and
   left in, those start-ups are what a label-free detector finds first (fault detection on HVAC leaves start-up
   transients out for the same reason);
@@ -161,7 +161,7 @@ python run/discover.py
 In the project `Interpretation Agent CTU AHU quickstart` (reused if it exists): a copy of `od` with this
 example's values (the `timestamp` column, the 20 points, windows of 24 rows (2 h) every 12 rows (1 h), and
 `max_temporal_gap` 600 s so a window that spans a night or a missing row is marked invalid), packaged,
-deployed as `batch`, and one session per unit. `od` fits on each unit's own windows and scores the same windows.
+deployed as `batch`, and one session per unit. The Label-Free Anomaly Discovery Agent fits on each unit's own windows and scores the same windows.
 
 **Expect:**
 
@@ -204,14 +204,14 @@ python run/interpret.py                  # the top 5 episodes of each unit: 20 r
 python run/interpret.py --dry-run        # write the requests only
 ```
 
-**Which detections are sent: a subset of what `od` flagged.**
+**Which detections are sent: a subset of what the Label-Free Anomaly Discovery Agent flagged.**
 
-1. `od` labels each window `anomaly` or `normal` with its own threshold (Stage 2).
+1. The Label-Free Anomaly Discovery Agent labels each window `anomaly` or `normal` with its own threshold (Stage 2).
 2. Stage 3 merges flagged windows that overlap or touch into **episodes** and ranks the episodes by their
    highest window score.
 3. Stage 4 sends the **top 5 episodes per unit**, and for each only its **highest-scoring window**.
 
-| unit | windows flagged by `od` | episodes | sent to the Interpretation Agent |
+| unit | windows flagged by the Label-Free Anomaly Discovery Agent | episodes | sent to the Interpretation Agent |
 |---|---|---|---|
 | AHU1 | 90 | 40 | 5 |
 | AHU18 | 127 | 53 | 5 |
@@ -262,7 +262,7 @@ jq '.request | {contributing_channels: .detection.contributing_channels, states:
   eval_out/interpret/requests/ctu_AHU24_ep4.json
 ```
 
-The agent runs as a **serving** deployment in the same project as `od`: a copy of `interpretation-agent`,
+The agent runs as a **serving** deployment in the same project as the Label-Free Anomaly Discovery Agent: a copy of `interpretation-agent`,
 packaged, deployed, one session, each request sent to `POST /agents/sessions/{id}/query`. The deployment is
 stopped at the end (`--keep` leaves it up).
 
@@ -341,7 +341,7 @@ read the answers too.
 python run/grade.py
 ```
 
-The only stage that reads the fault labels. Per unit: `od`'s AUROC for "the window is a fault", how many of
+The only stage that reads the fault labels. Per unit: the Label-Free Anomaly Discovery Agent's AUROC for "the window is a fault", how many of
 the 20 highest-scoring windows touch a fault, which labelled fault runs a flagged window overlaps, which
 episodes are faults, and for each Stage 4 explanation of a fault window whether it names the part of the unit
 the fault is in and whether it calls the window normal.
@@ -354,7 +354,7 @@ the fault is in and whether it calls the window normal.
   2. Wed Jul 17 10:25  Zone inlet temperature sensor indicates 150 °C (79% of the window); explanation names the part: yes; calls it normal: no
   3. Fri Mar 01 07:00  Dampers are closed during heating regime (96% of the window); explanation names the part: yes; calls it normal: no
   …
-=== fault runs caught by od, all units: 61/79
+=== fault runs caught by the Label-Free Anomaly Discovery Agent, all units: 61/79
   4/4  Both fan differential pressure sensor tubes are disconnected
   4/4  Dampers are closed during cooling regime
   …
@@ -396,7 +396,7 @@ Our run on production on 2026-12-01:
 
 ## What this says
 
-- **On data with commands and responses, both agents do their part.** `od` ranks induced faults high without
+- **On data with commands and responses, both agents do their part.** The Label-Free Anomaly Discovery Agent ranks induced faults high without
   any label; the Interpretation Agent explains them with the pair that diverged (a fan commanded but not
   running) and the values against an ordinary window of the same unit.
 - **It explains the signature, not always the cause.** For a supply-air sensor stuck at 150 °C it reports the
@@ -418,7 +418,7 @@ Our run on production on 2026-12-01:
 | `common.py` | paths, units, windows, the 20 points and their descriptions |
 | `od_api.py` | a small standard-library client for the Lifecycle 2.0 calls |
 | `prep/download.py`, `prep/prepare.py` | Stages 0 and 1 |
-| `run/discover.py` | Stage 2: `od` on the platform, batch |
+| `run/discover.py` | Stage 2: the Label-Free Anomaly Discovery Agent on the platform, batch |
 | `run/review.py` | Stage 3: episodes and what stands out, local |
 | `run/interpret.py` | Stage 4: the Interpretation Agent, serving |
 | `run/context.py` | Stage 4b (optional): one window, five requests, more context each time |

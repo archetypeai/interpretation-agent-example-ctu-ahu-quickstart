@@ -126,7 +126,7 @@ def main() -> int:
         print()
     result["by_fault"] = {k: {"caught": a, "runs": b} for k, (a, b) in sorted(by_fault.items())}
     total = sum(v[0] for v in by_fault.values()), sum(v[1] for v in by_fault.values())
-    print(f"=== fault runs caught by od, all units: {total[0]}/{total[1]}")
+    print(f"=== fault runs caught by the Label-Free Anomaly Discovery Agent, all units: {total[0]}/{total[1]}")
     for k, (a, b) in sorted(by_fault.items(), key=lambda kv: (-kv[1][0] / kv[1][1], kv[0])):
         print(f"  {a}/{b}  {k}")
     write_json(EVAL_OUT / "grade" / "grade.json", result)
