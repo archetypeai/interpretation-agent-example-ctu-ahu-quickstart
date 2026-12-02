@@ -280,6 +280,61 @@ What it says (all 20 in `eval_out/interpret/interpret.md`):
 **Writes:** `eval_out/interpret/interpret.{md,json}` (per episode: the window, the reference window, what
 stands out, the answer, its tokens and time) and `requests/`.
 
+### Stage 4b: Context (optional)
+
+```sh
+python run/context.py                          # AHU1, episode 1 (dampers closed during cooling)
+python run/context.py --unit AHU24 --episode 1
+```
+
+How much does the answer depend on what the agent is told? One episode's window (AHU1 #1), sent five
+times. The window and the reference window stay the same; each step adds one piece of context to the
+request before it, and step 5 is Stage 4's request, unchanged. Reads no label. The same ladder as the
+[MetroPT-3 quickstart](https://github.com/archetypeai/interpretation-agent-example-metropt-quickstart)'s.
+
+What each step's request holds (saved in `eval_out/context/requests/`):
+
+| field | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| `detection.window` | the window | same | same | same | same |
+| `context.references.normal`, `background_state` | none | Stage 4's reference window | same | same | same |
+| `sensor_metadata` | as the dataset names each point: "exhaust fan logic, 0/1, real value" | same | each command with what it drives (as in Stage 4) | same | same |
+| `detection.contributing_channels` | none | none | none | the exhaust and fresh-air fans | same |
+| `state_definitions` | generic: "a 2-hour stretch unlike most of this unit's operation over six months" | generic | generic | generic | what stands out, in the points' units (as in Stage 4) |
+
+| step | adds | quotes a reference level | names a point that stands out | prompt tokens |
+|---|---|---|---|---|
+| 1 data only | the window; the points as the dataset names them; generic states; no reference | n/a | yes | 4,446 |
+| 2 + reference | an ordinary window of the same unit as `normal` | yes | yes | 27,645 |
+| 3 + command/response | each command described with what it drives | yes | **no** | 15,228 |
+| 4 + contributing channels | the points that stand out in this window | yes | yes | 14,905 |
+| 5 + what stands out | the definitions say what stands out (Stage 4's request) | yes | yes | 4,841 |
+
+What each answer says (all five in `eval_out/context/context.md`):
+
+1. **Data only:** finds the stopped exhaust fan (0.08), then compares it with "the healthy baseline
+   where it averaged 0.9583". There is no baseline in the request; 0.9583 is the fresh-air fan in the
+   same window. **An invented baseline**, as in the MetroPT ladder.
+2. **+ reference:** "The exhaust fan … dropped from 1.0 to 0.0, indicating the fan stopped", and reads the
+   heat-recovery bypass cycling as "a control loop attempting to compensate".
+3. **+ command/response:** **loses the fan.** It compares the extract and supply air temperatures with the
+   reference (26.18 °C against 24.86 °C) and suggests checking "the cooling coils and air filters". With
+   20 points described as commands and responses, it picks a pair that moved a little.
+4. **+ contributing channels:** back on the fan: "the exhaust fan … dropped from a continuous 1.0 status to
+   0.0 … whereas in the healthy baseline it remains consistently at 1.0 … inspect the exhaust fan's power
+   supply and mechanical components".
+5. **+ what stands out:** every figure against the unit's usual window (0.08 against 1.00; standard
+   deviation 0.28 against 0.00), for both fans: Stage 4's answer.
+
+None of the five names the dampers, the labelled cause: a closed damper shows up here only as the fans it
+stops. On this unit the signature is large enough that the agent finds it with no context at all, unlike
+MetroPT's, where it took the command/response pair. **What keeps it on the signature is
+`contributing_channels`:** without them, more description (step 3) sent it to the wrong points. The two
+checks are mechanical (a reference window's average quoted to 2 decimals; a standing-out point named), so
+read the answers too. Run on production, 2026-12-01.
+
+**Writes:** `eval_out/context/context.{md,json}` and `requests/`.
+
 ### Stage 5: Grade
 
 ```sh
@@ -347,6 +402,8 @@ Our run on Dev on 2026-12-01, with a developer key:
 - **It explains the signature, not always the cause.** For a supply-air sensor stuck at 150 °C it reports the
   temperature correctly but blames the cooling loop; for the same fault on the extract-air sensor it suggests
   a sensor failure.
+- **The contributing channels keep the explanation on the finding.** With 20 points described and no
+  `contributing_channels`, the agent explained a stopped exhaust fan as warm air and fouled coils (Stage 4b).
 - **A label-free detector finds more than the labels.** Most flagged windows touch no labelled fault. Some
   are probably unlabelled events (AHU24's 150 °C extract-air reading on the day the same fault is labelled on
   AHU1); others are ordinary control activity. The ranking is better than the threshold: on AHU1, 16 of the
@@ -364,6 +421,7 @@ Our run on Dev on 2026-12-01, with a developer key:
 | `run/discover.py` | Stage 2: `od` on the platform, batch |
 | `run/review.py` | Stage 3: episodes and what stands out, local |
 | `run/interpret.py` | Stage 4: the Interpretation Agent, serving |
+| `run/context.py` | Stage 4b (optional): one window, five requests, more context each time |
 | `run/grade.py` | Stage 5: against the fault labels, local |
 | `run/cleanup.py` | deletes what Stages 2 and 4 made on the platform |
 | `data/prepared/` | the four input files and their label sidecars (Stage 1) |
