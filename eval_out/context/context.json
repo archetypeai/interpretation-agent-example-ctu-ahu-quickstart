@@ -21,7 +21,7 @@
     "calls it normal": false
    },
    "prompt_tokens": 4446,
-   "seconds": 3.3
+   "seconds": 2.9
   },
   {
    "step": "2",
@@ -34,7 +34,7 @@
     "calls it normal": false
    },
    "prompt_tokens": 27645,
-   "seconds": 5.2
+   "seconds": 4.0
   },
   {
    "step": "3",
@@ -60,7 +60,7 @@
     "calls it normal": false
    },
    "prompt_tokens": 14905,
-   "seconds": 4.1
+   "seconds": 4.0
   },
   {
    "step": "5",

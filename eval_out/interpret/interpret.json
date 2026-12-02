@@ -1,6 +1,6 @@
 {
- "run": "2026-12-01T20:27:35+00:00",
- "endpoint": "https://platform.dev.u1.archetypeai.app",
+ "run": "2026-12-02T05:14:26+00:00",
+ "endpoint": "https://platform.u1.archetypeai.app",
  "episodes": [
   {
    "unit": "AHU1",
@@ -27,7 +27,7 @@
     "prompt_tokens": 4841,
     "completion_tokens": 171
    },
-   "seconds": 2.4
+   "seconds": 2.7
   },
   {
    "unit": "AHU1",
@@ -54,7 +54,7 @@
     "prompt_tokens": 4835,
     "completion_tokens": 188
    },
-   "seconds": 2.6
+   "seconds": 3.2
   },
   {
    "unit": "AHU1",
@@ -82,7 +82,7 @@
     "prompt_tokens": 4840,
     "completion_tokens": 173
    },
-   "seconds": 2.4
+   "seconds": 3.0
   },
   {
    "unit": "AHU1",
@@ -110,7 +110,7 @@
     "prompt_tokens": 4843,
     "completion_tokens": 177
    },
-   "seconds": 2.5
+   "seconds": 3.1
   },
   {
    "unit": "AHU1",
@@ -133,12 +133,12 @@
     1561108200,
     1561115100
    ],
-   "answer": "The system is operating in an **anomaly** state, characterized by significant variability in the exhaust air temperature set point and fan signals compared to the unit's usual stable operation. The **exhaust air temperature set point** (air_temperature__required_value__exahust_air_inlet) swung with a standard deviation of 1.53 degC, while the **exhaust fan signal** (signal__required_value__fan_exahust_air) and **supply fan signal** (signal__required_value__fan_fresh_air) each varied with a standard deviation of 7.34%. This indicates the controller is actively adjusting these parameters, unlike the typical steady-state behavior where these values remain constant. To investigate the cause of this instability, check the control logic or external inputs driving the exhaust air temperature set point.",
+   "answer": "The system is operating in an **anomaly** state, characterized by significant variability in control setpoints that deviates from the unit's usual stable operation. Specifically, the extract air from the zone air temperature set point (air_temperature__required_value__exahust_air_inlet) swung with a standard deviation of 1.53 degC, while the exhaust fan signal (signal__required_value__fan_exahust_air) and supply (fresh-air) fan signal (signal__required_value__fan_fresh_air) both swung with a standard deviation of 7.34%. This indicates the controller is issuing highly volatile commands rather than maintaining steady targets. To investigate, check the controller logic or history for the source of these setpoint variations.",
    "usage": {
     "prompt_tokens": 4854,
-    "completion_tokens": 168
+    "completion_tokens": 154
    },
-   "seconds": 2.4
+   "seconds": 2.9
   },
   {
    "unit": "AHU18",
@@ -165,7 +165,7 @@
     "prompt_tokens": 4838,
     "completion_tokens": 173
    },
-   "seconds": 2.4
+   "seconds": 3.0
   },
   {
    "unit": "AHU18",
@@ -193,7 +193,7 @@
     "prompt_tokens": 4845,
     "completion_tokens": 232
    },
-   "seconds": 3.0
+   "seconds": 3.6
   },
   {
    "unit": "AHU18",
@@ -221,7 +221,7 @@
     "prompt_tokens": 4838,
     "completion_tokens": 214
    },
-   "seconds": 2.8
+   "seconds": 3.4
   },
   {
    "unit": "AHU18",
@@ -248,7 +248,7 @@
     "prompt_tokens": 4839,
     "completion_tokens": 188
    },
-   "seconds": 2.6
+   "seconds": 3.1
   },
   {
    "unit": "AHU18",
@@ -276,7 +276,7 @@
     "prompt_tokens": 4838,
     "completion_tokens": 213
    },
-   "seconds": 2.8
+   "seconds": 3.4
   },
   {
    "unit": "AHU23",
@@ -304,7 +304,7 @@
     "prompt_tokens": 4848,
     "completion_tokens": 223
    },
-   "seconds": 2.9
+   "seconds": 3.6
   },
   {
    "unit": "AHU23",
@@ -332,7 +332,7 @@
     "prompt_tokens": 4845,
     "completion_tokens": 176
    },
-   "seconds": 2.5
+   "seconds": 3.0
   },
   {
    "unit": "AHU23",
@@ -360,7 +360,7 @@
     "prompt_tokens": 4853,
     "completion_tokens": 219
    },
-   "seconds": 2.9
+   "seconds": 3.7
   },
   {
    "unit": "AHU23",
@@ -388,7 +388,7 @@
     "prompt_tokens": 4841,
     "completion_tokens": 191
    },
-   "seconds": 2.6
+   "seconds": 3.2
   },
   {
    "unit": "AHU23",
@@ -416,7 +416,7 @@
     "prompt_tokens": 4845,
     "completion_tokens": 185
    },
-   "seconds": 2.6
+   "seconds": 3.1
   },
   {
    "unit": "AHU24",
@@ -443,7 +443,7 @@
     "prompt_tokens": 4831,
     "completion_tokens": 153
    },
-   "seconds": 2.2
+   "seconds": 2.8
   },
   {
    "unit": "AHU24",
@@ -471,7 +471,7 @@
     "prompt_tokens": 4839,
     "completion_tokens": 268
    },
-   "seconds": 3.3
+   "seconds": 3.9
   },
   {
    "unit": "AHU24",
@@ -499,7 +499,7 @@
     "prompt_tokens": 4846,
     "completion_tokens": 159
    },
-   "seconds": 2.3
+   "seconds": 2.9
   },
   {
    "unit": "AHU24",
@@ -526,7 +526,7 @@
     "prompt_tokens": 4846,
     "completion_tokens": 189
    },
-   "seconds": 2.6
+   "seconds": 3.2
   },
   {
    "unit": "AHU24",
@@ -554,7 +554,7 @@
     "prompt_tokens": 4848,
     "completion_tokens": 118
    },
-   "seconds": 1.9
+   "seconds": 2.5
   }
  ]
 }

@@ -14,7 +14,7 @@
     against the unit's other windows (Omega 1.5 embeddings plus 7 statistics per point, fused into a Local
     Outlier Factor). No labels, no normal reference, nothing trained ahead of time.
   - `interpretation-agent`, the **Interpretation Agent**, in **serving**: one request for each of the top 5
-    episodes per unit (20 of the 269 episodes `od` flagged), answered in 2–3 seconds with an explanation
+    episodes per unit (20 of the 269 episodes `od` flagged), answered in 2–4 seconds with an explanation
     that quotes measured values.
 - **Data:** the [CTU air-handling-unit fault dataset](https://doi.org/10.17632/jkw85sm4v4.1) (Nehasil 2021,
   Czech Technical University in Prague, CC BY 4.0): six real air-handling units, March–August 2019,
@@ -29,7 +29,7 @@
 |---|---|---|---|
 | 0 | **Download** the dataset from Mendeley Data (29 MB) | your computer | ~10 s |
 | 1 | **Prepare** one file per unit: operating rows, 20 points, no labels | your computer | ~30 s |
-| 2 | **Discover:** `od` scores every 2-hour window of each unit | platform, batch | ~4 min |
+| 2 | **Discover:** `od` scores every 2-hour window of each unit | platform, batch | ~7 min |
 | 3 | **Review:** flagged windows become episodes; what stands out in each, from the data | your computer | ~10 s |
 | 4 | **Interpret:** the Interpretation Agent explains each episode's peak window | platform, serving | ~1 min |
 | 5 | **Grade:** open the fault labels; compare the detections and the explanations | your computer | ~10 s |
@@ -102,8 +102,8 @@ pip install -r requirements.txt          # numpy, pandas, openpyxl; the platform
 cp .env.example .env                     # then fill in ATAI_API_KEY and ATAI_API_ENDPOINT
 ```
 
-- **One deployment for both agents.** Use a key for a deployment that serves both `od` and
-  `interpretation-agent`; as of 2026-12-01 that is Dev, `https://platform.dev.u1.archetypeai.app/api`.
+- **One deployment for both agents.** Use a production key and `https://platform.u1.archetypeai.app/api`,
+  which serves both `od` and `interpretation-agent`.
 - **`.env` wins over** `ATAI_API_KEY` / `ATAI_API_ENDPOINT` exported in your shell. Every platform script
   prints the endpoint and the key's last 4 characters it uses.
 - **Skip to Stage 2:** the prepared files are in the repo (`data/prepared/`), so Stages 0–1 are optional.
@@ -166,9 +166,9 @@ deployed as `batch`, and one session per unit. `od` fits on each unit's own wind
 **Expect:**
 
 ```
-AHU1: 1418 windows, 262 invalid (span a gap), 90 flagged; 215 s -> eval_out/discover/od-ctu_AHU1.csv
+AHU1: 1418 windows, 262 invalid (span a gap), 90 flagged; 224 s -> eval_out/discover/od-ctu_AHU1.csv
 AHU18: 1093 windows, 250 invalid (span a gap), 127 flagged; 11 s -> eval_out/discover/od-ctu_AHU18.csv
-AHU23: 1716 windows, 189 invalid (span a gap), 203 flagged; 204 s -> eval_out/discover/od-ctu_AHU23.csv
+AHU23: 1716 windows, 189 invalid (span a gap), 203 flagged; 184 s -> eval_out/discover/od-ctu_AHU23.csv
 AHU24: 947 windows, 215 invalid (span a gap), 122 flagged; 1 s -> eval_out/discover/od-ctu_AHU24.csv
 ```
 
@@ -331,7 +331,7 @@ stops. On this unit the signature is large enough that the agent finds it with n
 MetroPT's, where it took the command/response pair. **What keeps it on the signature is
 `contributing_channels`:** without them, more description (step 3) sent it to the wrong points. The two
 checks are mechanical (a reference window's average quoted to 2 decimals; a standing-out point named), so
-read the answers too. Run on production, 2026-12-01.
+read the answers too.
 
 **Writes:** `eval_out/context/context.{md,json}` and `requests/`.
 
@@ -376,7 +376,7 @@ else is left in it. Uploaded files stay.
 
 ## Results
 
-Our run on Dev on 2026-12-01, with a developer key:
+Our run on production on 2026-12-01:
 
 | unit | windows scored | flagged | flagged touching a fault | AUROC | fault runs caught | top-20 windows touching a fault | top-5 episodes that are faults |
 |---|---|---|---|---|---|---|---|
@@ -390,7 +390,7 @@ Our run on Dev on 2026-12-01, with a developer key:
   pressure-sensor faults
   (through their effect on the fans). **Missed:** heating pump off (0/4) and the heat exchanger closed (0/1),
   which barely move the logged points.
-- **Explanations:** 20, in 2–3 s each. Each explanation of a fault window names the right part of the unit
+- **Explanations:** 20, in 2–4 s each. Each explanation of a fault window names the right part of the unit
   except AHU24 #1 (a heating fault during ventilation, explained through the fan commands). None calls an
   episode normal.
 
