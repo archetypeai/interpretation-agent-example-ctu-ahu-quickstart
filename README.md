@@ -102,8 +102,8 @@ pip install -r requirements.txt          # numpy, pandas, openpyxl; the platform
 cp .env.example .env                     # then fill in ATAI_API_KEY and ATAI_API_ENDPOINT
 ```
 
-- **One deployment for both agents.** Use a production key and `https://platform.u1.archetypeai.app/api`,
-  which serves both `od` and `interpretation-agent`.
+- **Endpoint:** `https://platform.u1.archetypeai.app/api`, with your Archetype AI API key. It serves both
+  `od` and `interpretation-agent`.
 - **`.env` wins over** `ATAI_API_KEY` / `ATAI_API_ENDPOINT` exported in your shell. Every platform script
   prints the endpoint and the key's last 4 characters it uses.
 - **Skip to Stage 2:** the prepared files are in the repo (`data/prepared/`), so Stages 0–1 are optional.
@@ -430,7 +430,8 @@ Our run on production on 2026-12-01:
 ## Licence
 
 - **The code and documentation:** Apache License 2.0 ([LICENSE](LICENSE)).
-- **The data files in `data/prepared/`** and the request files in `eval_out/interpret/requests/`: derived from
+- **The data files in `data/prepared/`** and the request files in `eval_out/interpret/requests/` and
+  `eval_out/context/requests/`: derived from
   the CTU dataset and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), like the
   original; **not** Apache-2.0. Their attribution is below and in
   [`data/prepared/README.md`](data/prepared/README.md).
