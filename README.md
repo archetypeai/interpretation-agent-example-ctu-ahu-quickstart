@@ -266,7 +266,8 @@ The agent runs as a **serving** deployment in the same project as the Label-Free
 packaged, deployed, one session, each request sent to `POST /agents/sessions/{id}/query`. The deployment is
 stopped at the end (`--keep` leaves it up).
 
-What it says (all 20 in `eval_out/interpret/interpret.md`):
+Each answer is printed under its episode's line as it arrives, wrapped to the terminal (at most 100
+columns). What it says (all 20 in `eval_out/interpret/interpret.md`):
 
 | episode | fault label (read only in Stage 5) | the Interpretation Agent's answer (shortened) |
 |---|---|---|

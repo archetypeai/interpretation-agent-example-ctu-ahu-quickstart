@@ -27,7 +27,9 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import shutil
 import sys
+import textwrap
 import time
 from pathlib import Path
 
@@ -186,6 +188,7 @@ def main() -> int:
         return 0
     st = read_json(STATE) if STATE.exists() else {}
     session = setup(st)
+    width = min(shutil.get_terminal_size((100, 20)).columns, 100)
     try:
         for it in items:
             t0 = time.time()
@@ -194,8 +197,9 @@ def main() -> int:
             it["usage"] = reply["response"]["data"].get("usage")
             it["seconds"] = round(time.time() - t0, 1)
             print(f"  {it['unit']:<5} #{it['episode']} {it['peak_window']}  {it['seconds']:5.1f} s  "
-                  f"{', '.join(c.split('__')[2] + '/' + c.split('__')[1].split('_')[0] for c in it['contributing_channels'])}",
-                  flush=True)
+                  f"{', '.join(c.split('__')[2] + '/' + c.split('__')[1].split('_')[0] for c in it['contributing_channels'])}")
+            print(textwrap.fill(it["answer"].replace("**", ""), width=width, initial_indent="    ",
+                                subsequent_indent="    ") + "\n", flush=True)
     finally:
         od_api.end_session(session)
         if not args.keep:
