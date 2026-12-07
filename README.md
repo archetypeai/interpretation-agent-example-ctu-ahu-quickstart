@@ -384,10 +384,10 @@ robust-z points.
 
 How much does the answer depend on what the agent is told? One episode's window (AHU1 #1), sent five
 times. The window and the reference window stay the same; each step adds one piece of context to the
-request before it, and step 5 is Stage 4's request. Reads no label. The results below are from production
-(2026-12-01), without `--sensor-attribution`. For this episode that changes only step 5: `od` names the same
-two fans as robust z, so steps 1–4 are the same requests, and step 5's `anomaly` definition leaves out the
-exhaust fan's spread. The same ladder as the
+request before it, and step 5 is Stage 4's request. Reads no label. The results below are from Dev
+(2026-12-07), with `--sensor-attribution`. For this episode `od` names the same two fans as robust z, so
+steps 1–4 are the same requests with or without the flag; only step 5's `anomaly` definition differs (it
+leaves out the exhaust fan's spread). The same ladder as the
 [MetroPT-3 quickstart](https://github.com/archetypeai/interpretation-agent-example-metropt-quickstart)'s.
 
 What each step's request holds (saved in `eval_out/context/requests/`):
@@ -403,33 +403,41 @@ What each step's request holds (saved in `eval_out/context/requests/`):
 | step | adds | quotes a reference level | names a point that stands out | prompt tokens |
 |---|---|---|---|---|
 | 1 data only | the window; the points as the dataset names them; generic states; no reference | n/a | yes | 4,446 |
-| 2 + reference | an ordinary window of the same unit as `normal` | yes | yes | 27,645 |
+| 2 + reference | an ordinary window of the same unit as `normal` | yes | yes | 16,590 |
 | 3 + command/response | each command described with what it drives | yes | **no** | 15,228 |
 | 4 + contributing channels | the points that stand out in this window | yes | yes | 14,905 |
-| 5 + what stands out | the definitions say what stands out (Stage 4's request without `--sensor-attribution`) | yes | yes | 4,841 |
+| 5 + what stands out | the definitions say what stands out (Stage 4's request) | yes | yes | 4,803 |
 
 What each answer says (all five in `eval_out/context/context.md`):
 
-1. **Data only:** finds the stopped exhaust fan (0.08), then compares it with "the healthy baseline
-   where it averaged 0.9583". There is no baseline in the request; 0.9583 is the fresh-air fan in the
-   same window: **an invented baseline**.
-2. **+ reference:** "The exhaust fan … dropped from 1.0 to 0.0, indicating the fan stopped", and reads the
-   heat-recovery bypass cycling as "a control loop attempting to compensate".
-3. **+ command/response:** **loses the fan.** It compares the extract and supply air temperatures with the
-   reference (26.18 °C against 24.86 °C) and suggests checking "the cooling coils and air filters". With
-   20 points described and none singled out, it picks two that moved a little.
+1. **Data only:** finds the exhaust fan at 0.0833 over the window, "contrasting with the typical behavior
+   of the unit", with nothing to compare it with, and asks for a healthy baseline. It also lists the
+   fresh-air fan (0.9583) and the chiller pump.
+2. **+ reference:** the exhaust fan at 0.0833 against 1.0 in the reference ("largely inactive"), the
+   extract air at 26.18 °C against 24.86 °C and the heater's water at 29.54 °C against 25.75 °C; "inspect
+   the exhaust fan mechanism and its control logic".
+3. **+ command/response:** **loses the fan as the finding.** It quotes only the extract air temperature
+   (26.18 °C against 24.86 °C) and suggests to "check the exhaust fan operation and damper positions".
+   With 20 points described and none singled out, it reads one that moved a little; the fan comes up only
+   as something to check.
 4. **+ contributing channels:** back on the fan: "the exhaust fan … dropped from a continuous 1.0 status to
    0.0 … whereas in the healthy baseline it remains consistently at 1.0 … inspect the exhaust fan's power
    supply and mechanical components".
-5. **+ what stands out:** every figure against the unit's usual window (0.08 against 1.00; standard
-   deviation 0.28 against 0.00), for both fans: Stage 4's answer.
+5. **+ what stands out:** every figure against the unit's usual window (the exhaust fan at 0.08 against
+   1.00; the fresh-air fan's standard deviation 0.20 against 0.00): Stage 4's answer for this episode.
 
-None of the five names the dampers, the labelled cause: a closed damper shows up here only as the fans it
-stops. On this unit the signature is large enough that the agent finds it with no context at all; in the MetroPT
-ladder, the leak was read as a fault only from step 4. In both, **what keeps the answer on the finding is
-`contributing_channels`:** here, without them, more description (step 3) sent it to the wrong points. The two
-checks are mechanical (a reference window's average quoted to 2 decimals; a standing-out point named), so
-read the answers too.
+The agent's answer to one request is not fixed. On production (2026-12-01), the same requests 1–3 drew
+other answers: step 1 compared the fan with "the healthy baseline where it averaged 0.9583" (the fresh-air
+fan in the same window: an invented baseline), step 2 read the heat-recovery bypass cycling as "a control
+loop attempting to compensate", and step 3 suggested "the cooling coils and air filters". Step 4's answer
+was the same word for word.
+
+Only step 3 names the dampers, the labelled cause, and only as something to check: a closed damper shows
+up here as the fans it stops. On this unit the signature is large enough that the agent finds it with no
+context at all; in the MetroPT ladder, the leak was read as a fault only from step 4. In both, **what keeps
+the answer on the finding is `contributing_channels`:** here, without them, more description (step 3) moved
+it to a temperature, on Dev and on production. The two checks are mechanical (a reference window's average
+quoted to 2 decimals; a standing-out point named), so read the answers too.
 
 **Writes:** `eval_out/context/context.{md,json}` and `requests/`.
 

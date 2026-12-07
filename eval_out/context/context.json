@@ -1,12 +1,12 @@
 {
  "unit": "AHU1",
  "episode": 1,
+ "attribution": true,
  "peak_window": "Tue Jun 11 10:00",
  "episode_span": "Tue Jun 11 09:00 -> Tue Jun 11 13:55 (4 windows)",
  "reference_window": "Wed Jun 12 09:55",
  "stands_out": [
   "logic__real_value__fan_exahust_air averages 0.08 0/1 here against a usual 1.00 (much lower)",
-  "logic__real_value__fan_exahust_air swings with a standard deviation of 0.28 0/1 here against a usual 0.00 (much more)",
   "logic__real_value__fan_fresh_air swings with a standard deviation of 0.20 0/1 here against a usual 0.00 (somewhat more)"
  ],
  "steps": [
@@ -14,40 +14,40 @@
    "step": "1",
    "name": "data only",
    "adds": "the window; the points as the dataset names them; generic states; no reference",
-   "answer": "The system is operating as an anomaly, defined as a 2-hour stretch unlike most of this unit's operation over six months. This deviation is evidenced by the operational state of the exhaust fan logic (logic__real_value__fan_exahust_air), which averaged 0.0833 during the window from 10:00 to 11:55, contrasting with the typical behavior recorded in the healthy baseline where it averaged 0.9583. The supply fan logic (logic__real_value__fan_fresh_air) remained active at 0.9583, but the significant drop in exhaust fan activity marks the departure from standard cycling patterns. To address this, the operator should inspect the exhaust fan motor and control wiring for potential failures or interruptions that prevented it from running at its usual frequency.",
+   "answer": "The system is operating as an anomaly, defined as a 2-hour stretch unlike most of this unit's operation over six months. This deviation is evidenced by the operational state of the exhaust fan logic (logic__real_value__fan_exahust_air), which averaged 0.0833 during the window from 10:00 to 11:55, contrasting with the typical behavior of the unit. The fresh-air fan logic (logic__real_value__fan_fresh_air) remained active at 0.9583, while the chiller pump logic (logic__required_value__chiller_pump) was required to be on (mean 1.0). To further characterize this unusual operational pattern, compare the current performance of the exhaust fan against the healthy baseline using the `defining_comparison` tool.",
    "checks": {
     "quotes a reference level": null,
     "names a point that stands out": true,
     "calls it normal": false
    },
    "prompt_tokens": 4446,
-   "seconds": 2.9
+   "seconds": 3.9
   },
   {
    "step": "2",
    "name": "+ reference",
    "adds": "an ordinary window of the same unit near the same time as `normal`",
-   "answer": "The system is operating as an **anomaly**, characterized by a 2-hour stretch unlike the unit's typical behavior. The exhaust fan logic (logic__real_value__fan_exahust_air) dropped from 1.0 to 0.0, indicating the fan stopped, while the supply air temperature (air_temperature__real_value__supply_air_outlet) remained near 21.1\u00b0C. The heat recovery bypass signal (signal__required_value__heat_recovery_bypass) cycled between 0% and 100%, suggesting a control loop attempting to compensate for the lost exhaust flow. Check the exhaust fan motor and control wiring to restore normal airflow.",
+   "answer": "The system is currently operating in an **anomaly** state, characterized by a significant deviation from its typical six-month performance profile. The exhaust fan (logic__real_value__fan_exahust_air) has dropped to a mean of 0.0833, compared to a consistent mean of 1.0 in the normal baseline, indicating it is largely inactive. This inactivity has caused the exhaust air temperature (air_temperature__real_value__exahust_air_inlet) to rise to a mean of 26.18\u00b0C, whereas the normal baseline maintains it at 24.86\u00b0C. Additionally, the heating coil's water temperature (water_temperature__real_value__heater_behind) has increased to a mean of 29.54\u00b0C, deviating from the normal mean of 25.75\u00b0C. These changes suggest a failure in the exhaust air extraction process and a corresponding thermal imbalance in the heating loop. The operator should inspect the exhaust fan mechanism and its control logic to restore normal airflow and temperature regulation.",
    "checks": {
     "quotes a reference level": true,
     "names a point that stands out": true,
     "calls it normal": false
    },
-   "prompt_tokens": 27645,
-   "seconds": 4.0
+   "prompt_tokens": 16590,
+   "seconds": 6.5
   },
   {
    "step": "3",
    "name": "+ command/response",
    "adds": "each command described with what it drives",
-   "answer": "The unit is operating in an **anomaly** state, characterized by a significant deviation from its typical six-month performance profile. The exhaust air inlet temperature (air_temperature__real_value__exahust_air_inlet) averaged 26.18\u00b0C during this window, compared to a baseline mean of 24.86\u00b0C, while the supply air outlet temperature (air_temperature__real_value__supply_air_outlet) averaged 21.08\u00b0C against a baseline mean of 20.99\u00b0C. These elevated temperatures indicate the unit is running hotter than usual, likely due to increased load or reduced efficiency in the heat exchange process. The operator should inspect the cooling coils and air filters for blockages or fouling that could be restricting airflow and reducing heat transfer efficiency.",
+   "answer": "The unit is operating in an **anomaly** state, characterized by a significant deviation from its typical six-month performance profile. The exhaust air temperature (air_temperature__real_value__exahust_air_inlet) averaged 26.18\u00b0C during the window, which is notably higher than the 24.86\u00b0C mean observed in the healthy baseline. This elevated temperature suggests the system is not effectively managing the heat load or airflow as it normally does. To investigate the root cause of this thermal deviation, check the exhaust fan operation and damper positions to ensure they are functioning correctly and not restricted.",
    "checks": {
     "quotes a reference level": true,
     "names a point that stands out": false,
     "calls it normal": false
    },
    "prompt_tokens": 15228,
-   "seconds": 4.0
+   "seconds": 5.2
   },
   {
    "step": "4",
@@ -60,20 +60,20 @@
     "calls it normal": false
    },
    "prompt_tokens": 14905,
-   "seconds": 4.0
+   "seconds": 3.3
   },
   {
    "step": "5",
    "name": "+ what stands out",
    "adds": "the anomaly and normal definitions say what stands out (Stage 4's request)",
-   "answer": "The system is operating in an **anomaly** state, characterized by the exhaust fan (logic__real_value__fan_exahust_air) running at a much lower average rate of 0.08 compared to its usual 1.00, with significantly more variability (standard deviation of 0.28 versus the usual 0.00). This erratic behavior is accompanied by the fresh-air fan (logic__real_value__fan_fresh_air) also showing increased variability (standard deviation of 0.20 versus the usual 0.00). These deviations from the unit's typical 2-hour operational patterns indicate a disruption in the expected fan cycling behavior. To address this, check the physical status and control signals of the exhaust and fresh-air fans to identify the cause of the reduced duty cycle and increased instability.",
+   "answer": "The system is operating in an **anomaly** state, characterized by the exhaust fan (logic__real_value__fan_exahust_air) running at a significantly lower rate of 0.08 compared to its usual 1.00, while the fresh-air fan (logic__real_value__fan_fresh_air) exhibits a standard deviation of 0.20, indicating it is swinging more than the typical 0.00. This deviation from the unit's normal six-month baseline suggests the exhaust fan is not engaging as expected, likely due to a control signal issue or a mechanical fault preventing it from reaching its required state, whereas the fresh-air fan's increased variability may indicate instability in the supply air management. To address this, the operator should inspect the exhaust fan's control signals and mechanical components to determine why it is failing to maintain its standard operational level.",
    "checks": {
     "quotes a reference level": true,
     "names a point that stands out": true,
     "calls it normal": false
    },
-   "prompt_tokens": 4841,
-   "seconds": 2.8
+   "prompt_tokens": 4803,
+   "seconds": 2.3
   }
  ]
 }
