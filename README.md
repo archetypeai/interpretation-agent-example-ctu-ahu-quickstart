@@ -375,14 +375,19 @@ stands out, the answer, its tokens and time) and `requests/`.
 ### Stage 4b: Context (optional)
 
 ```sh
-python run/context.py                          # AHU1, episode 1 (dampers closed during cooling)
-python run/context.py --unit AHU24 --episode 1
+python run/context.py --sensor-attribution                          # AHU1, episode 1 (dampers closed during cooling)
+python run/context.py --sensor-attribution --unit AHU24 --episode 1
 ```
+
+**`--sensor-attribution`** puts `od`'s points in steps 4 and 5, as Stage 4 sends them; without it, Stage 3's
+robust-z points.
 
 How much does the answer depend on what the agent is told? One episode's window (AHU1 #1), sent five
 times. The window and the reference window stay the same; each step adds one piece of context to the
-request before it, and step 5 is Stage 4's request without `--sensor-attribution` (for this episode `od`
-names the same two fans; only the definition is shorter with it). Reads no label. The same ladder as the
+request before it, and step 5 is Stage 4's request. Reads no label. The results below are from production
+(2026-12-01), without `--sensor-attribution`. For this episode that changes only step 5: `od` names the same
+two fans as robust z, so steps 1–4 are the same requests, and step 5's `anomaly` definition leaves out the
+exhaust fan's spread. The same ladder as the
 [MetroPT-3 quickstart](https://github.com/archetypeai/interpretation-agent-example-metropt-quickstart)'s.
 
 What each step's request holds (saved in `eval_out/context/requests/`):
@@ -392,7 +397,7 @@ What each step's request holds (saved in `eval_out/context/requests/`):
 | `detection.window` | the window | same | same | same | same |
 | `context.references.normal`, `background_state` | none | Stage 4's reference window | same | same | same |
 | `sensor_metadata` | as the dataset names each point: what it measures, its unit, `required value` or `real value` | same | each command with what it drives (as in Stage 4) | same | same |
-| `detection.contributing_channels` | none | none | none | the exhaust and fresh-air fans | same |
+| `detection.contributing_channels` | none | none | none | the exhaust and fresh-air fans (`od`'s points; here the same as robust z's) | same |
 | `state_definitions` | generic: "a 2-hour stretch unlike most of this unit's operation over six months" | generic | generic | generic | what stands out, in the points' units (as in Stage 4) |
 
 | step | adds | quotes a reference level | names a point that stands out | prompt tokens |

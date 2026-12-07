@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Stage 4b (optional): Context. How the Interpretation Agent's answer changes with what it is told.
 
-    python run/context.py                          # AHU1's episode 1
-    python run/context.py --unit AHU24 --episode 1
+    python run/context.py --sensor-attribution                          # AHU1's episode 1
+    python run/context.py --sensor-attribution --unit AHU24 --episode 1
+    python run/context.py                                               # Stage 3's robust-z points in steps 4-5
 
 One episode's peak window, sent five times. Each request adds one piece of context to the one before:
   1 data only          the window and the points as the dataset names them (what each measures, its unit,
@@ -11,9 +12,10 @@ One episode's peak window, sent five times. Each request adds one piece of conte
   2 + reference        Stage 4's ordinary window of the same unit as `normal` (the background state)
   3 + command/response each command described with what it drives (fan command -> fan running, valve ->
                        coil water temperature, zone set point -> zone temperature), as in Stage 4
-  4 + contributing     `contributing_channels`: the points Stage 3 finds stand out in this window
+  4 + contributing     `contributing_channels`: the points od names (Stage 3's robust-z points without
+                       --sensor-attribution)
   5 + what stands out  the `anomaly` definition says what stands out, in the points' units, and `normal`
-                       says what the unit's own control does: Stage 4's request without --sensor-attribution
+                       says what the unit's own control does: Stage 4's request, unchanged
 The window and the reference are the same throughout; only the context changes. Uses Stage 4's
 deployment (out/interpret_state.json) and stops it at the end (--keep leaves it up). Reads no label.
 Writes eval_out/context/context.{md,json} and the five requests.
@@ -53,7 +55,7 @@ STEPS = [
     ("2", "+ reference", "an ordinary window of the same unit near the same time as `normal`"),
     ("3", "+ command/response", "each command described with what it drives"),
     ("4", "+ contributing channels", "the points that stand out in this window"),
-    ("5", "+ what stands out", "the anomaly and normal definitions say what stands out (Stage 4's request without --sensor-attribution)"),
+    ("5", "+ what stands out", "the anomaly and normal definitions say what stands out (Stage 4's request)"),
 ]
 
 
@@ -101,12 +103,14 @@ def main() -> int:
     ap.add_argument("--unit", default="AHU1", choices=UNITS)
     ap.add_argument("--episode", type=int, default=1, help="Stage 3's episode rank in that unit")
     ap.add_argument("--keep", action="store_true", help="leave the serving deployment running")
+    ap.add_argument("--sensor-attribution", action="store_true",
+                    help="od's points in steps 4-5, as interpret.py --sensor-attribution sends them")
     args = ap.parse_args()
     review = read_json(EVAL_OUT / "review" / "review.json")
     eps = [e for e in review[args.unit] if e["rank"] == args.episode]
     if not eps or "stands_out" not in eps[0]:
         raise SystemExit(f"no episode {args.episode} with a description in {args.unit}: run run/review.py")
-    item = requests_for(args.unit, eps)[0]
+    item = requests_for(args.unit, eps, args.sensor_attribution)[0]
     reqs = variants(item["request"])
     out = EVAL_OUT / "context"
     (out / "requests").mkdir(parents=True, exist_ok=True)
@@ -130,7 +134,8 @@ def main() -> int:
         if not args.keep:
             od_api.agents().deployments.stop(st["deployment"])
             print(f"stopped deployment {st['deployment']} (--keep leaves it up)")
-    write_json(out / "context.json", {"unit": args.unit, "episode": args.episode, "peak_window": item["peak_window"],
+    write_json(out / "context.json", {"unit": args.unit, "episode": args.episode, "attribution": args.sensor_attribution,
+                                      "peak_window": item["peak_window"],
                                       "episode_span": item["episode_span"], "reference_window": item["reference_window"],
                                       "stands_out": item["stands_out"], "steps": rows})
     md = [f"# Context: one window, five requests ({args.unit}, episode {args.episode}, {item['peak_window']} UTC)", "",

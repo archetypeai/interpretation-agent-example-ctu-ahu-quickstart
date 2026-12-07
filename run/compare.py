@@ -2,7 +2,7 @@
 """The Interpretation Agent's answers with and without od's sensor attribution, side by side.
 
     python run/compare.py
-    python run/compare.py --faults-only      # only the episodes with a labelled fault (reads the labels)
+    python run/compare.py --faults-only      # print only the episodes with a labelled fault (reads the labels)
 
 With: Stage 4's answers (eval_out/interpret/, `interpret.py --sensor-attribution`). Without: the same
 episodes sent with Stage 3's robust-z points (eval_out/interpret_without/, production, 2026-12-01).
@@ -28,7 +28,7 @@ def short(channel: str) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--faults-only", action="store_true", help="only episodes with a labelled fault")
+    ap.add_argument("--faults-only", action="store_true", help="print only the episodes with a labelled fault; writes nothing")
     args = ap.parse_args()
     this = read_json(EVAL_OUT / "interpret" / "interpret.json")
     if not this.get("attribution"):
@@ -63,6 +63,9 @@ def main() -> int:
               f"without: {', '.join(map(short, w['contributing_channels']))}")
     md.insert(4, f"{shown} episodes; the points differ in {differ}.\n")
     out = EVAL_OUT / "interpret" / "side_by_side.md"
+    if args.faults_only:
+        print(f"\n{shown} episodes, the points differ in {differ}")
+        return 0
     out.write_text("\n".join(md) + "\n")
     print(f"\n{shown} episodes, the points differ in {differ}; wrote {rel(out)}")
     return 0
