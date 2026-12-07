@@ -1,6 +1,6 @@
 # The Interpretation Agent with and without the Label-Free Anomaly Discovery Agent's sensor attribution
 
-The same window, reference and metadata in both requests; only `contributing_channels` and the `anomaly` definition differ. **With:** the points od's attribution names (Stage 4c). **Without:** Stage 3's robust-z points (Stage 4).
+The same window, reference and metadata in both requests; only `contributing_channels` and the `anomaly` definition differ. **With:** the points od's attribution names (Stage 4). **Without:** Stage 3's robust-z points (`interpret.py` without the flag).
 
 20 episodes; the points differ in 18.
 

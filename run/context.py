@@ -13,7 +13,7 @@ One episode's peak window, sent five times. Each request adds one piece of conte
                        coil water temperature, zone set point -> zone temperature), as in Stage 4
   4 + contributing     `contributing_channels`: the points Stage 3 finds stand out in this window
   5 + what stands out  the `anomaly` definition says what stands out, in the points' units, and `normal`
-                       says what the unit's own control does: Stage 4's request, unchanged
+                       says what the unit's own control does: Stage 4's request without --sensor-attribution
 The window and the reference are the same throughout; only the context changes. Uses Stage 4's
 deployment (out/interpret_state.json) and stops it at the end (--keep leaves it up). Reads no label.
 Writes eval_out/context/context.{md,json} and the five requests.
@@ -53,7 +53,7 @@ STEPS = [
     ("2", "+ reference", "an ordinary window of the same unit near the same time as `normal`"),
     ("3", "+ command/response", "each command described with what it drives"),
     ("4", "+ contributing channels", "the points that stand out in this window"),
-    ("5", "+ what stands out", "the anomaly and normal definitions say what stands out (Stage 4's request)"),
+    ("5", "+ what stands out", "the anomaly and normal definitions say what stands out (Stage 4's request without --sensor-attribution)"),
 ]
 
 

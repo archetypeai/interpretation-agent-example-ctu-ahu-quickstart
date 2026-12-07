@@ -6,7 +6,6 @@ Not part of the Label-Free Anomaly Discovery agent: this example's own post-proc
 
     python run/review.py
     python run/review.py --top 8
-    python run/review.py --sensor-attribution  # on discover.py --sensor-attribution's output, with od's own split
 
 For each unit:
 1. Episodes: od's flagged windows (label `anomaly`), merged when they overlap or touch, ranked by their
@@ -15,11 +14,11 @@ For each unit:
    window, as a robust z against the unit's usual window: (value - median) / interquartile range over the
    valid windows. On/off points that hardly ever change have no interquartile range; their standard
    deviation is used instead, so "the fan stopped" can still stand out.
-3. With --sensor-attribution: which points od itself says made the peak window's score. Its
+3. When Stage 2 ran with --sensor-attribution: which points od itself says made the peak window's score. Its
    `sensor_score_<point>` columns split the score above 1 by point; each point's share of it is kept,
    and od's channels picked from them (positive shares, largest first, until they cover 60% of the
    score above 1, at most 3). Stage 4 can send those as `contributing_channels`.
-Writes eval_out/review/review.md and review.json (eval_out/review_attr/ with --sensor-attribution).
+Writes eval_out/review/review.md and review.json.
 """
 from __future__ import annotations
 
@@ -31,7 +30,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from common import CHANNELS, STEP_S, UNITS, output_file, prepared_file, rel, stage_dir, write_json  # noqa: E402
+from common import CHANNELS, EVAL_OUT, STEP_S, UNITS, has_split, output_file, prepared_file, rel, write_json  # noqa: E402
 
 SHOW = 3
 OD_COVER = 0.6           # od's channels: the largest positive shares until they cover this much of the score above 1
@@ -107,11 +106,11 @@ def when(ts: float) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--top", type=int, default=5, help="episodes shown per unit")
-    ap.add_argument("--sensor-attribution", action="store_true", help="read discover.py --sensor-attribution's output, add od's split")
     args = ap.parse_args()
     md, js = ["# Review: unusual episodes found by the Label-Free Anomaly Discovery agent", ""], {}
     for unit in UNITS:
-        o = pd.read_csv(output_file(unit, args.sensor_attribution))
+        o = pd.read_csv(output_file(unit))
+        split = has_split(o.columns)
         valid = ~o.invalid.astype(str).str.lower().eq("true")
         z = robust_z(window_features(unit, o), valid)
         eps = sorted(episodes(o), key=lambda e: -o.anomaly_score[e].max())
@@ -119,8 +118,8 @@ def main() -> int:
                 f"flagged in {len(eps)} episodes\n")
         print(head.replace("## ", "=== "))
         md += [head, "| # | from (UTC) | to | windows | peak score | what stands out in the peak window (robust z) |"
-               + (" od's channels (share of the score above 1) |" if args.sensor_attribution else ""),
-               "|---|---|---|---|---|---|" + ("---|" if args.sensor_attribution else "")]
+               + (" od's channels (share of the score above 1) |" if split else ""),
+               "|---|---|---|---|---|---|" + ("---|" if split else "")]
         js[unit] = []
         for k, e in enumerate(eps[:args.top], 1):
             peak = max(e, key=lambda i: o.anomaly_score[i])
@@ -132,7 +131,7 @@ def main() -> int:
                    "start_epoch": int(o.start_timestamp[e[0]]), "end_epoch": int(o.finish_timestamp[e[-1]])}
             line = f"  {k}. {row['start']} -> {row['end']}  {len(e):2d} windows  peak {row['peak']:.2f}  {text}"
             cell = ""
-            if args.sensor_attribution:
+            if split:
                 share = attribution(o, peak)
                 row |= {"attribution": {c: round(float(x), 3) for c, x in share.items()},
                         "od_channels": od_channels(share)}
@@ -144,7 +143,7 @@ def main() -> int:
             md.append(f"| {k} | {row['start']} | {row['end']} | {len(e)} | {row['peak']:.2f} | {text} |{cell}")
         md.append("")
         print()
-    out = stage_dir("review", args.sensor_attribution)
+    out = EVAL_OUT / "review"
     out.mkdir(parents=True, exist_ok=True)
     (out / "review.md").write_text("\n".join(md) + "\n")
     write_json(out / "review.json", js)

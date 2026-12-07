@@ -131,40 +131,122 @@
      "start": "Tue Jun 11 09:00",
      "fault": "Dampers are closed during cooling regime",
      "fault_share": 1.0,
-     "names_the_part": true,
-     "calls_it_normal": false
+     "with": {
+      "contributing_channels": [
+       "logic__real_value__fan_exahust_air",
+       "logic__real_value__fan_fresh_air"
+      ],
+      "channels_name_the_part": true,
+      "names_the_part": true,
+      "calls_it_normal": false
+     },
+     "without": {
+      "contributing_channels": [
+       "logic__real_value__fan_exahust_air",
+       "logic__real_value__fan_fresh_air"
+      ],
+      "channels_name_the_part": true,
+      "names_the_part": true,
+      "calls_it_normal": false
+     }
     },
     {
      "rank": 2,
      "start": "Wed Jul 17 10:25",
      "fault": "Zone inlet temperature sensor indicates 150 \u00b0C",
      "fault_share": 0.79,
-     "names_the_part": true,
-     "calls_it_normal": false
+     "with": {
+      "contributing_channels": [
+       "air_temperature__real_value__supply_air_outlet"
+      ],
+      "channels_name_the_part": true,
+      "names_the_part": true,
+      "calls_it_normal": false
+     },
+     "without": {
+      "contributing_channels": [
+       "air_temperature__real_value__supply_air_outlet",
+       "signal__required_value__chiller_valve"
+      ],
+      "channels_name_the_part": true,
+      "names_the_part": true,
+      "calls_it_normal": false
+     }
     },
     {
      "rank": 3,
      "start": "Fri Mar 01 07:00",
      "fault": "Dampers are closed during heating regime",
      "fault_share": 0.96,
-     "names_the_part": true,
-     "calls_it_normal": false
+     "with": {
+      "contributing_channels": [
+       "logic__real_value__fan_fresh_air",
+       "logic__real_value__fan_exahust_air"
+      ],
+      "channels_name_the_part": true,
+      "names_the_part": true,
+      "calls_it_normal": false
+     },
+     "without": {
+      "contributing_channels": [
+       "water_temperature__required_value__heater",
+       "logic__real_value__fan_exahust_air",
+       "logic__real_value__fan_fresh_air"
+      ],
+      "channels_name_the_part": true,
+      "names_the_part": true,
+      "calls_it_normal": false
+     }
     },
     {
      "rank": 4,
      "start": "Fri May 03 05:20",
      "fault": "",
      "fault_share": 0.0,
-     "names_the_part": null,
-     "calls_it_normal": false
+     "with": {
+      "contributing_channels": [
+       "air_temperature__required_value__exahust_air_inlet",
+       "signal__required_value__fan_fresh_air",
+       "signal__required_value__fan_exahust_air"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     },
+     "without": {
+      "contributing_channels": [
+       "signal__required_value__fan_fresh_air",
+       "signal__required_value__fan_exahust_air",
+       "signal__required_value__heater_valve"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     }
     },
     {
      "rank": 5,
      "start": "Fri Jun 21 06:10",
      "fault": "",
      "fault_share": 0.0,
-     "names_the_part": null,
-     "calls_it_normal": false
+     "with": {
+      "contributing_channels": [
+       "air_temperature__required_value__exahust_air_inlet"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     },
+     "without": {
+      "contributing_channels": [
+       "air_temperature__required_value__exahust_air_inlet",
+       "signal__required_value__fan_exahust_air",
+       "signal__required_value__fan_fresh_air"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     }
     }
    ]
   },
@@ -274,40 +356,121 @@
      "start": "Mon Mar 18 07:30",
      "fault": "",
      "fault_share": 0.0,
-     "names_the_part": null,
-     "calls_it_normal": false
+     "with": {
+      "contributing_channels": [
+       "logic__real_value__fan_fresh_air",
+       "signal__required_value__fan_exahust_air"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     },
+     "without": {
+      "contributing_channels": [
+       "logic__real_value__fan_fresh_air",
+       "signal__required_value__fan_exahust_air"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     }
     },
     {
      "rank": 2,
      "start": "Mon Mar 11 09:00",
      "fault": "",
      "fault_share": 0.0,
-     "names_the_part": null,
-     "calls_it_normal": false
+     "with": {
+      "contributing_channels": [
+       "logic__real_value__fan_exahust_air",
+       "logic__real_value__fan_fresh_air"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     },
+     "without": {
+      "contributing_channels": [
+       "signal__required_value__heater_valve",
+       "signal__required_value__heat_recovery_bypass",
+       "water_temperature__real_value__heater_behind"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     }
     },
     {
      "rank": 3,
      "start": "Fri Mar 01 07:00",
      "fault": "Dampers are closed during heating regime",
      "fault_share": 0.92,
-     "names_the_part": true,
-     "calls_it_normal": false
+     "with": {
+      "contributing_channels": [
+       "logic__real_value__fan_exahust_air",
+       "logic__real_value__fan_fresh_air"
+      ],
+      "channels_name_the_part": true,
+      "names_the_part": true,
+      "calls_it_normal": false
+     },
+     "without": {
+      "contributing_channels": [
+       "signal__required_value__heater_valve",
+       "water_temperature__required_value__heater",
+       "signal__required_value__heat_recovery_bypass"
+      ],
+      "channels_name_the_part": false,
+      "names_the_part": true,
+      "calls_it_normal": false
+     }
     },
     {
      "rank": 4,
      "start": "Tue Apr 23 07:05",
      "fault": "Quick regimes cycling",
      "fault_share": 0.54,
-     "names_the_part": true,
-     "calls_it_normal": false
+     "with": {
+      "contributing_channels": [
+       "air_temperature__required_value__exahust_air_inlet"
+      ],
+      "channels_name_the_part": true,
+      "names_the_part": true,
+      "calls_it_normal": false
+     },
+     "without": {
+      "contributing_channels": [
+       "signal__required_value__heater_valve",
+       "air_temperature__required_value__exahust_air_inlet"
+      ],
+      "channels_name_the_part": true,
+      "names_the_part": true,
+      "calls_it_normal": false
+     }
     },
     {
      "rank": 5,
      "start": "Fri May 10 06:50",
      "fault": "One of fan differential pressure sensor tubes is disconnected",
      "fault_share": 0.88,
-     "names_the_part": true,
-     "calls_it_normal": false
+     "with": {
+      "contributing_channels": [
+       "logic__real_value__fan_fresh_air"
+      ],
+      "channels_name_the_part": true,
+      "names_the_part": true,
+      "calls_it_normal": false
+     },
+     "without": {
+      "contributing_channels": [
+       "signal__required_value__heater_valve",
+       "water_temperature__required_value__heater",
+       "logic__real_value__fan_fresh_air"
+      ],
+      "channels_name_the_part": true,
+      "names_the_part": true,
+      "calls_it_normal": false
+     }
     }
    ]
   },
@@ -427,40 +590,124 @@
      "start": "Thu Jul 11 13:25",
      "fault": "",
      "fault_share": 0.0,
-     "names_the_part": null,
-     "calls_it_normal": false
+     "with": {
+      "contributing_channels": [
+       "signal__required_value__fan_fresh_air",
+       "signal__required_value__fan_exahust_air"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     },
+     "without": {
+      "contributing_channels": [
+       "signal__required_value__fan_fresh_air",
+       "signal__required_value__fan_exahust_air",
+       "signal__required_value__heat_recovery_bypass"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     }
     },
     {
      "rank": 2,
      "start": "Mon Mar 11 10:40",
      "fault": "",
      "fault_share": 0.0,
-     "names_the_part": null,
-     "calls_it_normal": false
+     "with": {
+      "contributing_channels": [
+       "logic__real_value__fan_exahust_air",
+       "logic__real_value__fan_fresh_air"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     },
+     "without": {
+      "contributing_channels": [
+       "water_temperature__required_value__heater",
+       "logic__real_value__fan_exahust_air",
+       "signal__required_value__heater_valve"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     }
     },
     {
      "rank": 3,
      "start": "Tue Apr 16 08:05",
      "fault": "Quick regimes cycling",
      "fault_share": 0.29,
-     "names_the_part": true,
-     "calls_it_normal": false
+     "with": {
+      "contributing_channels": [
+       "air_temperature__required_value__exahust_air_inlet"
+      ],
+      "channels_name_the_part": true,
+      "names_the_part": true,
+      "calls_it_normal": false
+     },
+     "without": {
+      "contributing_channels": [
+       "air_temperature__required_value__exahust_air_inlet",
+       "signal__required_value__heater_valve",
+       "air_temperature__real_value__supply_air_outlet"
+      ],
+      "channels_name_the_part": true,
+      "names_the_part": true,
+      "calls_it_normal": false
+     }
     },
     {
      "rank": 4,
      "start": "Tue Jun 25 13:05",
      "fault": "",
      "fault_share": 0.0,
-     "names_the_part": null,
-     "calls_it_normal": false
+     "with": {
+      "contributing_channels": [
+       "signal__required_value__fan_exahust_air",
+       "signal__required_value__fan_fresh_air"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     },
+     "without": {
+      "contributing_channels": [
+       "signal__required_value__fan_fresh_air",
+       "signal__required_value__fan_exahust_air",
+       "logic__required_value__chiller"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     }
     },
     {
      "rank": 5,
      "start": "Tue Mar 12 09:10",
      "fault": "",
      "fault_share": 0.0,
-     "names_the_part": null,
-     "calls_it_normal": false
+     "with": {
+      "contributing_channels": [
+       "logic__real_value__fan_exahust_air",
+       "logic__real_value__fan_fresh_air"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     },
+     "without": {
+      "contributing_channels": [
+       "water_temperature__required_value__heater",
+       "logic__real_value__fan_exahust_air",
+       "signal__required_value__heater_valve"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     }
     }
    ]
   },
@@ -570,40 +817,125 @@
      "start": "Mon Jun 10 10:15",
      "fault": "Heating pump is ON and valve is opened during ventilate regime",
      "fault_share": 0.29,
-     "names_the_part": false,
-     "calls_it_normal": false
+     "with": {
+      "contributing_channels": [
+       "signal__required_value__fan_fresh_air",
+       "signal__required_value__fan_exahust_air",
+       "air_temperature__required_value__exahust_air_inlet"
+      ],
+      "channels_name_the_part": false,
+      "names_the_part": false,
+      "calls_it_normal": false
+     },
+     "without": {
+      "contributing_channels": [
+       "signal__required_value__fan_fresh_air",
+       "signal__required_value__fan_exahust_air"
+      ],
+      "channels_name_the_part": false,
+      "names_the_part": false,
+      "calls_it_normal": false
+     }
     },
     {
      "rank": 2,
      "start": "Thu Jul 18 04:05",
      "fault": "",
      "fault_share": 0.0,
-     "names_the_part": null,
-     "calls_it_normal": false
+     "with": {
+      "contributing_channels": [
+       "signal__required_value__fan_fresh_air",
+       "signal__required_value__fan_exahust_air"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     },
+     "without": {
+      "contributing_channels": [
+       "water_temperature__required_value__heater",
+       "signal__required_value__fan_exahust_air",
+       "signal__required_value__fan_fresh_air"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     }
     },
     {
      "rank": 3,
      "start": "Tue Aug 06 04:10",
      "fault": "",
      "fault_share": 0.0,
-     "names_the_part": null,
-     "calls_it_normal": false
+     "with": {
+      "contributing_channels": [
+       "signal__required_value__fan_exahust_air",
+       "signal__required_value__fan_fresh_air"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     },
+     "without": {
+      "contributing_channels": [
+       "water_temperature__required_value__heater",
+       "signal__required_value__fan_fresh_air",
+       "signal__required_value__fan_exahust_air"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     }
     },
     {
      "rank": 4,
      "start": "Fri Mar 29 08:40",
      "fault": "",
      "fault_share": 0.0,
-     "names_the_part": null,
-     "calls_it_normal": false
+     "with": {
+      "contributing_channels": [
+       "air_temperature__real_value__exahust_air_inlet",
+       "logic__required_value__chiller",
+       "logic__required_value__chiller_pump"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     },
+     "without": {
+      "contributing_channels": [
+       "air_temperature__real_value__exahust_air_inlet",
+       "water_temperature__required_value__heater"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     }
     },
     {
      "rank": 5,
      "start": "Wed Aug 28 19:30",
      "fault": "",
      "fault_share": 0.0,
-     "names_the_part": null,
-     "calls_it_normal": false
+     "with": {
+      "contributing_channels": [
+       "signal__required_value__fan_exahust_air",
+       "signal__required_value__fan_fresh_air"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     },
+     "without": {
+      "contributing_channels": [
+       "air_temperature__real_value__exahust_air_inlet",
+       "signal__required_value__fan_fresh_air",
+       "signal__required_value__fan_exahust_air"
+      ],
+      "channels_name_the_part": null,
+      "names_the_part": null,
+      "calls_it_normal": false
+     }
     }
    ]
   }
@@ -700,6 +1032,20 @@
   "Zone outlet temperature sensor indicates 150 \u00b0C": {
    "caught": 4,
    "runs": 4
+  }
+ },
+ "stage4": {
+  "with": {
+   "fault episodes": 8,
+   "channels name the part": 7,
+   "explanation names the part": 7,
+   "calls it normal": 0
+  },
+  "without": {
+   "fault episodes": 8,
+   "channels name the part": 6,
+   "explanation names the part": 7,
+   "calls it normal": 0
   }
  }
 }

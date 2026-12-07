@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Stage 4: Interpret. The Interpretation Agent explains each episode Stage 3 found, in words.
 
-    python run/interpret.py                 # the top 5 episodes of each unit: 20 requests
-    python run/interpret.py --top 3 --keep  # fewer; leave the serving deployment up
-    python run/interpret.py --dry-run       # write the requests only
-    python run/interpret.py --sensor-attribution  # Dev: od's points as contributing_channels (Stages 2-3 with --sensor-attribution)
+    python run/interpret.py --sensor-attribution                # the top 5 episodes of each unit: 20 requests
+    python run/interpret.py --sensor-attribution --top 3 --keep # fewer; leave the serving deployment up
+    python run/interpret.py --sensor-attribution --dry-run      # write the requests only
+    python run/interpret.py                                     # Stage 3's robust-z points instead of od's
 
 Which detections are sent: a subset of what od flagged. Stage 3 merges od's flagged windows into episodes
 ranked by their highest score; this stage sends the top --top episodes per unit (default 5, a review budget,
@@ -16,19 +16,16 @@ No label is read: the agent gets what Stages 2 and 3 found, and the input data. 
 2. Reference (`normal`): an ordinary window of the same unit near the same time: valid, not flagged, a
    score at or under the unit's median, within 7 days and as close as possible in time of day, so the
    season and the daily regime (heating, cooling, start-up) match.
-3. What stands out in the window, as Stage 3 measures it: the top 3 become `contributing_channels` and the
-   `anomaly` definition. This is the detection's finding; the agent explains it.
+3. What stands out in the window: with --sensor-attribution, the points od itself says made the peak window's
+   score (Stage 3 picks them from od's split) become `contributing_channels`, and the `anomaly` definition
+   says what stands out in each (its level or its spread, whichever is further from usual), in its units.
+   Without it, Stage 3's top 3 robust-z features. This is the detection's finding; the agent explains it.
 4. Sensor metadata from the point names, with each command described with what it drives (fan command ->
    fan running, valve -> coil water temperature, zone set point -> zone temperature).
 The agent runs as a serving deployment in the same project as od. Writes eval_out/interpret/interpret.{md,json}
-and requests/, and out/interpret_state.json (deleted by run/cleanup.py).
-
---sensor-attribution reads Stages 2 and 3's --sensor-attribution output, and step 3 takes od's points instead: the
-points od itself says made the peak window's score (Stage 3), and the `anomaly` definition says what
-stands out in each of them (its level or its spread, whichever is further from usual), in its units.
-Everything else in the request is as without it, so the two runs differ only in those two fields
-(run/compare.py puts the answers side by side). Its own copy of the agent, state and output:
-out/interpret_attr_state.json, eval_out/interpret_attr/.
+and requests/, and out/interpret_state.json (deleted by run/cleanup.py). Everything but step 3 is the same
+with and without --sensor-attribution, so the two differ only in those two fields: run/compare.py puts
+this run's answers beside the ones without it (eval_out/interpret_without/).
 """
 from __future__ import annotations
 
@@ -47,12 +44,11 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import od_api  # noqa: E402
-from common import CHANNELS, EVAL_OUT, OUT, UNITS, describe, output_file, prepared_file, read_json, rel, stage_dir, write_json  # noqa: E402
+from common import CHANNELS, EVAL_OUT, OUT, UNITS, describe, output_file, prepared_file, read_json, rel, write_json  # noqa: E402
 from discover import PROJECT  # noqa: E402
 from review import robust_z, usual, window_features  # noqa: E402
 
 STATE = OUT / "interpret_state.json"
-ATTR_STATE = OUT / "interpret_attr_state.json"
 BLUEPRINT_KEY = "interp-ctu-ahu-iqs"
 METADATA = {c: describe(c) for c in CHANNELS}
 NORMAL = {"label": "normal",
@@ -99,7 +95,7 @@ def od_standing_out(z: pd.Series, channels: list[str]) -> list[str]:
 
 
 def requests_for(unit: str, episodes: list[dict], attribution: bool = False) -> list[dict]:
-    o = pd.read_csv(output_file(unit, attribution))
+    o = pd.read_csv(output_file(unit))
     data = pd.read_csv(prepared_file(unit))
     valid = ~o.invalid.astype(str).str.lower().eq("true")
     feats = window_features(unit, o)
@@ -119,7 +115,7 @@ def requests_for(unit: str, episodes: list[dict], attribution: bool = False) -> 
         window, reference = rows_of(data, a, b), rows_of(data, o.start_timestamp[ref_i], o.finish_timestamp[ref_i])
         if attribution:
             if "od_channels" not in ep:
-                raise SystemExit("no od channels in the review: run run/review.py --sensor-attribution")
+                raise SystemExit("no od channels in the review: run run/discover.py --sensor-attribution, then run/review.py")
             features = od_standing_out(z.loc[peak], ep["od_channels"])
             top = [(f, float(z.loc[peak, f]), float(feats.loc[peak, f]), float(typical[f])) for f in features]
         else:
@@ -190,20 +186,19 @@ def main() -> int:
     ap.add_argument("--keep", action="store_true", help="leave the serving deployment running")
     ap.add_argument("--dry-run", action="store_true", help="write the requests, call nothing")
     ap.add_argument("--sensor-attribution", action="store_true",
-                    help="Dev: od's points as contributing_channels (Stages 2-3 with --sensor-attribution)")
+                    help="od's points as contributing_channels (Stage 2 run with --sensor-attribution)")
     args = ap.parse_args()
-    review = read_json(stage_dir("review", args.sensor_attribution) / "review.json")
+    review = read_json(EVAL_OUT / "review" / "review.json")
     items = [it for unit in UNITS for it in requests_for(unit, review[unit][:args.top], args.sensor_attribution)]
-    out = stage_dir("interpret", args.sensor_attribution)
+    out = EVAL_OUT / "interpret"
     (out / "requests").mkdir(parents=True, exist_ok=True)
     for it in items:
         (out / "requests" / f"{it['request']['request']['id']}.json").write_text(json.dumps(it["request"]))
     print(f"{len(items)} episodes to interpret; requests in {rel(out / 'requests')}")
     if args.dry_run:
         return 0
-    state, key = (ATTR_STATE, f"{BLUEPRINT_KEY}-attr") if args.sensor_attribution else (STATE, BLUEPRINT_KEY)
-    st = read_json(state) if state.exists() else {}
-    session = setup(st, state, key)
+    st = read_json(STATE) if STATE.exists() else {}
+    session = setup(st)
     width = min(shutil.get_terminal_size((100, 20)).columns, 100)
     try:
         for it in items:

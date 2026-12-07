@@ -80,13 +80,16 @@ def labels_file(unit: str) -> Path:
     return PREPARED / f"ctu_{unit}_labels.csv"
 
 
-def stage_dir(stage: str, attribution: bool = False) -> Path:
-    """A stage's output folder; the run with od's sensor attribution (Dev) writes beside it, in <stage>_attr."""
-    return EVAL_OUT / (f"{stage}_attr" if attribution else stage)
+WITHOUT = EVAL_OUT / "interpret_without"     # Stage 4's answers without od's attribution (production, 2026-12-01)
 
 
-def output_file(unit: str, attribution: bool = False) -> Path:
-    return stage_dir("discover", attribution) / f"od-ctu_{unit}.csv"
+def output_file(unit: str) -> Path:
+    return EVAL_OUT / "discover" / f"od-ctu_{unit}.csv"
+
+
+def has_split(columns) -> bool:
+    """Whether od's output columns hold its per-point split (discover.py --sensor-attribution)."""
+    return all(f"sensor_score_{c}" in columns for c in CHANNELS)
 
 
 def read_json(path: Path) -> dict:

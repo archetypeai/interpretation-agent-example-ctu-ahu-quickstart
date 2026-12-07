@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Stage 2: Discover. Run the Label-Free Anomaly Discovery agent (`od`) over each unit's file, in batch.
 
-    python run/discover.py
-    python run/discover.py --rerun     # new sessions even where an output exists
-    python run/discover.py --sensor-attribution  # a copy of od with per-sensor scores (Dev), run apart
+    python run/discover.py --sensor-attribution           # with od's split of each score by point
+    python run/discover.py --sensor-attribution --rerun   # new sessions even where an output exists
+    python run/discover.py                                # without the split (a deployment without it)
 
 Agent Lifecycle 2.0, every object in one project:
   1. project       `Interpretation Agent CTU AHU quickstart` (reused if it exists)
@@ -13,12 +13,12 @@ Agent Lifecycle 2.0, every object in one project:
   3. package       the copy, its encoder resolved once
   4. deployment    kind `batch`
   5. sessions      one per unit: od fits on that unit's windows and scores the same windows
-No label and no normal reference. Ids go to out/discover_state.json, so a rerun resumes.
-Writes eval_out/discover/od-ctu_<unit>.csv.
+No label and no normal reference. Ids go to out/discover_attr_state.json (out/discover_state.json
+without --sensor-attribution), so a rerun resumes. Writes eval_out/discover/od-ctu_<unit>.csv.
 
---sensor-attribution copies od with `attribution: true` (on Dev since 2026-12-03): each output row then has a
+--sensor-attribution copies od with `attribution: true` (where od lists it): each output row then has a
 `sensor_score_<point>` per point, od's split of the window's score above 1, adding up to anomaly_score - 1.
-Its own copy, state and output: out/discover_attr_state.json, eval_out/discover_attr/. A split od can't make
+Its own copy of od and state (out/discover_attr_state.json); the same output. A split od can't make
 doesn't fail the session (it warns and leaves the columns empty), so this checks the session's events, that
 every valid window has its scores, and that they add up, and stops on any of them.
 """
@@ -36,7 +36,7 @@ from archetypeai import ApiError
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import od_api  # noqa: E402
-from common import CHANNELS, OUT, STEP, UNITS, WINDOW, output_file, prepared_file, read_json, rel, write_json  # noqa: E402
+from common import CHANNELS, OUT, STEP, UNITS, WINDOW, has_split, output_file, prepared_file, read_json, rel, write_json  # noqa: E402
 
 PROJECT = "Interpretation Agent CTU AHU quickstart"
 BLUEPRINT_KEY = "od-ctu-ahu-iqs"
@@ -102,7 +102,7 @@ def check_attribution(out: Path, session: str) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--rerun", action="store_true", help="new sessions even where an output exists")
-    ap.add_argument("--sensor-attribution", action="store_true", help="a copy of od with per-sensor scores (Dev), run apart")
+    ap.add_argument("--sensor-attribution", action="store_true", help="od's split of each score by point (attribution: true), in its own copy of od")
     args = ap.parse_args()
     if args.sensor_attribution:
         state, key, values = ATTR_STATE, f"{BLUEPRINT_KEY}-attr", {**VALUES, "attribution": True}
@@ -113,10 +113,10 @@ def main() -> int:
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     runs = st.setdefault("runs", {})
     for unit in UNITS:                           # start every session, then collect
-        src, out = prepared_file(unit), output_file(unit, args.sensor_attribution)
+        src, out = prepared_file(unit), output_file(unit)
         if not src.exists():
             raise SystemExit(f"{rel(src)} missing: run prep/prepare.py")
-        if out.exists() and not args.rerun:
+        if out.exists() and not args.rerun and has_split(pd.read_csv(out, nrows=0).columns) == args.sensor_attribution:
             log(f"{unit}: {rel(out)} exists (--rerun to redo)")
             continue
         if args.rerun or unit not in runs or runs[unit].get("status") in od_api.TERMINAL_BAD:
@@ -132,8 +132,8 @@ def main() -> int:
             log(f"{unit}: uploaded {fid}, session {ses}")
     failed = []
     for unit in UNITS:
-        out = output_file(unit, args.sensor_attribution)
-        if out.exists() and not args.rerun:
+        out = output_file(unit)
+        if out.exists() and not args.rerun and has_split(pd.read_csv(out, nrows=0).columns) == args.sensor_attribution:
             continue
         t0 = time.time()
         ses = od_api.wait(od_api.agents().sessions.get, runs[unit]["session"], {"completed"}, every_s=10, timeout_s=3600,

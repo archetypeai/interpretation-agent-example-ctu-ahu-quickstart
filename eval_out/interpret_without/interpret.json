@@ -1,0 +1,561 @@
+{
+ "run": "2026-12-02T05:14:26+00:00",
+ "endpoint": "https://platform.u1.archetypeai.app",
+ "attribution": false,
+ "episodes": [
+  {
+   "unit": "AHU1",
+   "episode": 1,
+   "episode_span": "Tue Jun 11 09:00 -> Tue Jun 11 13:55 (4 windows)",
+   "peak_window": "Tue Jun 11 10:00",
+   "peak_score": 3.14,
+   "reference_window": "Wed Jun 12 09:55",
+   "stands_out": [
+    "logic__real_value__fan_exahust_air averages 0.08 0/1 here against a usual 1.00 (much lower)",
+    "logic__real_value__fan_exahust_air swings with a standard deviation of 0.28 0/1 here against a usual 0.00 (much more)",
+    "logic__real_value__fan_fresh_air swings with a standard deviation of 0.20 0/1 here against a usual 0.00 (somewhat more)"
+   ],
+   "contributing_channels": [
+    "logic__real_value__fan_exahust_air",
+    "logic__real_value__fan_fresh_air"
+   ],
+   "window_epoch": [
+    1560247200,
+    1560254100
+   ],
+   "answer": "The system is operating in an **anomaly** state, characterized by the exhaust fan (logic__real_value__fan_exahust_air) running at a much lower average rate of 0.08 compared to its usual 1.00, with significantly more variability (standard deviation of 0.28 versus the usual 0.00). This erratic behavior is accompanied by the fresh-air fan (logic__real_value__fan_fresh_air) also showing increased variability (standard deviation of 0.20 versus the usual 0.00). These deviations from the unit's typical 2-hour operational patterns indicate a disruption in the expected fan cycling behavior. To address this, check the physical status and control signals of the exhaust and fresh-air fans to identify the cause of the reduced duty cycle and increased instability.",
+   "usage": {
+    "prompt_tokens": 4841,
+    "completion_tokens": 171
+   },
+   "seconds": 2.7
+  },
+  {
+   "unit": "AHU1",
+   "episode": 2,
+   "episode_span": "Wed Jul 17 10:25 -> Wed Jul 17 14:20 (3 windows)",
+   "peak_window": "Wed Jul 17 11:25",
+   "peak_score": 3.134,
+   "reference_window": "Thu Jul 18 11:15",
+   "stands_out": [
+    "air_temperature__real_value__supply_air_outlet averages 117.3 degC here against a usual 21.1 (far higher)",
+    "air_temperature__real_value__supply_air_outlet swings with a standard deviation of 54.7 degC here against a usual 0.81 (far more)",
+    "signal__required_value__chiller_valve swings with a standard deviation of 35.8 % here against a usual 0.00 (much more)"
+   ],
+   "contributing_channels": [
+    "air_temperature__real_value__supply_air_outlet",
+    "signal__required_value__chiller_valve"
+   ],
+   "window_epoch": [
+    1563362700,
+    1563369600
+   ],
+   "answer": "The system is operating in an **anomaly** state, characterized by the supply air leaving the unit (air_temperature__real_value__supply_air_outlet) averaging 117.3 degC with a standard deviation of 54.7 degC, compared to the usual 21.1 degC and 0.81 degC respectively, while the cooling coil valve signal (signal__required_value__chiller_valve) swings with a standard deviation of 35.8% against a usual 0.00%. This indicates the unit is producing excessively hot and unstable supply air while the cooling valve is actively modulating, suggesting a failure in the cooling loop or a control logic error where the valve is not effectively reducing the temperature. Check the cooling coil valve actuator and the signal__required_value__chiller_valve command to ensure the valve is opening sufficiently to cool the air.",
+   "usage": {
+    "prompt_tokens": 4835,
+    "completion_tokens": 188
+   },
+   "seconds": 3.2
+  },
+  {
+   "unit": "AHU1",
+   "episode": 3,
+   "episode_span": "Fri Mar 01 07:00 -> Fri Mar 01 14:55 (7 windows)",
+   "peak_window": "Fri Mar 01 08:00",
+   "peak_score": 3.033,
+   "reference_window": "Mon Mar 04 07:55",
+   "stands_out": [
+    "water_temperature__required_value__heater swings with a standard deviation of 14.3 degC here against a usual 0.00 (much more)",
+    "logic__real_value__fan_exahust_air averages 0.08 0/1 here against a usual 1.00 (much lower)",
+    "logic__real_value__fan_fresh_air averages 0.08 0/1 here against a usual 1.00 (much lower)"
+   ],
+   "contributing_channels": [
+    "water_temperature__required_value__heater",
+    "logic__real_value__fan_exahust_air",
+    "logic__real_value__fan_fresh_air"
+   ],
+   "window_epoch": [
+    1551427200,
+    1551434100
+   ],
+   "answer": "The system is operating in an **anomaly** state, characterized by the heating water temperature set point swinging with a standard deviation of 14.3 degC compared to the usual 0.00 degC, while the exhaust fan (logic__real_value__fan_exahust_air) and fresh-air fan (logic__real_value__fan_fresh_air) are running at only 0.08 on average instead of the usual 1.00. This indicates a significant deviation from the unit's typical 2-hour operational baseline over the last six months, specifically affecting the heating control logic and fan status during the 08:00 to 09:55 window. To address this, verify the stability of the heating water temperature set point and check for any recent changes in the controller logic or sensor calibration.",
+   "usage": {
+    "prompt_tokens": 4840,
+    "completion_tokens": 173
+   },
+   "seconds": 3.0
+  },
+  {
+   "unit": "AHU1",
+   "episode": 4,
+   "episode_span": "Fri May 03 05:20 -> Fri May 03 08:15 (2 windows)",
+   "peak_window": "Fri May 03 05:20",
+   "peak_score": 2.52,
+   "reference_window": "Thu May 09 05:05",
+   "stands_out": [
+    "signal__required_value__fan_fresh_air swings with a standard deviation of 24.4 % here against a usual 0.00 (much more)",
+    "signal__required_value__fan_exahust_air swings with a standard deviation of 24.4 % here against a usual 0.00 (much more)",
+    "signal__required_value__heater_valve averages 100.0 % here against a usual 0.00 (much higher)"
+   ],
+   "contributing_channels": [
+    "signal__required_value__fan_fresh_air",
+    "signal__required_value__fan_exahust_air",
+    "signal__required_value__heater_valve"
+   ],
+   "window_epoch": [
+    1556860800,
+    1556867700
+   ],
+   "answer": "The system is in an **anomaly** state, characterized by the supply (fresh-air) fan signal (signal__required_value__fan_fresh_air) swinging with a standard deviation of 24.4% and the exhaust fan signal (signal__required_value__fan_exahust_air) swinging with a standard deviation of 24.4%, compared to the usual 0.00% stability, while the heating coil valve signal (signal__required_value__heater_valve) averages 100.0% instead of the usual 0.00%. This indicates the fans are receiving highly variable commands and the heating coil is fully open, likely due to a control loop instability or sensor fault in the fan command channels. Check the fan command signals and the control logic for the fresh and exhaust fans to identify the source of the oscillation.",
+   "usage": {
+    "prompt_tokens": 4843,
+    "completion_tokens": 177
+   },
+   "seconds": 3.1
+  },
+  {
+   "unit": "AHU1",
+   "episode": 5,
+   "episode_span": "Fri Jun 21 06:10 -> Fri Jun 21 12:05 (4 windows)",
+   "peak_window": "Fri Jun 21 09:10",
+   "peak_score": 2.482,
+   "reference_window": "Wed Jun 26 08:50",
+   "stands_out": [
+    "air_temperature__required_value__exahust_air_inlet swings with a standard deviation of 1.53 degC here against a usual 0.00 (much more)",
+    "signal__required_value__fan_exahust_air swings with a standard deviation of 7.34 % here against a usual 0.00 (somewhat more)",
+    "signal__required_value__fan_fresh_air swings with a standard deviation of 7.34 % here against a usual 0.00 (somewhat more)"
+   ],
+   "contributing_channels": [
+    "air_temperature__required_value__exahust_air_inlet",
+    "signal__required_value__fan_exahust_air",
+    "signal__required_value__fan_fresh_air"
+   ],
+   "window_epoch": [
+    1561108200,
+    1561115100
+   ],
+   "answer": "The system is operating in an **anomaly** state, characterized by significant variability in control setpoints that deviates from the unit's usual stable operation. Specifically, the extract air from the zone air temperature set point (air_temperature__required_value__exahust_air_inlet) swung with a standard deviation of 1.53 degC, while the exhaust fan signal (signal__required_value__fan_exahust_air) and supply (fresh-air) fan signal (signal__required_value__fan_fresh_air) both swung with a standard deviation of 7.34%. This indicates the controller is issuing highly volatile commands rather than maintaining steady targets. To investigate, check the controller logic or history for the source of these setpoint variations.",
+   "usage": {
+    "prompt_tokens": 4854,
+    "completion_tokens": 154
+   },
+   "seconds": 2.9
+  },
+  {
+   "unit": "AHU18",
+   "episode": 1,
+   "episode_span": "Mon Mar 18 07:30 -> Mon Mar 18 11:25 (3 windows)",
+   "peak_window": "Mon Mar 18 08:30",
+   "peak_score": 3.522,
+   "reference_window": "Tue Mar 19 08:30",
+   "stands_out": [
+    "logic__real_value__fan_fresh_air averages 0.12 0/1 here against a usual 1.00 (much lower)",
+    "signal__required_value__fan_exahust_air swings with a standard deviation of 19.0 % here against a usual 0.00 (much more)",
+    "logic__real_value__fan_fresh_air swings with a standard deviation of 0.34 0/1 here against a usual 0.00 (much more)"
+   ],
+   "contributing_channels": [
+    "logic__real_value__fan_fresh_air",
+    "signal__required_value__fan_exahust_air"
+   ],
+   "window_epoch": [
+    1552897800,
+    1552904700
+   ],
+   "answer": "The system is operating in an **anomaly** state, characterized by a significant deviation from its typical six-month operational baseline. This condition is driven by the supply (fresh-air) fan logic (logic__real_value__fan_fresh_air), which averaged only 0.12 on a 0/1 scale, indicating the fan was rarely active compared to its usual 1.00 average. Concurrently, the exhaust fan signal (signal__required_value__fan_exahust_air) exhibited high variability with a standard deviation of 19.0%, contrasting sharply with the usual 0.00% stability. These irregularities in fan control and signal stability define the detected anomaly. To address this, the operator should inspect the fresh-air fan's power supply and control wiring to determine why it failed to maintain its standard operational state.",
+   "usage": {
+    "prompt_tokens": 4838,
+    "completion_tokens": 173
+   },
+   "seconds": 3.0
+  },
+  {
+   "unit": "AHU18",
+   "episode": 2,
+   "episode_span": "Mon Mar 11 09:00 -> Mon Mar 11 11:55 (2 windows)",
+   "peak_window": "Mon Mar 11 10:00",
+   "peak_score": 3.304,
+   "reference_window": "Fri Mar 08 12:30",
+   "stands_out": [
+    "signal__required_value__heater_valve swings with a standard deviation of 21.7 % here against a usual 0.00 (far more)",
+    "signal__required_value__heat_recovery_bypass swings with a standard deviation of 20.1 % here against a usual 0.00 (much more)",
+    "water_temperature__real_value__heater_behind swings with a standard deviation of 4.27 degC here against a usual 0.23 (somewhat more)"
+   ],
+   "contributing_channels": [
+    "signal__required_value__heater_valve",
+    "signal__required_value__heat_recovery_bypass",
+    "water_temperature__real_value__heater_behind"
+   ],
+   "window_epoch": [
+    1552298400,
+    1552305300
+   ],
+   "answer": "The system is operating in an **anomaly** state, characterized by significant variability in the heating components compared to the unit's usual stable operation. This behavior is driven by the heating coil valve signal (signal__required_value__heater_valve), which swung with a standard deviation of 21.7%\u2014far exceeding the usual 0.00%\u2014and the heat-recovery bypass damper signal (signal__required_value__heat_recovery_bypass), which varied with a standard deviation of 20.1% against a usual 0.00%. Consequently, the water temperature leaving the heating coil (water_temperature__real_value__heater_behind) exhibited increased instability, swinging with a standard deviation of 4.27 degC compared to the typical 0.23 degC. These deviations indicate that the heating coil valve and heat-recovery bypass damper are actively modulating or malfunctioning, causing the heater output to become erratic. To address this, the operator should inspect the control logic and physical positioning of the heating coil valve and heat-recovery bypass damper to identify the source of the excessive modulation.",
+   "usage": {
+    "prompt_tokens": 4845,
+    "completion_tokens": 232
+   },
+   "seconds": 3.6
+  },
+  {
+   "unit": "AHU18",
+   "episode": 3,
+   "episode_span": "Fri Mar 01 07:00 -> Fri Mar 01 14:55 (7 windows)",
+   "peak_window": "Fri Mar 01 08:00",
+   "peak_score": 3.255,
+   "reference_window": "Mon Mar 25 08:00",
+   "stands_out": [
+    "signal__required_value__heater_valve swings with a standard deviation of 4.89 % here against a usual 0.00 (far more)",
+    "water_temperature__required_value__heater swings with a standard deviation of 16.6 degC here against a usual 0.00 (far more)",
+    "signal__required_value__heat_recovery_bypass swings with a standard deviation of 33.6 % here against a usual 0.00 (much more)"
+   ],
+   "contributing_channels": [
+    "signal__required_value__heater_valve",
+    "water_temperature__required_value__heater",
+    "signal__required_value__heat_recovery_bypass"
+   ],
+   "window_epoch": [
+    1551427200,
+    1551434100
+   ],
+   "answer": "The system is operating in an **anomaly** state, characterized by excessive variability in the heating control signals compared to the unit's usual stable operation. The heating coil valve signal (signal__required_value__heater_valve) is swinging with a standard deviation of 4.89%, and the required heating water temperature (water_temperature__required_value__heater) is swinging with a standard deviation of 16.6 degC, both significantly higher than the typical 0.00 values observed over the last six months. Additionally, the heat-recovery bypass damper signal (signal__required_value__heat_recovery_bypass) is swinging with a standard deviation of 33.6%, compared to its usual 0.00. These channels represent the control commands for the heating coil and heat recovery system, indicating that the controller is issuing highly volatile setpoints rather than maintaining a steady state. To address this, the operator should inspect the control logic or sensors driving the heating coil valve and heat recovery bypass to identify the source of the instability.",
+   "usage": {
+    "prompt_tokens": 4838,
+    "completion_tokens": 214
+   },
+   "seconds": 3.4
+  },
+  {
+   "unit": "AHU18",
+   "episode": 4,
+   "episode_span": "Tue Apr 23 07:05 -> Tue Apr 23 14:00 (5 windows)",
+   "peak_window": "Tue Apr 23 08:05",
+   "peak_score": 3.153,
+   "reference_window": "Mon Apr 22 08:05",
+   "stands_out": [
+    "signal__required_value__heater_valve swings with a standard deviation of 7.39 % here against a usual 0.00 (far more)",
+    "air_temperature__required_value__exahust_air_inlet swings with a standard deviation of 6.50 degC here against a usual 0.00 (far more)",
+    "air_temperature__required_value__exahust_air_inlet averages 21.8 degC here against a usual 23.0 (somewhat lower)"
+   ],
+   "contributing_channels": [
+    "signal__required_value__heater_valve",
+    "air_temperature__required_value__exahust_air_inlet"
+   ],
+   "window_epoch": [
+    1556006700,
+    1556013600
+   ],
+   "answer": "The system is operating in an **anomaly** state, characterized by significantly increased variability in the heating coil valve signal and the exhaust air temperature set point compared to the unit's usual stable operation. Specifically, the heating coil valve signal (signal__required_value__heater_valve) swung with a standard deviation of 7.39%, while the extract air from the zone air temperature set point (air_temperature__required_value__exahust_air_inlet) swung with a standard deviation of 6.50 degC and averaged 21.8 degC, which is somewhat lower than the usual 23.0 degC. This behavior indicates a departure from the normal baseline where the unit typically runs under its own control with minimal variation. To address this, the operator should inspect the control logic or sensors associated with the heating coil valve and the exhaust air temperature set point to identify the source of the instability.",
+   "usage": {
+    "prompt_tokens": 4839,
+    "completion_tokens": 188
+   },
+   "seconds": 3.1
+  },
+  {
+   "unit": "AHU18",
+   "episode": 5,
+   "episode_span": "Fri May 10 06:50 -> Fri May 10 13:45 (6 windows)",
+   "peak_window": "Fri May 10 08:50",
+   "peak_score": 2.858,
+   "reference_window": "Mon May 06 08:50",
+   "stands_out": [
+    "signal__required_value__heater_valve swings with a standard deviation of 20.4 % here against a usual 0.00 (far more)",
+    "water_temperature__required_value__heater swings with a standard deviation of 8.16 degC here against a usual 0.00 (far more)",
+    "logic__real_value__fan_fresh_air averages 0.12 0/1 here against a usual 1.00 (much lower)"
+   ],
+   "contributing_channels": [
+    "signal__required_value__heater_valve",
+    "water_temperature__required_value__heater",
+    "logic__real_value__fan_fresh_air"
+   ],
+   "window_epoch": [
+    1557478200,
+    1557485100
+   ],
+   "answer": "The system is operating in an **anomaly** state, characterized by significant deviations from its usual six-month baseline behavior. The heating coil valve signal (signal__required_value__heater_valve) is swinging with a standard deviation of 20.4%, a stark contrast to the usual 0.00% stability, while the required heating water temperature (water_temperature__required_value__heater) is varying with a standard deviation of 8.16 degC against a usual 0.00 degC. Additionally, the supply fresh-air fan logic (logic__real_value__fan_fresh_air) is averaging 0.12, significantly lower than the usual 1.00. These changes indicate the unit is not running under its own control as it typically does, with the heating valve and temperature set points exhibiting excessive variability and the fresh-air fan running much less frequently than expected. To address this, the operator should inspect the control logic and valve actuators for the heating coil to identify the source of the signal instability.",
+   "usage": {
+    "prompt_tokens": 4838,
+    "completion_tokens": 213
+   },
+   "seconds": 3.4
+  },
+  {
+   "unit": "AHU23",
+   "episode": 1,
+   "episode_span": "Thu Jul 11 13:25 -> Thu Jul 11 16:20 (2 windows)",
+   "peak_window": "Thu Jul 11 13:25",
+   "peak_score": 7.275,
+   "reference_window": "Wed Jul 10 13:00",
+   "stands_out": [
+    "signal__required_value__fan_fresh_air swings with a standard deviation of 5.16 % here against a usual 0.00 (much more)",
+    "signal__required_value__fan_exahust_air swings with a standard deviation of 10.3 % here against a usual 0.00 (much more)",
+    "signal__required_value__heat_recovery_bypass swings with a standard deviation of 49.5 % here against a usual 0.00 (somewhat more)"
+   ],
+   "contributing_channels": [
+    "signal__required_value__fan_fresh_air",
+    "signal__required_value__fan_exahust_air",
+    "signal__required_value__heat_recovery_bypass"
+   ],
+   "window_epoch": [
+    1562851500,
+    1562858400
+   ],
+   "answer": "The system is operating in an **anomaly** state, characterized by significantly increased variability in fan control signals compared to the unit's usual stable operation. This behavior is driven by the supply (fresh-air) fan signal (signal__required_value__fan_fresh_air), which swung with a standard deviation of 5.16%, and the exhaust fan signal (signal__required_value__fan_exahust_air), which swung with a standard deviation of 10.3%, both deviating sharply from their typical 0.00% stability. Additionally, the heat-recovery bypass damper signal (signal__required_value__heat_recovery_bypass) exhibited a standard deviation of 49.5%, indicating substantial fluctuation in the bypass logic. These signals are commands from the unit's controller that dictate fan speeds and damper positions, and their erratic movement suggests a control loop instability or sensor noise affecting the air handling unit's airflow management. To address this, the operator should inspect the control wiring and sensor inputs for the fresh-air and exhaust fans to identify the source of the signal noise.",
+   "usage": {
+    "prompt_tokens": 4848,
+    "completion_tokens": 223
+   },
+   "seconds": 3.6
+  },
+  {
+   "unit": "AHU23",
+   "episode": 2,
+   "episode_span": "Mon Mar 11 10:40 -> Mon Mar 11 12:35 (1 windows)",
+   "peak_window": "Mon Mar 11 10:40",
+   "peak_score": 4.99,
+   "reference_window": "Thu Mar 14 11:00",
+   "stands_out": [
+    "water_temperature__required_value__heater swings with a standard deviation of 9.80 degC here against a usual 0.00 (far more)",
+    "logic__real_value__fan_exahust_air swings with a standard deviation of 0.20 0/1 here against a usual 0.00 (much more)",
+    "signal__required_value__heater_valve swings with a standard deviation of 27.1 % here against a usual 0.00 (much more)"
+   ],
+   "contributing_channels": [
+    "water_temperature__required_value__heater",
+    "logic__real_value__fan_exahust_air",
+    "signal__required_value__heater_valve"
+   ],
+   "window_epoch": [
+    1552300800,
+    1552307700
+   ],
+   "answer": "The system is operating in an **anomaly** state, characterized by excessive variability in the heating water temperature set point, the exhaust fan status, and the heating coil valve signal compared to the unit's usual stable operation. Specifically, the heating water temperature (water_temperature__required_value__heater) swung with a standard deviation of 9.80 degC, while the exhaust fan logic (logic__real_value__fan_exahust_air) varied with a standard deviation of 0.20, and the heating coil valve signal (signal__required_value__heater_valve) varied with a standard deviation of 27.1%. These channels represent the control set points and actuator signals for the heating coil and exhaust system, respectively. To address this instability, verify the control logic inputs and sensor readings for the heating water temperature set point and valve signals.",
+   "usage": {
+    "prompt_tokens": 4845,
+    "completion_tokens": 176
+   },
+   "seconds": 3.0
+  },
+  {
+   "unit": "AHU23",
+   "episode": 3,
+   "episode_span": "Tue Apr 16 08:05 -> Tue Apr 16 11:00 (2 windows)",
+   "peak_window": "Tue Apr 16 09:05",
+   "peak_score": 4.947,
+   "reference_window": "Wed Apr 10 09:05",
+   "stands_out": [
+    "air_temperature__required_value__exahust_air_inlet swings with a standard deviation of 4.46 degC here against a usual 0.00 (far more)",
+    "signal__required_value__heater_valve swings with a standard deviation of 18.4 % here against a usual 0.00 (much more)",
+    "air_temperature__real_value__supply_air_outlet swings with a standard deviation of 2.84 degC here against a usual 0.40 (much more)"
+   ],
+   "contributing_channels": [
+    "air_temperature__required_value__exahust_air_inlet",
+    "signal__required_value__heater_valve",
+    "air_temperature__real_value__supply_air_outlet"
+   ],
+   "window_epoch": [
+    1555405500,
+    1555412400
+   ],
+   "answer": "The system is operating in an **anomaly** state, characterized by excessive variability in control signals compared to the unit's usual stable operation. The **extract air from the zone air temperature set point** (air_temperature__required_value__exahust_air_inlet) is swinging with a standard deviation of 4.46 degC, and the **heating coil valve signal** (signal__required_value__heater_valve) is varying with a standard deviation of 18.4%, both significantly higher than the typical 0.00 deviation. Additionally, the **supply air leaving the unit air temperature** (air_temperature__real_value__supply_air_outlet) is showing increased instability with a standard deviation of 2.84 degC. These deviations indicate that the control loops for the exhaust air temperature and heating valve are not holding steady, causing the supply air temperature to fluctuate. To address this, the operator should inspect the control logic and sensor inputs for the exhaust air temperature set point and the heating coil valve to identify the source of the instability.",
+   "usage": {
+    "prompt_tokens": 4853,
+    "completion_tokens": 219
+   },
+   "seconds": 3.7
+  },
+  {
+   "unit": "AHU23",
+   "episode": 4,
+   "episode_span": "Tue Jun 25 13:05 -> Tue Jun 25 15:00 (1 windows)",
+   "peak_window": "Tue Jun 25 13:05",
+   "peak_score": 4.545,
+   "reference_window": "Thu Jun 27 12:55",
+   "stands_out": [
+    "signal__required_value__fan_fresh_air swings with a standard deviation of 4.29 % here against a usual 0.00 (much more)",
+    "signal__required_value__fan_exahust_air swings with a standard deviation of 8.58 % here against a usual 0.00 (much more)",
+    "logic__required_value__chiller averages 1.00 0/1 here against a usual 0.00 (somewhat higher)"
+   ],
+   "contributing_channels": [
+    "signal__required_value__fan_fresh_air",
+    "signal__required_value__fan_exahust_air",
+    "logic__required_value__chiller"
+   ],
+   "window_epoch": [
+    1561467900,
+    1561474800
+   ],
+   "answer": "The system is operating in an **anomaly** state, characterized by significant variability in fan control signals compared to the unit's typical stable operation. Specifically, the supply (fresh-air) fan signal (signal__required_value__fan_fresh_air) swung with a standard deviation of 4.29%, and the exhaust fan signal (signal__required_value__fan_exahust_air) swung with a standard deviation of 8.58%, whereas the unit usually maintains these signals with near-zero variation. Additionally, the cooling logic (logic__required_value__chiller) averaged 1.00, indicating a higher demand than the usual 0.00 average. These anomalies occur in the fan control and cooling demand channels, suggesting the unit is experiencing irregular load or control instability during this 2-hour window. The operator should inspect the fan control circuits and cooling load sensors for intermittent faults or external disturbances causing these signal swings.",
+   "usage": {
+    "prompt_tokens": 4841,
+    "completion_tokens": 191
+   },
+   "seconds": 3.2
+  },
+  {
+   "unit": "AHU23",
+   "episode": 5,
+   "episode_span": "Tue Mar 12 09:10 -> Tue Mar 12 13:05 (3 windows)",
+   "peak_window": "Tue Mar 12 09:10",
+   "peak_score": 4.507,
+   "reference_window": "Mon Mar 18 09:35",
+   "stands_out": [
+    "water_temperature__required_value__heater swings with a standard deviation of 7.52 degC here against a usual 0.00 (far more)",
+    "logic__real_value__fan_exahust_air swings with a standard deviation of 0.20 0/1 here against a usual 0.00 (much more)",
+    "signal__required_value__heater_valve swings with a standard deviation of 20.4 % here against a usual 0.00 (much more)"
+   ],
+   "contributing_channels": [
+    "water_temperature__required_value__heater",
+    "logic__real_value__fan_exahust_air",
+    "signal__required_value__heater_valve"
+   ],
+   "window_epoch": [
+    1552381800,
+    1552388700
+   ],
+   "answer": "The system is operating in an **anomaly** state, characterized by excessive variability in the heating control loop compared to its usual stable operation. The heating water temperature set point (water_temperature__required_value__heater) is swinging with a standard deviation of 7.52 degC, while the exhaust fan logic (logic__real_value__fan_exahust_air) varies with a standard deviation of 0.20, and the heating coil valve signal (signal__required_value__heater_valve) varies with a standard deviation of 20.4%. These channels represent the core heating control logic and actuation, indicating a departure from the typical steady-state behavior where these values usually hold constant. To investigate the source of this instability, check the control system logs for the heating water temperature set point and valve signal commands during the 09:10 to 11:05 window.",
+   "usage": {
+    "prompt_tokens": 4845,
+    "completion_tokens": 185
+   },
+   "seconds": 3.1
+  },
+  {
+   "unit": "AHU24",
+   "episode": 1,
+   "episode_span": "Mon Jun 10 10:15 -> Mon Jun 10 14:10 (3 windows)",
+   "peak_window": "Mon Jun 10 12:15",
+   "peak_score": 6.059,
+   "reference_window": "Fri Jun 14 12:35",
+   "stands_out": [
+    "signal__required_value__fan_fresh_air averages 97.0 % here against a usual 100.0 (much lower)",
+    "signal__required_value__fan_exahust_air averages 97.0 % here against a usual 100.0 (much lower)",
+    "signal__required_value__fan_exahust_air swings with a standard deviation of 14.9 % here against a usual 0.00 (much more)"
+   ],
+   "contributing_channels": [
+    "signal__required_value__fan_fresh_air",
+    "signal__required_value__fan_exahust_air"
+   ],
+   "window_epoch": [
+    1560168900,
+    1560175800
+   ],
+   "answer": "The system is operating in an **anomaly** state, characterized by the supply (fresh-air) fan signal (signal__required_value__fan_fresh_air) averaging 97.0%\u2014significantly lower than the usual 100.0%\u2014and the exhaust fan signal (signal__required_value__fan_exahust_air) exhibiting a standard deviation of 14.9%, a marked increase from the typical 0.00%. This deviation in fan command levels and stability suggests the fans are not running at their full expected capacity or with their usual consistency. To investigate, check the physical fan controls and the upstream command signals to determine why the fresh-air fan is under-performing and the exhaust fan is oscillating.",
+   "usage": {
+    "prompt_tokens": 4831,
+    "completion_tokens": 153
+   },
+   "seconds": 2.8
+  },
+  {
+   "unit": "AHU24",
+   "episode": 2,
+   "episode_span": "Thu Jul 18 04:05 -> Thu Jul 18 06:00 (1 windows)",
+   "peak_window": "Thu Jul 18 04:05",
+   "peak_score": 3.856,
+   "reference_window": "Wed Jul 24 08:55",
+   "stands_out": [
+    "water_temperature__required_value__heater swings with a standard deviation of 27.4 degC here against a usual 0.15 (far more)",
+    "signal__required_value__fan_exahust_air averages 97.8 % here against a usual 100.0 (much lower)",
+    "signal__required_value__fan_fresh_air averages 97.8 % here against a usual 100.0 (much lower)"
+   ],
+   "contributing_channels": [
+    "water_temperature__required_value__heater",
+    "signal__required_value__fan_exahust_air",
+    "signal__required_value__fan_fresh_air"
+   ],
+   "window_epoch": [
+    1563422700,
+    1563429600
+   ],
+   "answer": "The system is operating in an **anomaly** state, characterized by significantly higher variability in the heating water temperature set point and reduced fan efficiency compared to the unit's usual baseline. This deviation is driven by the **heating water temperature (degC)** (water_temperature__required_value__heater), which swung with a standard deviation of 27.4 degC during this 2-hour window, a stark contrast to the usual 0.15 degC, indicating unstable thermal demands or control loops. Concurrently, the **exhaust fan signal (%)** (signal__required_value__fan_exahust_air) averaged 97.8%, which is much lower than the typical 100.0%, suggesting the fans are not running at their full commanded capacity or are experiencing a performance drop. Similarly, the **supply (fresh-air) fan signal (%)** (signal__required_value__fan_fresh_air) also averaged 97.8%, mirroring the exhaust fan's reduced output. These changes occur within the unit's air handling and heating subsystems, where the heating water temperature set point is managed and the fans circulate air. To address this, the operator should inspect the heating control logic for instability and verify the fan drive mechanisms or sensors to ensure they are responding correctly to commands.",
+   "usage": {
+    "prompt_tokens": 4839,
+    "completion_tokens": 268
+   },
+   "seconds": 3.9
+  },
+  {
+   "unit": "AHU24",
+   "episode": 3,
+   "episode_span": "Tue Aug 06 04:10 -> Tue Aug 06 06:05 (1 windows)",
+   "peak_window": "Tue Aug 06 04:10",
+   "peak_score": 3.605,
+   "reference_window": "Wed Aug 07 09:05",
+   "stands_out": [
+    "water_temperature__required_value__heater swings with a standard deviation of 32.6 degC here against a usual 0.15 (far more)",
+    "signal__required_value__fan_fresh_air swings with a standard deviation of 14.6 % here against a usual 0.00 (much more)",
+    "signal__required_value__fan_exahust_air swings with a standard deviation of 14.6 % here against a usual 0.00 (much more)"
+   ],
+   "contributing_channels": [
+    "water_temperature__required_value__heater",
+    "signal__required_value__fan_fresh_air",
+    "signal__required_value__fan_exahust_air"
+   ],
+   "window_epoch": [
+    1565064600,
+    1565071500
+   ],
+   "answer": "The system is operating in an **anomaly** state, characterized by excessive variability in the heating and fan control signals compared to the unit's usual stable operation. Specifically, the heating water temperature set point (water_temperature__required_value__heater) swung with a standard deviation of 32.6 degC, and the supply fan signal (signal__required_value__fan_fresh_air) varied with a standard deviation of 14.6%, indicating significant instability in the control loop. This behavior contrasts sharply with the baseline, where the heating water temperature typically varied by only 0.15 degC and the fan signals remained steady. To address this, verify the stability of the heating water temperature set point source and inspect the fan control logic for intermittent faults or sensor noise.",
+   "usage": {
+    "prompt_tokens": 4846,
+    "completion_tokens": 159
+   },
+   "seconds": 2.9
+  },
+  {
+   "unit": "AHU24",
+   "episode": 4,
+   "episode_span": "Fri Mar 29 08:40 -> Fri Mar 29 14:35 (5 windows)",
+   "peak_window": "Fri Mar 29 08:40",
+   "peak_score": 3.477,
+   "reference_window": "Fri Mar 22 15:30",
+   "stands_out": [
+    "air_temperature__real_value__exahust_air_inlet swings with a standard deviation of 53.0 degC here against a usual 0.14 (far more)",
+    "air_temperature__real_value__exahust_air_inlet averages 118.3 degC here against a usual 23.0 (far higher)",
+    "water_temperature__required_value__heater swings with a standard deviation of 27.7 degC here against a usual 0.15 (far more)"
+   ],
+   "contributing_channels": [
+    "air_temperature__real_value__exahust_air_inlet",
+    "water_temperature__required_value__heater"
+   ],
+   "window_epoch": [
+    1553848800,
+    1553855700
+   ],
+   "answer": "The system is operating in an **anomaly** state, characterized by significantly higher variability and temperature levels than the unit's usual baseline. The exhaust air temperature (air_temperature__real_value__exahust_air_inlet) is swinging with a standard deviation of 53.0 degC and averaging 118.3 degC, compared to the usual 0.14 degC and 23.0 degC respectively, indicating severe thermal instability in the zone exhaust. Additionally, the heating water temperature set point (water_temperature__required_value__heater) is swinging with a standard deviation of 27.7 degC, compared to the usual 0.15 degC, suggesting erratic control demands on the heating coil. These deviations from the six-month operational norm confirm the anomaly detection. The operator should inspect the heating control logic and the zone exhaust airflow sensors for potential calibration errors or sensor failures.",
+   "usage": {
+    "prompt_tokens": 4846,
+    "completion_tokens": 189
+   },
+   "seconds": 3.2
+  },
+  {
+   "unit": "AHU24",
+   "episode": 5,
+   "episode_span": "Wed Aug 28 19:30 -> Wed Aug 28 21:25 (1 windows)",
+   "peak_window": "Wed Aug 28 19:30",
+   "peak_score": 3.358,
+   "reference_window": "Sat Aug 24 19:25",
+   "stands_out": [
+    "air_temperature__real_value__exahust_air_inlet averages 25.6 degC here against a usual 23.0 (much higher)",
+    "signal__required_value__fan_fresh_air swings with a standard deviation of 3.86 % here against a usual 0.00 (somewhat more)",
+    "signal__required_value__fan_exahust_air swings with a standard deviation of 3.86 % here against a usual 0.00 (somewhat more)"
+   ],
+   "contributing_channels": [
+    "air_temperature__real_value__exahust_air_inlet",
+    "signal__required_value__fan_fresh_air",
+    "signal__required_value__fan_exahust_air"
+   ],
+   "window_epoch": [
+    1567020600,
+    1567027500
+   ],
+   "answer": "The system is operating in an **anomaly** state, characterized by the exhaust air inlet temperature averaging 25.6 degC\u2014significantly higher than the usual 23.0 degC\u2014and the fresh-air and exhaust fan signals swinging with a standard deviation of 3.86% compared to the usual 0.00%. This indicates the unit is running with elevated exhaust temperatures and unstable fan command levels, unlike its typical steady operation. To address this, check the exhaust air duct for blockages or sensor drift and verify the fan control logic for instability.",
+   "usage": {
+    "prompt_tokens": 4848,
+    "completion_tokens": 118
+   },
+   "seconds": 2.5
+  }
+ ]
+}
