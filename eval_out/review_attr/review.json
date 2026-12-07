@@ -1,0 +1,1008 @@
+{
+ "AHU1": [
+  {
+   "rank": 1,
+   "start": "Tue Jun 11 09:00",
+   "end": "Tue Jun 11 13:55",
+   "windows": 4,
+   "peak": 3.14,
+   "peak_window": 698,
+   "stands_out": [
+    {
+     "feature": "logic__real_value__fan_exahust_air level",
+     "z": -14.4
+    },
+    {
+     "feature": "logic__real_value__fan_exahust_air spread",
+     "z": 5.7
+    },
+    {
+     "feature": "logic__real_value__fan_fresh_air spread",
+     "z": 4.1
+    }
+   ],
+   "start_epoch": 1560243600,
+   "end_epoch": 1560261300,
+   "attribution": {
+    "logic__real_value__fan_exahust_air": 0.573,
+    "logic__real_value__fan_fresh_air": 0.301,
+    "water_temperature__real_value__heater_behind": 0.046,
+    "signal__required_value__heat_recovery_bypass": 0.025,
+    "signal__required_value__fan_exahust_air": 0.023,
+    "signal__required_value__fan_fresh_air": 0.023,
+    "water_temperature__real_value__chiller_behind": 0.021,
+    "air_temperature__real_value__exahust_air_inlet": 0.011,
+    "signal__required_value__chiller_valve": 0.01,
+    "logic__required_value__chiller_pump": 0.002,
+    "logic__required_value__chiller": 0.001,
+    "logic__required_value__valve_outdoor_air": 0.0,
+    "logic__required_value__valve_exahust_air_outlet": 0.0,
+    "logic__required_value__heater": -0.0,
+    "logic__required_value__heater_pump": -0.0,
+    "signal__required_value__heater_valve": -0.0,
+    "water_temperature__required_value__heater": -0.0,
+    "air_temperature__real_value__supply_air_outlet": -0.001,
+    "air_temperature__required_value__exahust_air_inlet": -0.006,
+    "water_temperature__real_value__heater_before": -0.029
+   },
+   "od_channels": [
+    "logic__real_value__fan_exahust_air",
+    "logic__real_value__fan_fresh_air"
+   ]
+  },
+  {
+   "rank": 2,
+   "start": "Wed Jul 17 10:25",
+   "end": "Wed Jul 17 14:20",
+   "windows": 3,
+   "peak": 3.134,
+   "peak_window": 1018,
+   "stands_out": [
+    {
+     "feature": "air_temperature__real_value__supply_air_outlet level",
+     "z": 105.7
+    },
+    {
+     "feature": "air_temperature__real_value__supply_air_outlet spread",
+     "z": 32.1
+    },
+    {
+     "feature": "signal__required_value__chiller_valve spread",
+     "z": 10.7
+    }
+   ],
+   "start_epoch": 1563359100,
+   "end_epoch": 1563373200,
+   "attribution": {
+    "air_temperature__real_value__supply_air_outlet": 0.638,
+    "signal__required_value__chiller_valve": 0.139,
+    "water_temperature__real_value__chiller_behind": 0.107,
+    "signal__required_value__fan_exahust_air": 0.081,
+    "signal__required_value__fan_fresh_air": 0.08,
+    "air_temperature__real_value__exahust_air_inlet": 0.017,
+    "logic__required_value__chiller_pump": 0.002,
+    "logic__required_value__chiller": 0.0,
+    "logic__required_value__heater": 0.0,
+    "logic__required_value__heater_pump": 0.0,
+    "logic__required_value__valve_exahust_air_outlet": 0.0,
+    "logic__required_value__valve_outdoor_air": 0.0,
+    "logic__real_value__fan_fresh_air": 0.0,
+    "logic__real_value__fan_exahust_air": 0.0,
+    "signal__required_value__heater_valve": 0.0,
+    "water_temperature__required_value__heater": 0.0,
+    "air_temperature__required_value__exahust_air_inlet": -0.003,
+    "water_temperature__real_value__heater_behind": -0.013,
+    "signal__required_value__heat_recovery_bypass": -0.015,
+    "water_temperature__real_value__heater_before": -0.033
+   },
+   "od_channels": [
+    "air_temperature__real_value__supply_air_outlet"
+   ]
+  },
+  {
+   "rank": 3,
+   "start": "Fri Mar 01 07:00",
+   "end": "Fri Mar 01 14:55",
+   "windows": 7,
+   "peak": 3.033,
+   "peak_window": 2,
+   "stands_out": [
+    {
+     "feature": "water_temperature__required_value__heater spread",
+     "z": 17.1
+    },
+    {
+     "feature": "logic__real_value__fan_exahust_air level",
+     "z": -14.4
+    },
+    {
+     "feature": "logic__real_value__fan_fresh_air level",
+     "z": -13.4
+    }
+   ],
+   "start_epoch": 1551423600,
+   "end_epoch": 1551452100,
+   "attribution": {
+    "logic__real_value__fan_fresh_air": 0.423,
+    "logic__real_value__fan_exahust_air": 0.414,
+    "signal__required_value__fan_exahust_air": 0.049,
+    "signal__required_value__fan_fresh_air": 0.049,
+    "logic__required_value__heater": 0.045,
+    "signal__required_value__heat_recovery_bypass": 0.024,
+    "water_temperature__required_value__heater": 0.012,
+    "logic__required_value__heater_pump": 0.008,
+    "air_temperature__real_value__exahust_air_inlet": 0.007,
+    "air_temperature__real_value__supply_air_outlet": 0.003,
+    "logic__required_value__chiller": 0.001,
+    "logic__required_value__chiller_pump": 0.0,
+    "signal__required_value__chiller_valve": 0.0,
+    "logic__required_value__valve_outdoor_air": 0.0,
+    "logic__required_value__valve_exahust_air_outlet": 0.0,
+    "air_temperature__required_value__exahust_air_inlet": -0.001,
+    "water_temperature__real_value__chiller_behind": -0.002,
+    "water_temperature__real_value__heater_behind": -0.005,
+    "water_temperature__real_value__heater_before": -0.011,
+    "signal__required_value__heater_valve": -0.015
+   },
+   "od_channels": [
+    "logic__real_value__fan_fresh_air",
+    "logic__real_value__fan_exahust_air"
+   ]
+  },
+  {
+   "rank": 4,
+   "start": "Fri May 03 05:20",
+   "end": "Fri May 03 08:15",
+   "windows": 2,
+   "peak": 2.52,
+   "peak_window": 435,
+   "stands_out": [
+    {
+     "feature": "signal__required_value__fan_fresh_air spread",
+     "z": 8.7
+    },
+    {
+     "feature": "signal__required_value__fan_exahust_air spread",
+     "z": 8.7
+    },
+    {
+     "feature": "signal__required_value__heater_valve level",
+     "z": 6.9
+    }
+   ],
+   "start_epoch": 1556860800,
+   "end_epoch": 1556871300,
+   "attribution": {
+    "air_temperature__required_value__exahust_air_inlet": 0.294,
+    "signal__required_value__fan_fresh_air": 0.255,
+    "signal__required_value__fan_exahust_air": 0.255,
+    "water_temperature__real_value__heater_behind": 0.093,
+    "air_temperature__real_value__supply_air_outlet": 0.042,
+    "signal__required_value__heater_valve": 0.033,
+    "water_temperature__real_value__heater_before": 0.015,
+    "air_temperature__real_value__exahust_air_inlet": 0.01,
+    "water_temperature__real_value__chiller_behind": 0.007,
+    "logic__required_value__chiller": 0.0,
+    "signal__required_value__chiller_valve": 0.0,
+    "logic__required_value__valve_outdoor_air": 0.0,
+    "logic__required_value__valve_exahust_air_outlet": 0.0,
+    "logic__real_value__fan_fresh_air": 0.0,
+    "logic__real_value__fan_exahust_air": 0.0,
+    "water_temperature__required_value__heater": -0.0,
+    "logic__required_value__heater_pump": -0.0,
+    "logic__required_value__chiller_pump": -0.0,
+    "signal__required_value__heat_recovery_bypass": -0.002,
+    "logic__required_value__heater": -0.002
+   },
+   "od_channels": [
+    "air_temperature__required_value__exahust_air_inlet",
+    "signal__required_value__fan_fresh_air",
+    "signal__required_value__fan_exahust_air"
+   ]
+  },
+  {
+   "rank": 5,
+   "start": "Fri Jun 21 06:10",
+   "end": "Fri Jun 21 12:05",
+   "windows": 4,
+   "peak": 2.482,
+   "peak_window": 785,
+   "stands_out": [
+    {
+     "feature": "air_temperature__required_value__exahust_air_inlet spread",
+     "z": 5.6
+    },
+    {
+     "feature": "signal__required_value__fan_exahust_air spread",
+     "z": 2.6
+    },
+    {
+     "feature": "signal__required_value__fan_fresh_air spread",
+     "z": 2.6
+    }
+   ],
+   "start_epoch": 1561097400,
+   "end_epoch": 1561118700,
+   "attribution": {
+    "air_temperature__required_value__exahust_air_inlet": 0.684,
+    "signal__required_value__fan_exahust_air": 0.216,
+    "signal__required_value__fan_fresh_air": 0.216,
+    "signal__required_value__chiller_valve": 0.002,
+    "logic__required_value__valve_exahust_air_outlet": 0.0,
+    "logic__required_value__chiller": 0.0,
+    "signal__required_value__heater_valve": 0.0,
+    "logic__required_value__valve_outdoor_air": 0.0,
+    "water_temperature__required_value__heater": 0.0,
+    "logic__required_value__heater_pump": 0.0,
+    "logic__required_value__heater": 0.0,
+    "logic__required_value__chiller_pump": 0.0,
+    "logic__real_value__fan_fresh_air": 0.0,
+    "logic__real_value__fan_exahust_air": 0.0,
+    "signal__required_value__heat_recovery_bypass": -0.004,
+    "air_temperature__real_value__supply_air_outlet": -0.012,
+    "water_temperature__real_value__heater_behind": -0.017,
+    "water_temperature__real_value__chiller_behind": -0.018,
+    "air_temperature__real_value__exahust_air_inlet": -0.023,
+    "water_temperature__real_value__heater_before": -0.043
+   },
+   "od_channels": [
+    "air_temperature__required_value__exahust_air_inlet"
+   ]
+  }
+ ],
+ "AHU18": [
+  {
+   "rank": 1,
+   "start": "Mon Mar 18 07:30",
+   "end": "Mon Mar 18 11:25",
+   "windows": 3,
+   "peak": 3.522,
+   "peak_window": 95,
+   "stands_out": [
+    {
+     "feature": "logic__real_value__fan_fresh_air level",
+     "z": -9.5
+    },
+    {
+     "feature": "signal__required_value__fan_exahust_air spread",
+     "z": 6.7
+    },
+    {
+     "feature": "logic__real_value__fan_fresh_air spread",
+     "z": 5.8
+    }
+   ],
+   "start_epoch": 1552894200,
+   "end_epoch": 1552908300,
+   "attribution": {
+    "logic__real_value__fan_fresh_air": 0.536,
+    "signal__required_value__fan_exahust_air": 0.292,
+    "signal__required_value__fan_fresh_air": 0.283,
+    "signal__required_value__chiller_valve": 0.0,
+    "logic__required_value__heater": 0.0,
+    "logic__required_value__valve_outdoor_air": 0.0,
+    "logic__required_value__valve_exahust_air_outlet": 0.0,
+    "logic__real_value__fan_exahust_air": 0.0,
+    "air_temperature__required_value__exahust_air_inlet": 0.0,
+    "logic__required_value__chiller": 0.0,
+    "signal__required_value__heat_recovery_bypass": -0.0,
+    "logic__required_value__heater_pump": -0.0,
+    "logic__required_value__chiller_pump": -0.001,
+    "water_temperature__real_value__chiller_behind": -0.011,
+    "water_temperature__real_value__heater_behind": -0.012,
+    "signal__required_value__heater_valve": -0.014,
+    "air_temperature__real_value__supply_air_outlet": -0.014,
+    "water_temperature__required_value__heater": -0.016,
+    "air_temperature__real_value__exahust_air_inlet": -0.019,
+    "water_temperature__real_value__heater_before": -0.024
+   },
+   "od_channels": [
+    "logic__real_value__fan_fresh_air",
+    "signal__required_value__fan_exahust_air"
+   ]
+  },
+  {
+   "rank": 2,
+   "start": "Mon Mar 11 09:00",
+   "end": "Mon Mar 11 11:55",
+   "windows": 2,
+   "peak": 3.304,
+   "peak_window": 56,
+   "stands_out": [
+    {
+     "feature": "signal__required_value__heater_valve spread",
+     "z": 8711.5
+    },
+    {
+     "feature": "signal__required_value__heat_recovery_bypass spread",
+     "z": 10.1
+    },
+    {
+     "feature": "water_temperature__real_value__heater_behind spread",
+     "z": 4.3
+    }
+   ],
+   "start_epoch": 1552294800,
+   "end_epoch": 1552305300,
+   "attribution": {
+    "logic__real_value__fan_exahust_air": 0.465,
+    "logic__real_value__fan_fresh_air": 0.308,
+    "signal__required_value__heat_recovery_bypass": 0.086,
+    "signal__required_value__heater_valve": 0.056,
+    "water_temperature__real_value__heater_behind": 0.037,
+    "air_temperature__real_value__supply_air_outlet": 0.019,
+    "water_temperature__real_value__heater_before": 0.019,
+    "water_temperature__required_value__heater": 0.008,
+    "water_temperature__real_value__chiller_behind": 0.006,
+    "logic__required_value__heater": 0.002,
+    "logic__required_value__heater_pump": 0.002,
+    "logic__required_value__chiller": 0.0,
+    "signal__required_value__chiller_valve": 0.0,
+    "logic__required_value__valve_outdoor_air": 0.0,
+    "logic__required_value__valve_exahust_air_outlet": 0.0,
+    "logic__required_value__chiller_pump": 0.0,
+    "air_temperature__required_value__exahust_air_inlet": -0.0,
+    "signal__required_value__fan_exahust_air": -0.0,
+    "signal__required_value__fan_fresh_air": -0.0,
+    "air_temperature__real_value__exahust_air_inlet": -0.009
+   },
+   "od_channels": [
+    "logic__real_value__fan_exahust_air",
+    "logic__real_value__fan_fresh_air"
+   ]
+  },
+  {
+   "rank": 3,
+   "start": "Fri Mar 01 07:00",
+   "end": "Fri Mar 01 14:55",
+   "windows": 7,
+   "peak": 3.255,
+   "peak_window": 1,
+   "stands_out": [
+    {
+     "feature": "signal__required_value__heater_valve spread",
+     "z": 1960.9
+    },
+    {
+     "feature": "water_temperature__required_value__heater spread",
+     "z": 42.6
+    },
+    {
+     "feature": "signal__required_value__heat_recovery_bypass spread",
+     "z": 16.8
+    }
+   ],
+   "start_epoch": 1551423600,
+   "end_epoch": 1551452100,
+   "attribution": {
+    "logic__real_value__fan_exahust_air": 0.4,
+    "logic__real_value__fan_fresh_air": 0.361,
+    "logic__required_value__heater": 0.112,
+    "water_temperature__required_value__heater": 0.06,
+    "signal__required_value__heat_recovery_bypass": 0.056,
+    "logic__required_value__heater_pump": 0.028,
+    "signal__required_value__heater_valve": 0.016,
+    "water_temperature__real_value__heater_behind": 0.004,
+    "air_temperature__real_value__supply_air_outlet": 0.004,
+    "logic__required_value__valve_exahust_air_outlet": 0.0,
+    "logic__required_value__valve_outdoor_air": 0.0,
+    "signal__required_value__fan_exahust_air": -0.0,
+    "signal__required_value__fan_fresh_air": -0.0,
+    "air_temperature__required_value__exahust_air_inlet": -0.001,
+    "signal__required_value__chiller_valve": -0.001,
+    "logic__required_value__chiller": -0.001,
+    "air_temperature__real_value__exahust_air_inlet": -0.006,
+    "water_temperature__real_value__chiller_behind": -0.007,
+    "logic__required_value__chiller_pump": -0.008,
+    "water_temperature__real_value__heater_before": -0.015
+   },
+   "od_channels": [
+    "logic__real_value__fan_exahust_air",
+    "logic__real_value__fan_fresh_air"
+   ]
+  },
+  {
+   "rank": 4,
+   "start": "Tue Apr 23 07:05",
+   "end": "Tue Apr 23 14:00",
+   "windows": 5,
+   "peak": 3.153,
+   "peak_window": 284,
+   "stands_out": [
+    {
+     "feature": "signal__required_value__heater_valve spread",
+     "z": 2965.0
+    },
+    {
+     "feature": "air_temperature__required_value__exahust_air_inlet spread",
+     "z": 20.1
+    },
+    {
+     "feature": "air_temperature__required_value__exahust_air_inlet level",
+     "z": -1.2
+    }
+   ],
+   "start_epoch": 1556003100,
+   "end_epoch": 1556028000,
+   "attribution": {
+    "air_temperature__required_value__exahust_air_inlet": 1.012,
+    "signal__required_value__heater_valve": 0.043,
+    "water_temperature__required_value__heater": 0.008,
+    "logic__required_value__valve_exahust_air_outlet": 0.0,
+    "logic__required_value__chiller": 0.0,
+    "logic__required_value__valve_outdoor_air": 0.0,
+    "signal__required_value__chiller_valve": 0.0,
+    "logic__required_value__heater": 0.0,
+    "logic__required_value__chiller_pump": 0.0,
+    "logic__real_value__fan_fresh_air": 0.0,
+    "logic__real_value__fan_exahust_air": 0.0,
+    "signal__required_value__heat_recovery_bypass": -0.0,
+    "signal__required_value__fan_exahust_air": -0.0,
+    "signal__required_value__fan_fresh_air": -0.0,
+    "logic__required_value__heater_pump": -0.001,
+    "air_temperature__real_value__exahust_air_inlet": -0.004,
+    "air_temperature__real_value__supply_air_outlet": -0.007,
+    "water_temperature__real_value__heater_behind": -0.009,
+    "water_temperature__real_value__chiller_behind": -0.015,
+    "water_temperature__real_value__heater_before": -0.027
+   },
+   "od_channels": [
+    "air_temperature__required_value__exahust_air_inlet"
+   ]
+  },
+  {
+   "rank": 5,
+   "start": "Fri May 10 06:50",
+   "end": "Fri May 10 13:45",
+   "windows": 6,
+   "peak": 2.858,
+   "peak_window": 393,
+   "stands_out": [
+    {
+     "feature": "signal__required_value__heater_valve spread",
+     "z": 8188.8
+    },
+    {
+     "feature": "water_temperature__required_value__heater spread",
+     "z": 21.0
+    },
+    {
+     "feature": "logic__real_value__fan_fresh_air level",
+     "z": -9.5
+    }
+   ],
+   "start_epoch": 1557471000,
+   "end_epoch": 1557495900,
+   "attribution": {
+    "logic__real_value__fan_fresh_air": 0.63,
+    "logic__required_value__heater_pump": 0.185,
+    "logic__required_value__heater": 0.148,
+    "signal__required_value__heater_valve": 0.05,
+    "water_temperature__required_value__heater": 0.047,
+    "signal__required_value__heat_recovery_bypass": 0.001,
+    "air_temperature__required_value__exahust_air_inlet": 0.0,
+    "logic__real_value__fan_exahust_air": 0.0,
+    "logic__required_value__valve_exahust_air_outlet": 0.0,
+    "logic__required_value__valve_outdoor_air": 0.0,
+    "logic__required_value__chiller": -0.0,
+    "signal__required_value__chiller_valve": -0.0,
+    "signal__required_value__fan_exahust_air": -0.0,
+    "signal__required_value__fan_fresh_air": -0.0,
+    "logic__required_value__chiller_pump": -0.001,
+    "air_temperature__real_value__supply_air_outlet": -0.004,
+    "water_temperature__real_value__heater_behind": -0.006,
+    "water_temperature__real_value__chiller_behind": -0.007,
+    "air_temperature__real_value__exahust_air_inlet": -0.018,
+    "water_temperature__real_value__heater_before": -0.025
+   },
+   "od_channels": [
+    "logic__real_value__fan_fresh_air"
+   ]
+  }
+ ],
+ "AHU23": [
+  {
+   "rank": 1,
+   "start": "Thu Jul 11 13:25",
+   "end": "Thu Jul 11 16:20",
+   "windows": 2,
+   "peak": 7.275,
+   "peak_window": 890,
+   "stands_out": [
+    {
+     "feature": "signal__required_value__fan_fresh_air spread",
+     "z": 13.2
+    },
+    {
+     "feature": "signal__required_value__fan_exahust_air spread",
+     "z": 13.2
+    },
+    {
+     "feature": "signal__required_value__heat_recovery_bypass spread",
+     "z": 3.5
+    }
+   ],
+   "start_epoch": 1562851500,
+   "end_epoch": 1562862000,
+   "attribution": {
+    "signal__required_value__fan_fresh_air": 0.441,
+    "signal__required_value__fan_exahust_air": 0.433,
+    "logic__required_value__heater_pump": 0.085,
+    "signal__required_value__heat_recovery_bypass": 0.039,
+    "water_temperature__real_value__heater_before": 0.005,
+    "signal__required_value__chiller_valve": 0.001,
+    "air_temperature__real_value__supply_air_outlet": 0.0,
+    "air_temperature__required_value__exahust_air_inlet": 0.0,
+    "logic__real_value__fan_exahust_air": 0.0,
+    "logic__real_value__fan_fresh_air": 0.0,
+    "logic__required_value__valve_exahust_air_outlet": 0.0,
+    "logic__required_value__valve_outdoor_air": 0.0,
+    "logic__required_value__heater": -0.0,
+    "logic__required_value__chiller_pump": -0.0,
+    "logic__required_value__chiller": -0.0,
+    "water_temperature__required_value__heater": -0.0,
+    "signal__required_value__heater_valve": -0.0,
+    "water_temperature__real_value__heater_behind": -0.0,
+    "air_temperature__real_value__exahust_air_inlet": -0.0,
+    "water_temperature__real_value__chiller_behind": -0.004
+   },
+   "od_channels": [
+    "signal__required_value__fan_fresh_air",
+    "signal__required_value__fan_exahust_air"
+   ]
+  },
+  {
+   "rank": 2,
+   "start": "Mon Mar 11 10:40",
+   "end": "Mon Mar 11 12:35",
+   "windows": 1,
+   "peak": 4.99,
+   "peak_window": 37,
+   "stands_out": [
+    {
+     "feature": "water_temperature__required_value__heater spread",
+     "z": 32.3
+    },
+    {
+     "feature": "logic__real_value__fan_exahust_air spread",
+     "z": 14.1
+    },
+    {
+     "feature": "signal__required_value__heater_valve spread",
+     "z": 11.0
+    }
+   ],
+   "start_epoch": 1552300800,
+   "end_epoch": 1552307700,
+   "attribution": {
+    "logic__real_value__fan_exahust_air": 0.521,
+    "logic__real_value__fan_fresh_air": 0.272,
+    "signal__required_value__heat_recovery_bypass": 0.052,
+    "water_temperature__required_value__heater": 0.037,
+    "signal__required_value__heater_valve": 0.033,
+    "water_temperature__real_value__chiller_behind": 0.027,
+    "air_temperature__real_value__supply_air_outlet": 0.02,
+    "water_temperature__real_value__heater_behind": 0.019,
+    "water_temperature__real_value__heater_before": 0.012,
+    "air_temperature__real_value__exahust_air_inlet": 0.004,
+    "logic__required_value__heater": 0.001,
+    "logic__required_value__heater_pump": 0.001,
+    "logic__required_value__valve_outdoor_air": 0.0,
+    "signal__required_value__fan_exahust_air": 0.0,
+    "signal__required_value__fan_fresh_air": 0.0,
+    "logic__required_value__valve_exahust_air_outlet": 0.0,
+    "air_temperature__required_value__exahust_air_inlet": 0.0,
+    "signal__required_value__chiller_valve": -0.0,
+    "logic__required_value__chiller": -0.0,
+    "logic__required_value__chiller_pump": -0.0
+   },
+   "od_channels": [
+    "logic__real_value__fan_exahust_air",
+    "logic__real_value__fan_fresh_air"
+   ]
+  },
+  {
+   "rank": 3,
+   "start": "Tue Apr 16 08:05",
+   "end": "Tue Apr 16 11:00",
+   "windows": 2,
+   "peak": 4.947,
+   "peak_window": 231,
+   "stands_out": [
+    {
+     "feature": "air_temperature__required_value__exahust_air_inlet spread",
+     "z": 22.3
+    },
+    {
+     "feature": "signal__required_value__heater_valve spread",
+     "z": 7.5
+    },
+    {
+     "feature": "air_temperature__real_value__supply_air_outlet spread",
+     "z": 6.7
+    }
+   ],
+   "start_epoch": 1555401900,
+   "end_epoch": 1555412400,
+   "attribution": {
+    "air_temperature__required_value__exahust_air_inlet": 0.9,
+    "water_temperature__real_value__heater_behind": 0.039,
+    "water_temperature__real_value__chiller_behind": 0.038,
+    "signal__required_value__heater_valve": 0.025,
+    "air_temperature__real_value__supply_air_outlet": 0.015,
+    "signal__required_value__chiller_valve": 0.0,
+    "logic__required_value__valve_outdoor_air": 0.0,
+    "signal__required_value__fan_fresh_air": 0.0,
+    "signal__required_value__fan_exahust_air": 0.0,
+    "logic__required_value__valve_exahust_air_outlet": 0.0,
+    "logic__required_value__heater_pump": 0.0,
+    "logic__required_value__heater": 0.0,
+    "logic__required_value__chiller_pump": 0.0,
+    "logic__real_value__fan_fresh_air": 0.0,
+    "logic__real_value__fan_exahust_air": 0.0,
+    "logic__required_value__chiller": 0.0,
+    "signal__required_value__heat_recovery_bypass": -0.001,
+    "air_temperature__real_value__exahust_air_inlet": -0.002,
+    "water_temperature__real_value__heater_before": -0.003,
+    "water_temperature__required_value__heater": -0.011
+   },
+   "od_channels": [
+    "air_temperature__required_value__exahust_air_inlet"
+   ]
+  },
+  {
+   "rank": 4,
+   "start": "Tue Jun 25 13:05",
+   "end": "Tue Jun 25 15:00",
+   "windows": 1,
+   "peak": 4.545,
+   "peak_window": 767,
+   "stands_out": [
+    {
+     "feature": "signal__required_value__fan_fresh_air spread",
+     "z": 11.0
+    },
+    {
+     "feature": "signal__required_value__fan_exahust_air spread",
+     "z": 11.0
+    },
+    {
+     "feature": "logic__required_value__chiller level",
+     "z": 1.2
+    }
+   ],
+   "start_epoch": 1561467900,
+   "end_epoch": 1561474800,
+   "attribution": {
+    "signal__required_value__fan_exahust_air": 0.42,
+    "signal__required_value__fan_fresh_air": 0.411,
+    "signal__required_value__chiller_valve": 0.105,
+    "signal__required_value__heat_recovery_bypass": 0.079,
+    "air_temperature__real_value__supply_air_outlet": 0.001,
+    "signal__required_value__heater_valve": 0.001,
+    "water_temperature__required_value__heater": 0.001,
+    "logic__required_value__chiller": 0.001,
+    "logic__required_value__chiller_pump": 0.001,
+    "logic__required_value__heater": 0.001,
+    "logic__required_value__heater_pump": 0.001,
+    "logic__required_value__valve_exahust_air_outlet": 0.0,
+    "logic__required_value__valve_outdoor_air": 0.0,
+    "logic__real_value__fan_fresh_air": 0.0,
+    "logic__real_value__fan_exahust_air": 0.0,
+    "air_temperature__required_value__exahust_air_inlet": 0.0,
+    "water_temperature__real_value__heater_behind": -0.0,
+    "air_temperature__real_value__exahust_air_inlet": -0.001,
+    "water_temperature__real_value__chiller_behind": -0.005,
+    "water_temperature__real_value__heater_before": -0.018
+   },
+   "od_channels": [
+    "signal__required_value__fan_exahust_air",
+    "signal__required_value__fan_fresh_air"
+   ]
+  },
+  {
+   "rank": 5,
+   "start": "Tue Mar 12 09:10",
+   "end": "Tue Mar 12 13:05",
+   "windows": 3,
+   "peak": 4.507,
+   "peak_window": 42,
+   "stands_out": [
+    {
+     "feature": "water_temperature__required_value__heater spread",
+     "z": 24.8
+    },
+    {
+     "feature": "logic__real_value__fan_exahust_air spread",
+     "z": 14.1
+    },
+    {
+     "feature": "signal__required_value__heater_valve spread",
+     "z": 8.3
+    }
+   ],
+   "start_epoch": 1552381800,
+   "end_epoch": 1552395900,
+   "attribution": {
+    "logic__real_value__fan_exahust_air": 0.505,
+    "logic__real_value__fan_fresh_air": 0.304,
+    "signal__required_value__heat_recovery_bypass": 0.061,
+    "signal__required_value__heater_valve": 0.045,
+    "water_temperature__required_value__heater": 0.024,
+    "water_temperature__real_value__heater_before": 0.022,
+    "water_temperature__real_value__heater_behind": 0.012,
+    "water_temperature__real_value__chiller_behind": 0.011,
+    "air_temperature__real_value__supply_air_outlet": 0.008,
+    "air_temperature__real_value__exahust_air_inlet": 0.005,
+    "logic__required_value__heater": 0.001,
+    "logic__required_value__heater_pump": 0.001,
+    "logic__required_value__valve_outdoor_air": 0.0,
+    "signal__required_value__fan_exahust_air": 0.0,
+    "signal__required_value__fan_fresh_air": 0.0,
+    "logic__required_value__valve_exahust_air_outlet": 0.0,
+    "air_temperature__required_value__exahust_air_inlet": 0.0,
+    "signal__required_value__chiller_valve": -0.0,
+    "logic__required_value__chiller": -0.0,
+    "logic__required_value__chiller_pump": -0.0
+   },
+   "od_channels": [
+    "logic__real_value__fan_exahust_air",
+    "logic__real_value__fan_fresh_air"
+   ]
+  }
+ ],
+ "AHU24": [
+  {
+   "rank": 1,
+   "start": "Mon Jun 10 10:15",
+   "end": "Mon Jun 10 14:10",
+   "windows": 3,
+   "peak": 6.059,
+   "peak_window": 561,
+   "stands_out": [
+    {
+     "feature": "signal__required_value__fan_fresh_air level",
+     "z": -16.2
+    },
+    {
+     "feature": "signal__required_value__fan_exahust_air level",
+     "z": -16.2
+    },
+    {
+     "feature": "signal__required_value__fan_exahust_air spread",
+     "z": 16.2
+    }
+   ],
+   "start_epoch": 1560161700,
+   "end_epoch": 1560175800,
+   "attribution": {
+    "signal__required_value__fan_fresh_air": 0.259,
+    "signal__required_value__fan_exahust_air": 0.259,
+    "air_temperature__required_value__exahust_air_inlet": 0.254,
+    "logic__required_value__heater_pump": 0.045,
+    "logic__required_value__chiller": 0.042,
+    "signal__required_value__chiller_valve": 0.041,
+    "logic__required_value__chiller_pump": 0.041,
+    "water_temperature__real_value__heater_behind": 0.039,
+    "air_temperature__real_value__supply_air_outlet": 0.01,
+    "signal__required_value__heat_recovery_bypass": 0.01,
+    "air_temperature__real_value__exahust_air_inlet": 0.005,
+    "logic__required_value__heater": 0.001,
+    "water_temperature__required_value__heater": 0.001,
+    "signal__required_value__heater_valve": 0.001,
+    "logic__required_value__valve_outdoor_air": 0.0,
+    "logic__required_value__valve_exahust_air_outlet": 0.0,
+    "logic__real_value__fan_fresh_air": 0.0,
+    "logic__real_value__fan_exahust_air": 0.0,
+    "water_temperature__real_value__chiller_behind": -0.001,
+    "water_temperature__real_value__heater_before": -0.007
+   },
+   "od_channels": [
+    "signal__required_value__fan_fresh_air",
+    "signal__required_value__fan_exahust_air",
+    "air_temperature__required_value__exahust_air_inlet"
+   ]
+  },
+  {
+   "rank": 2,
+   "start": "Thu Jul 18 04:05",
+   "end": "Thu Jul 18 06:00",
+   "windows": 1,
+   "peak": 3.856,
+   "peak_window": 649,
+   "stands_out": [
+    {
+     "feature": "water_temperature__required_value__heater spread",
+     "z": 57.1
+    },
+    {
+     "feature": "signal__required_value__fan_exahust_air level",
+     "z": -11.5
+    },
+    {
+     "feature": "signal__required_value__fan_fresh_air level",
+     "z": -11.5
+    }
+   ],
+   "start_epoch": 1563422700,
+   "end_epoch": 1563429600,
+   "attribution": {
+    "signal__required_value__fan_fresh_air": 0.438,
+    "signal__required_value__fan_exahust_air": 0.438,
+    "logic__required_value__heater": 0.028,
+    "logic__required_value__heater_pump": 0.027,
+    "signal__required_value__heat_recovery_bypass": 0.018,
+    "signal__required_value__heater_valve": 0.015,
+    "water_temperature__real_value__heater_behind": 0.014,
+    "water_temperature__real_value__heater_before": 0.013,
+    "water_temperature__required_value__heater": 0.006,
+    "air_temperature__real_value__supply_air_outlet": 0.005,
+    "air_temperature__real_value__exahust_air_inlet": 0.003,
+    "logic__required_value__valve_outdoor_air": 0.0,
+    "logic__required_value__valve_exahust_air_outlet": 0.0,
+    "logic__real_value__fan_fresh_air": 0.0,
+    "air_temperature__required_value__exahust_air_inlet": 0.0,
+    "logic__real_value__fan_exahust_air": -0.0,
+    "logic__required_value__chiller": -0.0,
+    "logic__required_value__chiller_pump": -0.0,
+    "signal__required_value__chiller_valve": -0.0,
+    "water_temperature__real_value__chiller_behind": -0.003
+   },
+   "od_channels": [
+    "signal__required_value__fan_fresh_air",
+    "signal__required_value__fan_exahust_air"
+   ]
+  },
+  {
+   "rank": 3,
+   "start": "Tue Aug 06 04:10",
+   "end": "Tue Aug 06 06:05",
+   "windows": 1,
+   "peak": 3.605,
+   "peak_window": 712,
+   "stands_out": [
+    {
+     "feature": "water_temperature__required_value__heater spread",
+     "z": 68.0
+    },
+    {
+     "feature": "signal__required_value__fan_fresh_air spread",
+     "z": 15.9
+    },
+    {
+     "feature": "signal__required_value__fan_exahust_air spread",
+     "z": 15.9
+    }
+   ],
+   "start_epoch": 1565064600,
+   "end_epoch": 1565071500,
+   "attribution": {
+    "signal__required_value__fan_exahust_air": 0.455,
+    "signal__required_value__fan_fresh_air": 0.455,
+    "logic__required_value__heater_pump": 0.032,
+    "logic__required_value__heater": 0.032,
+    "signal__required_value__heat_recovery_bypass": 0.025,
+    "water_temperature__real_value__chiller_behind": 0.006,
+    "water_temperature__required_value__heater": 0.005,
+    "signal__required_value__heater_valve": 0.002,
+    "water_temperature__real_value__heater_before": 0.002,
+    "air_temperature__required_value__exahust_air_inlet": 0.0,
+    "logic__real_value__fan_exahust_air": 0.0,
+    "logic__real_value__fan_fresh_air": 0.0,
+    "logic__required_value__valve_exahust_air_outlet": 0.0,
+    "logic__required_value__valve_outdoor_air": 0.0,
+    "air_temperature__real_value__supply_air_outlet": -0.0,
+    "air_temperature__real_value__exahust_air_inlet": -0.002,
+    "logic__required_value__chiller": -0.002,
+    "signal__required_value__chiller_valve": -0.002,
+    "water_temperature__real_value__heater_behind": -0.003,
+    "logic__required_value__chiller_pump": -0.003
+   },
+   "od_channels": [
+    "signal__required_value__fan_exahust_air",
+    "signal__required_value__fan_fresh_air"
+   ]
+  },
+  {
+   "rank": 4,
+   "start": "Fri Mar 29 08:40",
+   "end": "Fri Mar 29 14:35",
+   "windows": 5,
+   "peak": 3.477,
+   "peak_window": 69,
+   "stands_out": [
+    {
+     "feature": "air_temperature__real_value__exahust_air_inlet spread",
+     "z": 406.6
+    },
+    {
+     "feature": "air_temperature__real_value__exahust_air_inlet level",
+     "z": 349.6
+    },
+    {
+     "feature": "water_temperature__required_value__heater spread",
+     "z": 57.8
+    }
+   ],
+   "start_epoch": 1553848800,
+   "end_epoch": 1553870100,
+   "attribution": {
+    "air_temperature__real_value__exahust_air_inlet": 0.438,
+    "logic__required_value__chiller": 0.106,
+    "logic__required_value__chiller_pump": 0.101,
+    "signal__required_value__chiller_valve": 0.096,
+    "water_temperature__real_value__heater_behind": 0.056,
+    "signal__required_value__heater_valve": 0.04,
+    "logic__required_value__heater": 0.037,
+    "air_temperature__real_value__supply_air_outlet": 0.036,
+    "logic__required_value__heater_pump": 0.035,
+    "signal__required_value__heat_recovery_bypass": 0.029,
+    "water_temperature__real_value__chiller_behind": 0.017,
+    "water_temperature__required_value__heater": 0.014,
+    "logic__real_value__fan_fresh_air": 0.0,
+    "logic__required_value__valve_exahust_air_outlet": 0.0,
+    "logic__required_value__valve_outdoor_air": 0.0,
+    "signal__required_value__fan_exahust_air": 0.0,
+    "signal__required_value__fan_fresh_air": 0.0,
+    "air_temperature__required_value__exahust_air_inlet": 0.0,
+    "logic__real_value__fan_exahust_air": -0.0,
+    "water_temperature__real_value__heater_before": -0.007
+   },
+   "od_channels": [
+    "air_temperature__real_value__exahust_air_inlet",
+    "logic__required_value__chiller",
+    "logic__required_value__chiller_pump"
+   ]
+  },
+  {
+   "rank": 5,
+   "start": "Wed Aug 28 19:30",
+   "end": "Wed Aug 28 21:25",
+   "windows": 1,
+   "peak": 3.358,
+   "peak_window": 937,
+   "stands_out": [
+    {
+     "feature": "air_temperature__real_value__exahust_air_inlet level",
+     "z": 9.5
+    },
+    {
+     "feature": "signal__required_value__fan_fresh_air spread",
+     "z": 4.2
+    },
+    {
+     "feature": "signal__required_value__fan_exahust_air spread",
+     "z": 4.2
+    }
+   ],
+   "start_epoch": 1567020600,
+   "end_epoch": 1567027500,
+   "attribution": {
+    "signal__required_value__fan_exahust_air": 0.381,
+    "signal__required_value__fan_fresh_air": 0.381,
+    "logic__required_value__chiller_pump": 0.127,
+    "logic__required_value__chiller": 0.119,
+    "signal__required_value__chiller_valve": 0.09,
+    "air_temperature__required_value__exahust_air_inlet": 0.0,
+    "logic__real_value__fan_exahust_air": 0.0,
+    "logic__real_value__fan_fresh_air": 0.0,
+    "logic__required_value__valve_exahust_air_outlet": 0.0,
+    "logic__required_value__valve_outdoor_air": 0.0,
+    "signal__required_value__heater_valve": -0.0,
+    "water_temperature__required_value__heater": -0.0,
+    "logic__required_value__heater": -0.0,
+    "logic__required_value__heater_pump": -0.0,
+    "water_temperature__real_value__heater_before": -0.008,
+    "air_temperature__real_value__exahust_air_inlet": -0.009,
+    "air_temperature__real_value__supply_air_outlet": -0.01,
+    "water_temperature__real_value__chiller_behind": -0.016,
+    "water_temperature__real_value__heater_behind": -0.021,
+    "signal__required_value__heat_recovery_bypass": -0.032
+   },
+   "od_channels": [
+    "signal__required_value__fan_exahust_air",
+    "signal__required_value__fan_fresh_air"
+   ]
+  }
+ ]
+}

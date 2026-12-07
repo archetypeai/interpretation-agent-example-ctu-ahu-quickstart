@@ -33,6 +33,7 @@
 | 3 | **Review:** flagged windows become episodes; what stands out in each, from the data | your computer | ~10 s |
 | 4 | **Interpret:** the Interpretation Agent explains each episode's peak window | platform, serving | a few minutes to deploy, then ~1 min |
 | 5 | **Grade:** open the fault labels; compare the detections and the explanations | your computer | ~10 s |
+| 4c | *Optional, Dev:* Stages 2–5 with `--attribution`: `od` says which points made each score, and the Interpretation Agent is sent those | platform and your computer | as Stages 2–5 |
 
 - **Result:** the Label-Free Anomaly Discovery Agent catches **61 of the 79 induced fault runs** with no labels (every run of 12 of the 23
   fault types in these units). On AHU1, the three top episodes are all induced faults, and each explanation
@@ -65,6 +66,8 @@ flowchart LR
   contract: the detection findings come from an upstream agent, and the Interpretation Agent interprets
   them.
 - **The fault labels are read only in Stage 5.**
+- **Where `od` has sensor attribution (Dev),** it says which points made each score, and Stage 4c sends
+  those as the contributing channels instead of Stage 3's measure.
 
 ## The data
 
@@ -156,6 +159,7 @@ Faults are 2–3.5 % of each unit's rows: rare, as a label-free detector assumes
 
 ```sh
 python run/discover.py
+python run/discover.py --attribution     # Dev: od with per-point scores, run apart (Stage 4c)
 ```
 
 In the project `Interpretation Agent CTU AHU quickstart` (reused if it exists): a copy of `od` with this
@@ -179,6 +183,7 @@ invalid, anomaly_score`).
 
 ```sh
 python run/review.py
+python run/review.py --attribution       # on discover.py --attribution's output: and the points od names (Stage 4c)
 ```
 
 This example's own code, run locally. Flagged windows that overlap or touch merge into an **episode**, ranked
@@ -202,6 +207,7 @@ Times are UTC. **Writes:** `eval_out/review/review.{md,json}`.
 ```sh
 python run/interpret.py                  # the top 5 episodes of each unit: 20 requests
 python run/interpret.py --dry-run        # write the requests only
+python run/interpret.py --attribution    # Dev: od's points as contributing_channels (Stage 4c)
 ```
 
 **Which detections are sent: a subset of what the Label-Free Anomaly Discovery Agent flagged.**
@@ -336,10 +342,169 @@ read the answers too.
 
 **Writes:** `eval_out/context/context.{md,json}` and `requests/`.
 
+### Stage 4c (optional): the Label-Free Anomaly Discovery Agent's sensor attribution as the contributing channels
+
+```sh
+python run/discover.py --attribution      # Stage 2 with od's per-point scores (Dev)
+python run/review.py --attribution        # Stage 3, with the points od says drove each peak window
+python run/interpret.py --attribution     # Stage 4, sending those points as contributing_channels
+python run/grade.py --attribution         # Stage 5, for this run
+```
+
+Stage 3 measures what stands out from the data, because `od` returns a score per window and doesn't say
+which points made it. Where `od` has the `attribution` value (Dev since 2026-12-03; not production when
+this was written), it does say. This stage runs the whole pipeline that way: **`od` with sensor
+attribution, then the Interpretation Agent on the points `od` names.** Each stage writes its own state
+and output (`out/*_attr_state.json`, `eval_out/*_attr/`), so Stages 2–5 stay as they are.
+
+**Point `.env` at Dev first.** In this repo `.env` wins over the shell, so `unset ATAI_API_KEY` changes
+nothing. Switch it back when you're done: a state file is pinned to the deployment it was made on, and
+a run on the other one stops with `… is for https://platform.dev.u1.archetypeai.app`.
+
+```mermaid
+flowchart LR
+    A["discover.py --attribution<br/><b>od</b>, attribution: true<br/>sensor_score_&lt;point&gt; per window"] --> B["review.py --attribution<br/>episodes; od's points<br/>for each peak window"]
+    B --> C["interpret.py --attribution<br/><b>Interpretation Agent</b><br/>contributing_channels = od's points"]
+    C --> G["grade.py --attribution"]
+```
+
+#### 1. What `od` returns with `attribution: true`
+
+The same output as Stage 2, plus a `sensor_score_<point>` column for each of the 20 points (25 columns).
+They split the window's score above 1 by point, so **they add up to `anomaly_score − 1`**: 1 is LOF's
+"as dense as its neighbours", and only the excess is split. A point scores high when it sets the window
+apart from its nearest windows more than it sets them apart from theirs; a negative score means the point
+makes the window look *more* ordinary. A point's Omega embedding and its 7 statistics count together.
+
+On our run (Dev, 2026-12-07): every label and score is Stage 2's, every valid window's scores add up to
+`anomaly_score − 1` within 2×10⁻⁷, and invalid windows have none. On flagged windows the top point takes a
+median 41% of the score above 1; 30% of all values are negative.
+
+A split `od` can't make doesn't fail the session: `od` posts a warning event (`sensor attribution skipped:
+…`) and leaves the columns empty. `discover.py --attribution` checks the events, that every valid window
+has its scores, and that they add up; on a failure it deletes that unit's output and a rerun starts a new
+session for it.
+
+#### 2. How the points are picked
+
+For each episode, `review.py --attribution` takes its peak window's 20 sensor scores, divides each by
+`anomaly_score − 1` to get its **share**, and keeps the points with the largest positive shares **until
+they cover 60% of the score above 1, at most 3** (`od_channels()` in `run/review.py`). AHU18 #3 (labelled
+"dampers closed during heating"), peak window 2019-03-01 08:00 UTC, score 3.2548 (2.2548 above 1):
+
+| point | sensor score | share | positive shares so far |
+|---|---|---|---|
+| `logic__real_value__fan_exahust_air` | +0.9009 | **40.0%** | 40.0% |
+| `logic__real_value__fan_fresh_air` | +0.8133 | **36.1%** | **76.0%**: past 60%, stop |
+| `logic__required_value__heater` | +0.2536 | 11.2% | |
+| `water_temperature__required_value__heater` | +0.1348 | 6.0% | |
+| `signal__required_value__heat_recovery_bypass` | +0.1254 | 5.6% | |
+| 4 more | | 0.4–2.8% each | |
+| `valve_exahust_air_outlet`, `valve_outdoor_air` | 0 | 0% | |
+| 9 more | | −1.5% to −0.0% each | |
+
+The shares add up to 100% (the positive ones to 104%; the negatives take back the rest). The fans
+stopping, which no nearby window does, take three quarters of the score; the heating points, the
+controller reacting, come next; the damper commands, which still say "open" as in the neighbouring
+windows, take nothing. Across the 20 episodes this gives 2 points for 12, 1 for 5 (a point over 60% on
+its own: AHU18 #5's fresh-air fan at 63%) and 3 for 3 (AHU24 #1, split 26 / 26 / 25%).
+
+**60% and 3 are this example's choice,** not `od`'s or the platform's: the Interpretation Agent skill
+advises the 2–3 channels a detection rests on. At 80%, AHU18 #3 would also send
+`logic__required_value__heater` (87%). Other rules (the top 2; every point over 10%) are untested.
+
+#### 3. What the Interpretation Agent is sent
+
+The same request as Stage 4 except for two fields, so the two runs differ only in which points are named:
+
+| part of the request | Stage 4 | Stage 4c |
+|---|---|---|
+| `detection.window` | the peak window, all 20 points | same |
+| `context.references.normal` | an ordinary window of the same unit, all 20 points | same |
+| `context.sensor_metadata` | all 20 points | same |
+| `detection.contributing_channels` | the points of Stage 3's 3 features with the largest robust z | **`od`'s points** |
+| the `anomaly` definition | those 3 features, as values in the points' units | for each of `od`'s points, its level or its spread (whichever is further from usual), as values in its units |
+
+**`contributing_channels` is not every channel.** The window, the reference and the metadata carry all 20;
+`contributing_channels` tells the agent which few the detection rests on. Its tools can still measure any
+of the 20 (the AHU1 #2 answer checks the heating valve and the coil water, neither sent as contributing),
+but with all 20 described and none marked, the agent explained a stopped exhaust fan as warm air and
+fouled coils (Stage 4b).
+
+For AHU18 #3:
+
+```json
+"contributing_channels": ["logic__real_value__fan_exahust_air", "logic__real_value__fan_fresh_air"],
+"anomaly": {"label": "anomaly", "definition": "A 2-hour stretch the anomaly detector found unlike most of this unit's operation over six months. Against the unit's usual 2 hours: logic__real_value__fan_exahust_air averages 0.12 0/1 here against a usual 1.00 (much lower); logic__real_value__fan_fresh_air averages 0.08 0/1 here against a usual 1.00 (much lower)."}
+```
+
+where Stage 3's robust z picks the heating valve, the heating water set point and the heat-recovery bypass
+(`heater_valve swings with a standard deviation of 4.89 % here against a usual 0.00 (far more); …`).
+
+#### 4. Why the two picks differ: robust z against `od`'s split
+
+Stage 3's robust z describes each feature on its own: `(this window's value − the unit's usual value) /
+interquartile range`, over the unit's valid windows (the standard deviation across windows when the
+interquartile range is 0). A point that almost never moves has a tiny interquartile range, so any movement
+gets an enormous z: AHU18's heating valve command has a spread of exactly 0 in 74% of its windows and an
+interquartile range of 0.0025, so a swing with a standard deviation of 4.89% is **z +1961**, and it comes
+first. That swing is the controller reacting to the closed dampers, not the fault. Robust z can't tell a
+fault from the controller's response to it, compares the window with the median window rather than its
+nearest ones, and has nothing to do with why `od` flagged the window.
+
+`od`'s split says how much each point set the window apart from its nearest windows, in the space `od`
+used. A valve that swings in many similar windows adds little; fans that stop, which nothing nearby does,
+add most. On AHU18 four of the five episodes lead with the heating valve's spread by robust z (z +1961 to
++8712); `od` names the fans or the zone set point.
+
+#### 5. With and without: the answers compared
+
+```sh
+python run/interpret.py                  # without: Stage 4 (already in eval_out/interpret/)
+python run/interpret.py --attribution    # with: Stage 4c
+python run/grade.py --attribution        # grades both, on the fault episodes
+python run/compare.py                    # both answers per episode: eval_out/interpret_attr/side_by_side.md
+python run/compare.py --faults-only      # only the 8 episodes with a labelled fault
+```
+
+**Without** is Stage 4 as it is. **With** is `interpret.py --attribution`. Attribution leaves `od`'s scores
+alone (every label and score equals Stage 2's), so both runs send the same 20 episodes, peak windows,
+references and metadata; only `contributing_channels` and the `anomaly` definition differ, in 18 of the 20
+episodes. Stage 4's answers come from production (2026-12-01); the same requests sent on Dev
+(2026-12-07) gave the same answer word for word for 19 of the 20, and the 20th (AHU1 #5) the same
+reading in other words. `compare.py` writes both answers for every episode, with the points each run sent
+and the episode's labelled fault, to `eval_out/interpret_attr/side_by_side.md`.
+
+On the 8 episodes with a labelled fault:
+
+| episode | labelled fault | with: `od`'s points | without: robust-z points | which answer is better |
+|---|---|---|---|---|
+| AHU18 #3 | dampers closed, heating | both fans | heating valve, heating set point, bypass | **With**: "the exhaust fan … and the fresh-air fan … running at significantly lower rates … verify the physical status and control signals of the exhaust and fresh-air fans". The robust-z answer is all heating-control volatility and never mentions the fans |
+| AHU1 #3 | dampers closed, heating | both fans | heating set point, both fans | **With**: the fans not running, and to check why they don't engage. The robust-z answer leads with the heating set point and recommends checking its stability |
+| AHU18 #5 | a fan pressure tube disconnected | fresh-air fan | heating valve, heating set point, fresh-air fan | **With**: the fresh-air fan isn't running; check the fan. The robust-z answer recommends inspecting the heating valve actuators |
+| AHU18 #4, AHU23 #3 | quick regime cycling | zone set point | set point, heating valve (+ supply air) | both find the swinging set point; the robust-z answer adds the heating valve and the supply-air effect |
+| AHU1 #1 | dampers closed, cooling | both fans | both fans | the same points; much the same answer |
+| AHU1 #2 | zone sensor reading 150 °C | supply-air temperature | supply-air temperature, cooling valve | neither says sensor fault: one blames heating, the other cooling |
+| AHU24 #1 | heating pump on during ventilation | fan commands, set point | fan commands | both miss it, through the fans |
+
+**3 better, 2 slightly less complete, 3 the same or both wrong.** The agent leads with the first
+contributing point; robust z often puts the controller's reaction (heating set points swinging) ahead of
+the fault, and the answer then sends the operator to the wrong part. `od`'s points are fewer and closer to
+the fault, and its answers shorter. Eight labelled episodes on one dataset: an illustration, not a
+statistic.
+
+`grade.py --attribution`'s word check scores both alike (7 of 8 explanations name the part; none calls a
+fault normal; the points sent name it in 7 of 8 with and 6 of 8 without) and misses this: it counts any mention of the part's words, and the robust-z answer to AHU18 #3
+passes on "heat-recovery bypass **damper**". Read the answers.
+
+**Writes:** `eval_out/discover_attr/`, `review_attr/`, `interpret_attr/` (with `side_by_side.md`),
+`grade_attr/`; `out/discover_attr_state.json`, `out/interpret_attr_state.json`.
+
 ### Stage 5: Grade
 
 ```sh
 python run/grade.py
+python run/grade.py --attribution        # the Stage 4c run (Dev)
 ```
 
 The only stage that reads the fault labels. Per unit: the Label-Free Anomaly Discovery Agent's AUROC for "the window is a fault", how many of
@@ -372,8 +537,13 @@ python run/cleanup.py --yes     # delete it
 ```
 
 Stage 4's objects first (sessions, the serving deployment, its package, the copy of `interpretation-agent`),
-then Stage 2's (sessions, the batch deployment, its package, the copy of `od`), then the project if nothing
-else is left in it. Uploaded files stay.
+then Stage 2's (sessions, the batch deployment, its package, the copy of `od`), then Stage 4c's, then the
+project if nothing else is left in it. Uploaded files stay. Stage 4c's alone, with `.env` on Dev:
+
+```sh
+python run/cleanup.py --state out/interpret_attr_state.json --yes
+python run/cleanup.py --state out/discover_attr_state.json --yes
+```
 
 ## Results
 
@@ -419,11 +589,12 @@ Our run on production on 2026-12-01:
 | `common.py` | paths, units, windows, the 20 points and their descriptions |
 | `od_api.py` | the Lifecycle 2.0 calls, on the official python client ([`archetypeai`](https://github.com/archetypeai/python-client)) |
 | `prep/download.py`, `prep/prepare.py` | Stages 0 and 1 |
-| `run/discover.py` | Stage 2: the Label-Free Anomaly Discovery Agent on the platform, batch |
-| `run/review.py` | Stage 3: episodes and what stands out, local |
-| `run/interpret.py` | Stage 4: the Interpretation Agent, serving |
+| `run/discover.py` | Stage 2: the Label-Free Anomaly Discovery Agent on the platform, batch (`--attribution`: Stage 4c's) |
+| `run/review.py` | Stage 3: episodes and what stands out, local (`--attribution`: and `od`'s points) |
+| `run/interpret.py` | Stage 4: the Interpretation Agent, serving (`--attribution`: Stage 4c's) |
+| `run/compare.py` | Stage 4c: the answers with and without `od`'s attribution, side by side, local |
 | `run/context.py` | Stage 4b (optional): one window, five requests, more context each time |
-| `run/grade.py` | Stage 5: against the fault labels, local |
+| `run/grade.py` | Stage 5: against the fault labels, local (`--attribution`: Stage 4c's) |
 | `run/cleanup.py` | deletes what Stages 2 and 4 made on the platform |
 | `data/prepared/` | the four input files and their label sidecars (Stage 1) |
 | `eval_out/` | every stage's output from our run |
@@ -431,7 +602,8 @@ Our run on production on 2026-12-01:
 ## Licence
 
 - **The code and documentation:** Apache License 2.0 ([LICENSE](LICENSE)).
-- **The data files in `data/prepared/`** and the request files in `eval_out/interpret/requests/` and
+- **The data files in `data/prepared/`** and the request files in `eval_out/interpret/requests/`,
+  `eval_out/interpret_attr/requests/` and
   `eval_out/context/requests/`: derived from
   the CTU dataset and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), like the
   original; **not** Apache-2.0. Their attribution is below and in

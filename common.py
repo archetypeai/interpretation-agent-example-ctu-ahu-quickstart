@@ -80,8 +80,13 @@ def labels_file(unit: str) -> Path:
     return PREPARED / f"ctu_{unit}_labels.csv"
 
 
-def output_file(unit: str) -> Path:
-    return EVAL_OUT / "discover" / f"od-ctu_{unit}.csv"
+def stage_dir(stage: str, attribution: bool = False) -> Path:
+    """A stage's output folder; the run with od's sensor attribution (Dev) writes beside it, in <stage>_attr."""
+    return EVAL_OUT / (f"{stage}_attr" if attribution else stage)
+
+
+def output_file(unit: str, attribution: bool = False) -> Path:
+    return stage_dir("discover", attribution) / f"od-ctu_{unit}.csv"
 
 
 def read_json(path: Path) -> dict:

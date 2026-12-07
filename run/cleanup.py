@@ -5,7 +5,8 @@
     python run/cleanup.py --yes     # delete it
     python run/cleanup.py --state other_state.json --yes
 
-From the ids in out/interpret_state.json (Stage 4), then out/discover_state.json (Stage 2), in
+From the ids in out/interpret_state.json (Stage 4), then out/discover_state.json (Stage 2), then the
+--attribution run's (out/interpret_attr_state.json, out/discover_attr_state.json), in
 the order each one frees the next: sessions
 (cancelled first if still going; found from the deployment too, so ones this script
 never recorded go as well), the deployment (stopped first), the package, the copy of od,
@@ -40,7 +41,8 @@ def main() -> int:
     ap.add_argument("--state", type=Path, help="one state file; default: Stage 4's, then Stage 2's")
     ap.add_argument("--yes", action="store_true", help="delete; without it, only list")
     args = ap.parse_args()
-    states = [args.state] if args.state else [p for p in (OUT / "interpret_state.json", OUT / "discover_state.json")
+    states = [args.state] if args.state else [p for p in (OUT / "interpret_state.json", OUT / "discover_state.json",
+                                                          OUT / "interpret_attr_state.json", OUT / "discover_attr_state.json")
                                                if p.exists()]
     if not states:
         raise SystemExit("nothing to clean up: no state file in out/")
