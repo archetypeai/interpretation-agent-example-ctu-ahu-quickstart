@@ -128,7 +128,7 @@ def main() -> int:
     finally:
         od_api.end_session(session)
         if not args.keep:
-            od_api.request("POST", f"/agents/deployments/{st['deployment']}/stop", {}, idempotent=True)
+            od_api.agents().deployments.stop(st["deployment"])
             print(f"stopped deployment {st['deployment']} (--keep leaves it up)")
     write_json(out / "context.json", {"unit": args.unit, "episode": args.episode, "peak_window": item["peak_window"],
                                       "episode_span": item["episode_span"], "reference_window": item["reference_window"],
