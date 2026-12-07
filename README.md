@@ -33,7 +33,7 @@
 | 3 | **Review:** flagged windows become episodes; what stands out in each, from the data | your computer | ~10 s |
 | 4 | **Interpret:** the Interpretation Agent explains each episode's peak window | platform, serving | a few minutes to deploy, then ~1 min |
 | 5 | **Grade:** open the fault labels; compare the detections and the explanations | your computer | ~10 s |
-| 4c | *Optional, Dev:* Stages 2–5 with `--attribution`: `od` says which points made each score, and the Interpretation Agent is sent those | platform and your computer | as Stages 2–5 |
+| 4c | *Optional, Dev:* Stages 2–5 with `--sensor-attribution`: `od` says which points made each score, and the Interpretation Agent is sent those | platform and your computer | as Stages 2–5 |
 
 - **Result:** the Label-Free Anomaly Discovery Agent catches **61 of the 79 induced fault runs** with no labels (every run of 12 of the 23
   fault types in these units). On AHU1, the three top episodes are all induced faults, and each explanation
@@ -159,7 +159,7 @@ Faults are 2–3.5 % of each unit's rows: rare, as a label-free detector assumes
 
 ```sh
 python run/discover.py
-python run/discover.py --attribution     # Dev: od with per-point scores, run apart (Stage 4c)
+python run/discover.py --sensor-attribution  # Dev: od with per-point scores, run apart (Stage 4c)
 ```
 
 In the project `Interpretation Agent CTU AHU quickstart` (reused if it exists): a copy of `od` with this
@@ -183,7 +183,7 @@ invalid, anomaly_score`).
 
 ```sh
 python run/review.py
-python run/review.py --attribution       # on discover.py --attribution's output: and the points od names (Stage 4c)
+python run/review.py --sensor-attribution  # on discover.py --sensor-attribution's output: and the points od names (Stage 4c)
 ```
 
 This example's own code, run locally. Flagged windows that overlap or touch merge into an **episode**, ranked
@@ -207,7 +207,7 @@ Times are UTC. **Writes:** `eval_out/review/review.{md,json}`.
 ```sh
 python run/interpret.py                  # the top 5 episodes of each unit: 20 requests
 python run/interpret.py --dry-run        # write the requests only
-python run/interpret.py --attribution    # Dev: od's points as contributing_channels (Stage 4c)
+python run/interpret.py --sensor-attribution  # Dev: od's points as contributing_channels (Stage 4c)
 ```
 
 **Which detections are sent: a subset of what the Label-Free Anomaly Discovery Agent flagged.**
@@ -345,10 +345,10 @@ read the answers too.
 ### Stage 4c (optional): the Label-Free Anomaly Discovery Agent's sensor attribution as the contributing channels
 
 ```sh
-python run/discover.py --attribution      # Stage 2 with od's per-point scores (Dev)
-python run/review.py --attribution        # Stage 3, with the points od says drove each peak window
-python run/interpret.py --attribution     # Stage 4, sending those points as contributing_channels
-python run/grade.py --attribution         # Stage 5, for this run
+python run/discover.py --sensor-attribution  # Stage 2 with od's per-point scores (Dev)
+python run/review.py --sensor-attribution  # Stage 3, with the points od says drove each peak window
+python run/interpret.py --sensor-attribution  # Stage 4, sending those points as contributing_channels
+python run/grade.py --sensor-attribution  # Stage 5, for this run
 ```
 
 Stage 3 measures what stands out from the data, because `od` returns a score per window and doesn't say
@@ -363,9 +363,9 @@ a run on the other one stops with `… is for https://platform.dev.u1.archetypea
 
 ```mermaid
 flowchart LR
-    A["discover.py --attribution<br/><b>od</b>, attribution: true<br/>sensor_score_&lt;point&gt; per window"] --> B["review.py --attribution<br/>episodes; od's points<br/>for each peak window"]
-    B --> C["interpret.py --attribution<br/><b>Interpretation Agent</b><br/>contributing_channels = od's points"]
-    C --> G["grade.py --attribution"]
+    A["discover.py --sensor-attribution<br/><b>od</b>, attribution: true<br/>sensor_score_&lt;point&gt; per window"] --> B["review.py --sensor-attribution<br/>episodes; od's points<br/>for each peak window"]
+    B --> C["interpret.py --sensor-attribution<br/><b>Interpretation Agent</b><br/>contributing_channels = od's points"]
+    C --> G["grade.py --sensor-attribution"]
 ```
 
 #### 1. What `od` returns with `attribution: true`
@@ -381,13 +381,13 @@ On our run (Dev, 2026-12-07): every label and score is Stage 2's, every valid wi
 median 41% of the score above 1; 30% of all values are negative.
 
 A split `od` can't make doesn't fail the session: `od` posts a warning event (`sensor attribution skipped:
-…`) and leaves the columns empty. `discover.py --attribution` checks the events, that every valid window
+…`) and leaves the columns empty. `discover.py --sensor-attribution` checks the events, that every valid window
 has its scores, and that they add up; on a failure it deletes that unit's output and a rerun starts a new
 session for it.
 
 #### 2. How the points are picked
 
-For each episode, `review.py --attribution` takes its peak window's 20 sensor scores, divides each by
+For each episode, `review.py --sensor-attribution` takes its peak window's 20 sensor scores, divides each by
 `anomaly_score − 1` to get its **share**, and keeps the points with the largest positive shares **until
 they cover 60% of the score above 1, at most 3** (`od_channels()` in `run/review.py`). AHU18 #3 (labelled
 "dampers closed during heating"), peak window 2019-03-01 08:00 UTC, score 3.2548 (2.2548 above 1):
@@ -461,13 +461,13 @@ add most. On AHU18 four of the five episodes lead with the heating valve's sprea
 
 ```sh
 python run/interpret.py                  # without: Stage 4 (already in eval_out/interpret/)
-python run/interpret.py --attribution    # with: Stage 4c
-python run/grade.py --attribution        # grades both, on the fault episodes
+python run/interpret.py --sensor-attribution  # with: Stage 4c
+python run/grade.py --sensor-attribution  # grades both, on the fault episodes
 python run/compare.py                    # both answers per episode: eval_out/interpret_attr/side_by_side.md
 python run/compare.py --faults-only      # only the 8 episodes with a labelled fault
 ```
 
-**Without** is Stage 4 as it is. **With** is `interpret.py --attribution`. Attribution leaves `od`'s scores
+**Without** is Stage 4 as it is. **With** is `interpret.py --sensor-attribution`. Attribution leaves `od`'s scores
 alone (every label and score equals Stage 2's), so both runs send the same 20 episodes, peak windows,
 references and metadata; only `contributing_channels` and the `anomaly` definition differ, in 18 of the 20
 episodes. Stage 4's answers come from production (2026-12-01); the same requests sent on Dev
@@ -493,7 +493,7 @@ the fault, and the answer then sends the operator to the wrong part. `od`'s poin
 the fault, and its answers shorter. Eight labelled episodes on one dataset: an illustration, not a
 statistic.
 
-`grade.py --attribution`'s word check scores both alike (7 of 8 explanations name the part; none calls a
+`grade.py --sensor-attribution`'s word check scores both alike (7 of 8 explanations name the part; none calls a
 fault normal; the points sent name it in 7 of 8 with and 6 of 8 without) and misses this: it counts any mention of the part's words, and the robust-z answer to AHU18 #3
 passes on "heat-recovery bypass **damper**". Read the answers.
 
@@ -504,7 +504,7 @@ passes on "heat-recovery bypass **damper**". Read the answers.
 
 ```sh
 python run/grade.py
-python run/grade.py --attribution        # the Stage 4c run (Dev)
+python run/grade.py --sensor-attribution  # the Stage 4c run (Dev)
 ```
 
 The only stage that reads the fault labels. Per unit: the Label-Free Anomaly Discovery Agent's AUROC for "the window is a fault", how many of
@@ -589,12 +589,12 @@ Our run on production on 2026-12-01:
 | `common.py` | paths, units, windows, the 20 points and their descriptions |
 | `od_api.py` | the Lifecycle 2.0 calls, on the official python client ([`archetypeai`](https://github.com/archetypeai/python-client)) |
 | `prep/download.py`, `prep/prepare.py` | Stages 0 and 1 |
-| `run/discover.py` | Stage 2: the Label-Free Anomaly Discovery Agent on the platform, batch (`--attribution`: Stage 4c's) |
-| `run/review.py` | Stage 3: episodes and what stands out, local (`--attribution`: and `od`'s points) |
-| `run/interpret.py` | Stage 4: the Interpretation Agent, serving (`--attribution`: Stage 4c's) |
+| `run/discover.py` | Stage 2: the Label-Free Anomaly Discovery Agent on the platform, batch (`--sensor-attribution`: Stage 4c's) |
+| `run/review.py` | Stage 3: episodes and what stands out, local (`--sensor-attribution`: and `od`'s points) |
+| `run/interpret.py` | Stage 4: the Interpretation Agent, serving (`--sensor-attribution`: Stage 4c's) |
 | `run/compare.py` | Stage 4c: the answers with and without `od`'s attribution, side by side, local |
 | `run/context.py` | Stage 4b (optional): one window, five requests, more context each time |
-| `run/grade.py` | Stage 5: against the fault labels, local (`--attribution`: Stage 4c's) |
+| `run/grade.py` | Stage 5: against the fault labels, local (`--sensor-attribution`: Stage 4c's) |
 | `run/cleanup.py` | deletes what Stages 2 and 4 made on the platform |
 | `data/prepared/` | the four input files and their label sidecars (Stage 1) |
 | `eval_out/` | every stage's output from our run |

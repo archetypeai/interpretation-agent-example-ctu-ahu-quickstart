@@ -4,7 +4,7 @@
     python run/interpret.py                 # the top 5 episodes of each unit: 20 requests
     python run/interpret.py --top 3 --keep  # fewer; leave the serving deployment up
     python run/interpret.py --dry-run       # write the requests only
-    python run/interpret.py --attribution   # Dev: od's points as contributing_channels (Stages 2-3 with --attribution)
+    python run/interpret.py --sensor-attribution  # Dev: od's points as contributing_channels (Stages 2-3 with --sensor-attribution)
 
 Which detections are sent: a subset of what od flagged. Stage 3 merges od's flagged windows into episodes
 ranked by their highest score; this stage sends the top --top episodes per unit (default 5, a review budget,
@@ -23,7 +23,7 @@ No label is read: the agent gets what Stages 2 and 3 found, and the input data. 
 The agent runs as a serving deployment in the same project as od. Writes eval_out/interpret/interpret.{md,json}
 and requests/, and out/interpret_state.json (deleted by run/cleanup.py).
 
---attribution reads Stages 2 and 3's --attribution output, and step 3 takes od's points instead: the
+--sensor-attribution reads Stages 2 and 3's --sensor-attribution output, and step 3 takes od's points instead: the
 points od itself says made the peak window's score (Stage 3), and the `anomaly` definition says what
 stands out in each of them (its level or its spread, whichever is further from usual), in its units.
 Everything else in the request is as without it, so the two runs differ only in those two fields
@@ -119,7 +119,7 @@ def requests_for(unit: str, episodes: list[dict], attribution: bool = False) -> 
         window, reference = rows_of(data, a, b), rows_of(data, o.start_timestamp[ref_i], o.finish_timestamp[ref_i])
         if attribution:
             if "od_channels" not in ep:
-                raise SystemExit("no od channels in the review: run run/review.py --attribution")
+                raise SystemExit("no od channels in the review: run run/review.py --sensor-attribution")
             features = od_standing_out(z.loc[peak], ep["od_channels"])
             top = [(f, float(z.loc[peak, f]), float(feats.loc[peak, f]), float(typical[f])) for f in features]
         else:
@@ -189,19 +189,19 @@ def main() -> int:
     ap.add_argument("--top", type=int, default=5, help="episodes per unit (at most Stage 3's --top)")
     ap.add_argument("--keep", action="store_true", help="leave the serving deployment running")
     ap.add_argument("--dry-run", action="store_true", help="write the requests, call nothing")
-    ap.add_argument("--attribution", action="store_true",
-                    help="Dev: od's points as contributing_channels (Stages 2-3 with --attribution)")
+    ap.add_argument("--sensor-attribution", action="store_true",
+                    help="Dev: od's points as contributing_channels (Stages 2-3 with --sensor-attribution)")
     args = ap.parse_args()
-    review = read_json(stage_dir("review", args.attribution) / "review.json")
-    items = [it for unit in UNITS for it in requests_for(unit, review[unit][:args.top], args.attribution)]
-    out = stage_dir("interpret", args.attribution)
+    review = read_json(stage_dir("review", args.sensor_attribution) / "review.json")
+    items = [it for unit in UNITS for it in requests_for(unit, review[unit][:args.top], args.sensor_attribution)]
+    out = stage_dir("interpret", args.sensor_attribution)
     (out / "requests").mkdir(parents=True, exist_ok=True)
     for it in items:
         (out / "requests" / f"{it['request']['request']['id']}.json").write_text(json.dumps(it["request"]))
     print(f"{len(items)} episodes to interpret; requests in {rel(out / 'requests')}")
     if args.dry_run:
         return 0
-    state, key = (ATTR_STATE, f"{BLUEPRINT_KEY}-attr") if args.attribution else (STATE, BLUEPRINT_KEY)
+    state, key = (ATTR_STATE, f"{BLUEPRINT_KEY}-attr") if args.sensor_attribution else (STATE, BLUEPRINT_KEY)
     st = read_json(state) if state.exists() else {}
     session = setup(st, state, key)
     width = min(shutil.get_terminal_size((100, 20)).columns, 100)
@@ -223,7 +223,7 @@ def main() -> int:
             print(f"stopped deployment {st['deployment']} (--keep leaves it up)")
     report = [{k: v for k, v in it.items() if k != "request"} for it in items]
     write_json(out / "interpret.json", {"run": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-                                        "endpoint": st["endpoint"], "attribution": args.attribution, "episodes": report})
+                                        "endpoint": st["endpoint"], "attribution": args.sensor_attribution, "episodes": report})
     md = ["# Interpret: the Interpretation Agent on the episodes Stage 3 found", "",
           "Each row is one episode's highest-scoring 2-hour window. The agent got the window, an ordinary window of the "
           "same unit near the same time as `normal`, and what stands out. No label was read.", "",

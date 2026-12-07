@@ -6,7 +6,7 @@
     python run/cleanup.py --state other_state.json --yes
 
 From the ids in out/interpret_state.json (Stage 4), then out/discover_state.json (Stage 2), then the
---attribution run's (out/interpret_attr_state.json, out/discover_attr_state.json), in
+--sensor-attribution run's (out/interpret_attr_state.json, out/discover_attr_state.json), in
 the order each one frees the next: sessions
 (cancelled first if still going; found from the deployment too, so ones this script
 never recorded go as well), the deployment (stopped first), the package, the copy of od,

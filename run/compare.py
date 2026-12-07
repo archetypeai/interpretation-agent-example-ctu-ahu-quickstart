@@ -5,10 +5,10 @@
     python run/compare.py --faults-only      # only the episodes with a labelled fault (reads the labels)
 
 Without: Stage 4's answers (eval_out/interpret/, `interpret.py`). With: Stage 4c's (eval_out/interpret_attr/,
-`interpret.py --attribution`). Attribution leaves od's scores alone, so both runs send the same episodes,
+`interpret.py --sensor-attribution`). Attribution leaves od's scores alone, so both runs send the same episodes,
 windows, references and metadata; only `contributing_channels` and the `anomaly` definition differ. Per
 episode: the points each run sent and both answers, tagged with its labelled fault once `grade.py` (or
-`grade.py --attribution`) has run. Writes eval_out/interpret_attr/side_by_side.md.
+`grade.py --sensor-attribution`) has run. Writes eval_out/interpret_attr/side_by_side.md.
 """
 from __future__ import annotations
 

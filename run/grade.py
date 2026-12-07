@@ -5,7 +5,7 @@ Not part of either agent: this example's own evaluation, run locally. The only s
 labels (data/prepared/ctu_<unit>_labels.csv); the agents never saw them.
 
     python run/grade.py
-    python run/grade.py --attribution    # the Stage 4c run: with od's attribution against without (Stage 4)
+    python run/grade.py --sensor-attribution  # the Stage 4c run: with od's attribution against without (Stage 4)
 
 Per unit:
 - od's ranking: the AUROC of its score for "the window is a fault" (at least half its rows labelled)
@@ -16,7 +16,7 @@ Per unit:
   points it mentions), and does it call the window normal? Word checks; read the answers too.
 Writes eval_out/grade/grade.json.
 
---attribution grades the run made with --attribution at every stage, from eval_out/*_attr/. Each fault
+--sensor-attribution grades the run made with --sensor-attribution at every stage, from eval_out/*_attr/. Each fault
 episode's explanation with od's attribution (eval_out/interpret_attr/) is graded beside Stage 4's, without
 it (eval_out/interpret/; the same windows, since attribution leaves od's scores alone), each also on
 whether the contributing_channels sent name the part, with a total for each. Writes
@@ -86,17 +86,17 @@ def names(texts: list[str], words: list[str]) -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--attribution", action="store_true", help="grade the --attribution run (Dev), both Stage 4 runs")
+    ap.add_argument("--sensor-attribution", action="store_true", help="grade the --sensor-attribution run (Dev), both Stage 4 runs")
     args = ap.parse_args()
-    review = read_json(stage_dir("review", args.attribution) / "review.json")
-    runs_of = {"with": EVAL_OUT / "interpret_attr", "without": EVAL_OUT / "interpret"} if args.attribution else \
+    review = read_json(stage_dir("review", args.sensor_attribution) / "review.json")
+    runs_of = {"with": EVAL_OUT / "interpret_attr", "without": EVAL_OUT / "interpret"} if args.sensor_attribution else \
         {"": EVAL_OUT / "interpret"}
     answers = {k: {(e["unit"], e["episode"]): e for e in read_json(p / "interpret.json")["episodes"]}
                for k, p in runs_of.items() if (p / "interpret.json").exists()}
     totals = {k: defaultdict(int) for k in answers}
     result, by_fault = {"units": {}}, defaultdict(lambda: [0, 0])
     for unit in UNITS:
-        o = pd.read_csv(output_file(unit, args.attribution))
+        o = pd.read_csv(output_file(unit, args.sensor_attribution))
         lab = pd.read_csv(labels_file(unit), keep_default_na=False)
         valid = o[~o.invalid.astype(str).str.lower().eq("true")].copy()
         share_name = [fault_in(lab, a, b) for a, b in zip(valid.start_timestamp, valid.finish_timestamp)]
@@ -135,7 +135,7 @@ def main() -> int:
                     continue
                 g = {"names_the_part": names([a["answer"]], words) if name else None,
                      "calls_it_normal": calls_normal(a["answer"])}
-                if args.attribution:
+                if args.sensor_attribution:
                     g = {"contributing_channels": a["contributing_channels"],
                          "channels_name_the_part": names(a["contributing_channels"], words) if name else None} | g
                 if run:
@@ -144,7 +144,7 @@ def main() -> int:
                     ep |= g
                 yn = lambda v: "n/a" if v is None else "yes" if v else "no"
                 lines.append((f"{run}: " if run else "") + (f"channels name the part: {yn(g['channels_name_the_part'])}; "
-                                                            if args.attribution else "")
+                                                            if args.sensor_attribution else "")
                              + f"explanation names the part: {yn(g['names_the_part'])}; "
                                f"calls it normal: {yn(g['calls_it_normal'])}")
                 if name:
@@ -155,7 +155,7 @@ def main() -> int:
                     t["calls it normal"] += g["calls_it_normal"]
             ur["episodes"].append(ep)
             tag = f"{name} ({share:.0%} of the window)" if name else "no labelled fault"
-            if len(lines) == 1 and not args.attribution:
+            if len(lines) == 1 and not args.sensor_attribution:
                 print(f"  {e['rank']}. {e['start']}  {tag}; {lines[0]}")
             else:
                 print(f"  {e['rank']}. {e['start']}  {tag}" + "".join(f"\n       {x}" for x in lines))
@@ -166,14 +166,14 @@ def main() -> int:
     print(f"=== fault runs caught by the Label-Free Anomaly Discovery Agent, all units: {total[0]}/{total[1]}")
     for k, (a, b) in sorted(by_fault.items(), key=lambda kv: (-kv[1][0] / kv[1][1], kv[0])):
         print(f"  {a}/{b}  {k}")
-    if args.attribution:
+    if args.sensor_attribution:
         result["stage4"] = {k: dict(v) for k, v in totals.items()}
         print("\n=== the Interpretation Agent on the fault episodes, with and without od's attribution")
         for k, t in totals.items():
             n = t["fault episodes"]
             print(f"  {k + ' attribution':<20} channels name the part {t['channels name the part']}/{n}; "
                   f"explanation names the part {t['explanation names the part']}/{n}; calls it normal {t['calls it normal']}/{n}")
-    out = stage_dir("grade", args.attribution) / "grade.json"
+    out = stage_dir("grade", args.sensor_attribution) / "grade.json"
     write_json(out, result)
     print(f"wrote {rel(out)}")
     return 0

@@ -3,7 +3,7 @@
 
     python run/discover.py
     python run/discover.py --rerun     # new sessions even where an output exists
-    python run/discover.py --attribution   # a copy of od with per-sensor scores (Dev), run apart
+    python run/discover.py --sensor-attribution  # a copy of od with per-sensor scores (Dev), run apart
 
 Agent Lifecycle 2.0, every object in one project:
   1. project       `Interpretation Agent CTU AHU quickstart` (reused if it exists)
@@ -16,7 +16,7 @@ Agent Lifecycle 2.0, every object in one project:
 No label and no normal reference. Ids go to out/discover_state.json, so a rerun resumes.
 Writes eval_out/discover/od-ctu_<unit>.csv.
 
---attribution copies od with `attribution: true` (on Dev since 2026-12-03): each output row then has a
+--sensor-attribution copies od with `attribution: true` (on Dev since 2026-12-03): each output row then has a
 `sensor_score_<point>` per point, od's split of the window's score above 1, adding up to anomaly_score - 1.
 Its own copy, state and output: out/discover_attr_state.json, eval_out/discover_attr/. A split od can't make
 doesn't fail the session (it warns and leaves the columns empty), so this checks the session's events, that
@@ -102,9 +102,9 @@ def check_attribution(out: Path, session: str) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--rerun", action="store_true", help="new sessions even where an output exists")
-    ap.add_argument("--attribution", action="store_true", help="a copy of od with per-sensor scores (Dev), run apart")
+    ap.add_argument("--sensor-attribution", action="store_true", help="a copy of od with per-sensor scores (Dev), run apart")
     args = ap.parse_args()
-    if args.attribution:
+    if args.sensor_attribution:
         state, key, values = ATTR_STATE, f"{BLUEPRINT_KEY}-attr", {**VALUES, "attribution": True}
     else:
         state, key, values = STATE, BLUEPRINT_KEY, VALUES
@@ -113,7 +113,7 @@ def main() -> int:
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     runs = st.setdefault("runs", {})
     for unit in UNITS:                           # start every session, then collect
-        src, out = prepared_file(unit), output_file(unit, args.attribution)
+        src, out = prepared_file(unit), output_file(unit, args.sensor_attribution)
         if not src.exists():
             raise SystemExit(f"{rel(src)} missing: run prep/prepare.py")
         if out.exists() and not args.rerun:
@@ -132,7 +132,7 @@ def main() -> int:
             log(f"{unit}: uploaded {fid}, session {ses}")
     failed = []
     for unit in UNITS:
-        out = output_file(unit, args.attribution)
+        out = output_file(unit, args.sensor_attribution)
         if out.exists() and not args.rerun:
             continue
         t0 = time.time()
@@ -141,7 +141,7 @@ def main() -> int:
         runs[unit]["status"] = ses["status"]
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_bytes(od_api.download_result(runs[unit]["session"]))
-        if args.attribution and (problem := check_attribution(out, runs[unit]["session"])):
+        if args.sensor_attribution and (problem := check_attribution(out, runs[unit]["session"])):
             runs[unit]["status"] = "failed"
             write_json(state, st)
             out.unlink()
