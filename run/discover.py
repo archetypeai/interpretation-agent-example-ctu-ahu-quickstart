@@ -24,6 +24,7 @@ import time
 from pathlib import Path
 
 import pandas as pd
+from archetypeai import ApiError
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import od_api  # noqa: E402
@@ -45,30 +46,26 @@ def setup(st: dict) -> None:
     if st.get("endpoint") and st["endpoint"] != od_api.root():
         raise SystemExit(f"{rel(STATE)} is for {st['endpoint']}; move it aside to run on {od_api.root()}")
     st["endpoint"] = od_api.root()
+    agents = od_api.agents()
     if "project" not in st:
-        st["project"] = od_api.find_project(PROJECT) or od_api.request(
-            "POST", "/projects", {"name": PROJECT, "description": "Label-Free AD and the Interpretation Agent on CTU AHUs"})["id"]
+        st["project"] = od_api.find_project(PROJECT) or od_api.client().projects.create(
+            PROJECT, "Label-Free AD and the Interpretation Agent on CTU AHUs")["id"]
         write_json(STATE, st)
     log(f"project    {st['project']} ({PROJECT})")
     if "blueprint" not in st:
-        found = [b for b in od_api.request("GET", f"/agents/blueprints?project_id={st['project']}&key={BLUEPRINT_KEY}")["data"]
-                 if b.get("blueprint_key") == BLUEPRINT_KEY]
-        st["blueprint"] = found[0]["id"] if found else od_api.request(
-            "POST", "/agents/blueprints/od/copy",
-            {"project_id": st["project"], "blueprint_key": BLUEPRINT_KEY, "name": "Label-Free AD CTU AHU",
-             "overrides": {"values": VALUES}})["id"]
+        st["blueprint"] = od_api.find_blueprint(st["project"], BLUEPRINT_KEY) or agents.blueprints.copy(
+            "od", st["project"], BLUEPRINT_KEY, name="Label-Free AD CTU AHU", overrides={"values": VALUES})["id"]
         st["values"] = VALUES
         write_json(STATE, st)
     log(f"blueprint  {st['blueprint']} ({BLUEPRINT_KEY}: copy of od, window {WINDOW}, step {STEP})")
     if "package" not in st:
-        st["package"] = od_api.request("POST", "/agents/packages", {
-            "blueprint_ids": [st["blueprint"]], "target": {"kind": "platform"}, "name": "Label-Free AD CTU AHU"})["id"]
+        st["package"] = agents.packages.create(st["blueprint"], name="Label-Free AD CTU AHU")["id"]
         write_json(STATE, st)
-    od_api.wait(f"/agents/packages/{st['package']}", {"ready"}, label=f"package    {st['package']}")
-    if "deployment" not in st or od_api.status_of(f"/agents/deployments/{st['deployment']}") in {None, *od_api.TERMINAL_BAD}:
-        st["deployment"] = od_api.request("POST", "/agents/deployments", {"package_id": st["package"], "kind": "batch"})["id"]
+    od_api.wait(agents.packages.get, st["package"], {"ready"}, label=f"package    {st['package']}")
+    if "deployment" not in st or od_api.status_of(agents.deployments.get, st["deployment"]) in {None, *od_api.TERMINAL_BAD}:
+        st["deployment"] = agents.deployments.create(st["package"], kind="batch")["id"]
         write_json(STATE, st)
-    od_api.wait(f"/agents/deployments/{st['deployment']}", {"ready"}, label=f"deployment {st['deployment']}")
+    od_api.wait(agents.deployments.get, st["deployment"], {"ready"}, label=f"deployment {st['deployment']}")
 
 
 def main() -> int:
@@ -90,11 +87,10 @@ def main() -> int:
             if runs.get(unit, {}).get("session"):
                 try:
                     od_api.end_session(runs[unit]["session"])
-                except SystemExit as e:
+                except ApiError as e:
                     log(f"{unit}: could not end {runs[unit]['session']}: {e}")
             fid = od_api.upload(src, f"od-ctu-{unit}-{stamp}.csv")
-            ses = od_api.request("POST", "/agents/sessions", {
-                "deployment_id": st["deployment"], "connectors": {"source": [{"type": "file", "id": fid}]}})["id"]
+            ses = od_api.agents().sessions.create(st["deployment"], source=[fid])["id"]
             runs[unit] = {"file_id": fid, "session": ses, "started": stamp}
             write_json(STATE, st)
             log(f"{unit}: uploaded {fid}, session {ses}")
@@ -103,7 +99,7 @@ def main() -> int:
         if out.exists() and not args.rerun:
             continue
         t0 = time.time()
-        ses = od_api.wait(f"/agents/sessions/{runs[unit]['session']}", {"completed"}, every_s=10, timeout_s=3600,
+        ses = od_api.wait(od_api.agents().sessions.get, runs[unit]["session"], {"completed"}, every_s=10, timeout_s=3600,
                           label=f"{unit}: session {runs[unit]['session']}")
         runs[unit]["status"] = ses["status"]
         out.parent.mkdir(parents=True, exist_ok=True)

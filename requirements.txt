@@ -1,4 +1,5 @@
-# Stage 0 reads the spreadsheets; the platform calls use only the standard library
+# Stage 0 reads the spreadsheets; the platform calls use the official Archetype AI python client
+archetypeai>=26.12.03.0
 numpy>=1.26
 pandas>=2.1
 openpyxl>=3.1

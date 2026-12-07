@@ -98,7 +98,7 @@ act on points that are empty in the data, and are seen only through their side e
 git clone https://github.com/archetypeai/interpretation-agent-example-ctu-ahu-quickstart.git
 cd interpretation-agent-example-ctu-ahu-quickstart
 python3 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt          # numpy, pandas, openpyxl; the platform calls use the standard library
+pip install -r requirements.txt          # archetypeai (the official client), numpy, pandas, openpyxl
 cp .env.example .env                     # then fill in ATAI_API_KEY and ATAI_API_ENDPOINT
 ```
 
@@ -417,7 +417,7 @@ Our run on production on 2026-12-01:
 | path | what it is |
 |---|---|
 | `common.py` | paths, units, windows, the 20 points and their descriptions |
-| `od_api.py` | a small standard-library client for the Lifecycle 2.0 calls |
+| `od_api.py` | the Lifecycle 2.0 calls, on the official python client ([`archetypeai`](https://github.com/archetypeai/python-client)) |
 | `prep/download.py`, `prep/prepare.py` | Stages 0 and 1 |
 | `run/discover.py` | Stage 2: the Label-Free Anomaly Discovery Agent on the platform, batch |
 | `run/review.py` | Stage 3: episodes and what stands out, local |
