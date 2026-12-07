@@ -14,9 +14,14 @@ Per unit:
 - each Stage 4 explanation of a fault window: does it name the part of the unit the fault is in (by the
   points it mentions), and does it call the window normal? Word checks; read the answers too.
 Writes eval_out/grade/grade.json.
+
+When Stage 4 ran with --sensor-attribution, each fault episode's explanation is graded beside the one
+without it (eval_out/interpret_without/: the same windows, since attribution leaves od's scores alone),
+each also on whether the contributing_channels sent name the part, with a total for each.
 """
 from __future__ import annotations
 
+import argparse
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -25,7 +30,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from common import EVAL_OUT, UNITS, labels_file, output_file, read_json, rel, write_json  # noqa: E402
+from common import EVAL_OUT, UNITS, WITHOUT, labels_file, output_file, read_json, rel, write_json  # noqa: E402
 
 # The part of the unit each fault is in, by a word of its label, and the points an explanation would name.
 PARTS = [
@@ -72,10 +77,20 @@ def fault_in(lab: pd.DataFrame, a: float, b: float) -> tuple[float, str]:
     return (float((f != "").mean()) if m.any() else 0.0), (named.mode().iloc[0] if len(named) else "")
 
 
+def names(texts: list[str], words: list[str]) -> bool:
+    return bool(words) and any(w.lower() in t.lower() for t in texts for w in words)
+
+
 def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.parse_args()
     review = read_json(EVAL_OUT / "review" / "review.json")
-    interp = EVAL_OUT / "interpret" / "interpret.json"
-    answers = {(e["unit"], e["episode"]): e for e in read_json(interp)["episodes"]} if interp.exists() else {}
+    this = EVAL_OUT / "interpret" / "interpret.json"
+    both = this.exists() and read_json(this).get("attribution") and (WITHOUT / "interpret.json").exists()
+    runs_of = {"with": EVAL_OUT / "interpret", "without": WITHOUT} if both else {"": EVAL_OUT / "interpret"}
+    answers = {k: {(e["unit"], e["episode"]): e for e in read_json(p / "interpret.json")["episodes"]}
+               for k, p in runs_of.items() if (p / "interpret.json").exists()}
+    totals = {k: defaultdict(int) for k in answers}
     result, by_fault = {"units": {}}, defaultdict(lambda: [0, 0])
     for unit in UNITS:
         o = pd.read_csv(output_file(unit))
@@ -109,19 +124,38 @@ def main() -> int:
             row = o.loc[e["peak_window"]]
             share, name = fault_in(lab, row.start_timestamp, row.finish_timestamp)
             ep = {"rank": e["rank"], "start": e["start"], "fault": name, "fault_share": round(share, 2)}
-            a = answers.get((unit, e["rank"]))
-            if a:
-                text = a["answer"].lower()
-                words = part_words(name)
-                ep["names_the_part"] = bool(words) and any(w.lower() in text for w in words) if name else None
-                ep["calls_it_normal"] = calls_normal(a["answer"])
+            words = part_words(name)
+            lines = []
+            for run, got in answers.items():
+                a = got.get((unit, e["rank"]))
+                if not a:
+                    continue
+                g = {"names_the_part": names([a["answer"]], words) if name else None,
+                     "calls_it_normal": calls_normal(a["answer"])}
+                if both:
+                    g = {"contributing_channels": a["contributing_channels"],
+                         "channels_name_the_part": names(a["contributing_channels"], words) if name else None} | g
+                if run:
+                    ep[run] = g
+                else:
+                    ep |= g
+                yn = lambda v: "n/a" if v is None else "yes" if v else "no"
+                lines.append((f"{run}: " if run else "") + (f"channels name the part: {yn(g['channels_name_the_part'])}; "
+                                                            if both else "")
+                             + f"explanation names the part: {yn(g['names_the_part'])}; "
+                               f"calls it normal: {yn(g['calls_it_normal'])}")
+                if name:
+                    t = totals[run]
+                    t["fault episodes"] += 1
+                    t["channels name the part"] += bool(g.get("channels_name_the_part"))
+                    t["explanation names the part"] += bool(g["names_the_part"])
+                    t["calls it normal"] += g["calls_it_normal"]
             ur["episodes"].append(ep)
             tag = f"{name} ({share:.0%} of the window)" if name else "no labelled fault"
-            extra = ""
-            if "calls_it_normal" in ep:
-                extra = (f"; explanation names the part: {'n/a' if ep['names_the_part'] is None else 'yes' if ep['names_the_part'] else 'no'}"
-                         f"; calls it normal: {'yes' if ep['calls_it_normal'] else 'no'}")
-            print(f"  {e['rank']}. {e['start']}  {tag}{extra}")
+            if len(lines) == 1 and not both:
+                print(f"  {e['rank']}. {e['start']}  {tag}; {lines[0]}")
+            else:
+                print(f"  {e['rank']}. {e['start']}  {tag}" + "".join(f"\n       {x}" for x in lines))
         result["units"][unit] = ur
         print()
     result["by_fault"] = {k: {"caught": a, "runs": b} for k, (a, b) in sorted(by_fault.items())}
@@ -129,8 +163,16 @@ def main() -> int:
     print(f"=== fault runs caught by the Label-Free Anomaly Discovery Agent, all units: {total[0]}/{total[1]}")
     for k, (a, b) in sorted(by_fault.items(), key=lambda kv: (-kv[1][0] / kv[1][1], kv[0])):
         print(f"  {a}/{b}  {k}")
-    write_json(EVAL_OUT / "grade" / "grade.json", result)
-    print(f"wrote {rel(EVAL_OUT / 'grade' / 'grade.json')}")
+    if both:
+        result["stage4"] = {k: dict(v) for k, v in totals.items()}
+        print("\n=== the Interpretation Agent on the fault episodes, with and without od's attribution")
+        for k, t in totals.items():
+            n = t["fault episodes"]
+            print(f"  {k + ' attribution':<20} channels name the part {t['channels name the part']}/{n}; "
+                  f"explanation names the part {t['explanation names the part']}/{n}; calls it normal {t['calls it normal']}/{n}")
+    out = EVAL_OUT / "grade" / "grade.json"
+    write_json(out, result)
+    print(f"wrote {rel(out)}")
     return 0
 
 
